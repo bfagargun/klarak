@@ -230,9 +230,8 @@ def head(ctx: Ctx, title: str, desc: str, extra: str = "") -> str:
 <meta property="og:locale" content="{locale[ctx.lang]}">
 <meta property="og:locale:alternate" content="{locale[ctx.other]}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F3F6F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A131B" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F3F6F7">
 <link rel="icon" href="{ctx.asset('img/favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="{ctx.asset('img/icon-32.png')}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{ctx.asset('img/apple-touch-icon.png')}">

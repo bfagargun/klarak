@@ -13,12 +13,10 @@
 
   // ---------------------------------------------------------------- tema
   var themeBtn = doc.querySelector(".theme-toggle");
-  var darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
+  // Site açık temayla açılır; koyu tema yalnızca bu düğmeyle seçilir.
   function currentTheme() {
-    var set = root.getAttribute("data-theme");
-    if (set === "dark" || set === "light") { return set; }
-    return darkQuery && darkQuery.matches ? "dark" : "light";
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
   function syncTheme(forced) {
@@ -40,9 +38,6 @@
       store.set("site-theme", next);
       syncTheme(next);
     });
-    if (darkQuery && darkQuery.addEventListener) {
-      darkQuery.addEventListener("change", function () { syncTheme(); });
-    }
   }
   syncTheme(root.getAttribute("data-theme"));
 

@@ -42,7 +42,7 @@
 
 /* ------------------------------------------------------------ renkler */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --paper: #F3F6F7;
   --surface: #FFFFFF;
   --surface-2: #E8EEF1;
@@ -75,20 +75,7 @@
   --header-h: 4.25rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --paper: #0A131B; --surface: #111D27; --surface-2: #172633;
-    --ink: #E7EEF3; --ink-2: #C3CFD9; --muted: #93A4B2;
-    --line: #233544; --line-strong: #3F5567;
-    --a: #4CC3CC; --a-strong: #7AD6DD; --a-soft: #0F3338;
-    --b: #FF7F57; --b-ink: #FF9A7A; --b-soft: #3A1D14;
-    --pool: #F5C04E; --pool-soft: #2E2610;
-    --band: #15232F; --band-ink: #E7EEF3; --band-muted: #A3B3C0; --band-line: #2A3E4F;
-    --tod-bg: #0A131B; --logo-bg: #1C2D3B; --focus: #7AD6DD;
-    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -14px rgb(0 0 0 / .6);
-  }
-}
+/* Koyu tema yalnızca sağ üstteki düğmeyle açılır; cihazın koyu modu siteyi değiştirmez. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #0A131B; --surface: #111D27; --surface-2: #172633;
@@ -158,10 +145,6 @@ button { font: inherit; color: inherit; }
 .tool-btn:hover { background: var(--surface-2); color: var(--ink); }
 html:not(.js) .theme-toggle, html:not(.js) .nav-toggle { display: none; }
 .theme-toggle .icon-sun { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
-  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
-}
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .nav-toggle { display: none; }
