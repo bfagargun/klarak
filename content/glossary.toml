@@ -1,0 +1,1042 @@
+# Terimler sözlüğü.
+# Yeni terim eklemek için dosyanın sonuna bir [[term]] bloğu ekleyin:
+#   id       : Türkçe sayfadaki kalıcı adres (küçük harf, tire ile; sonradan değiştirmeyin)
+#   tr, en   : terimin Türkçesi ve İngilizcesi
+#   abbr_tr, abbr_en : kısaltma (isteğe bağlı)
+#   aka_tr, aka_en   : eş anlamlılar (isteğe bağlı)
+#   group    : aşağıdaki [groups] anahtarlarından biri
+#   see      : ilgili terimlerin id değerleri (isteğe bağlı)
+#   [term.def] altında tr ve en : kısa tanım
+# Sayfada terimler kendiliğinden alfabetik sıralanır. Dosyadaki ilk terim, ana sayfadaki
+# "günün terimi" kutusunun betik çalışmadığında gösterdiği terimdir.
+
+footnote = { tr = "Tanımlar öğrenmeyi kolaylaştırmak için sadeleştirilmiştir; mevzuattaki ya da kılavuzlardaki resmî tanımların yerini tutmaz. Türkçe karşılıklarda TİTCK mevzuatındaki kullanım esas alınmıştır.", en = "Definitions are simplified to support learning and do not replace the official definitions in regulations or guidelines. Turkish equivalents follow the usage in the regulations of TİTCK, the Turkish medicines agency." }
+
+[meta]
+title = { tr = "Terimler sözlüğü", en = "Glossary" }
+description = { tr = "Klinik araştırma terimlerinin Türkçe ve İngilizce karşılıkları, kısa ve sade tanımlarla: tasarım, etik ve mevzuat, yürütme, istatistik, kanıt ve raporlama.", en = "Clinical research terms in Turkish and English with short, plain definitions: design, ethics and regulation, conduct, statistics, evidence and reporting." }
+
+[head]
+eyebrow = { tr = "Sözlük", en = "Glossary" }
+title = { tr = "Klinik araştırma terimleri, iki dilde", en = "Clinical research terms in two languages" }
+lead = { tr = "Her terimin Türkçesi ve İngilizcesi yan yana, kısa bir tanımla. Arayın ya da konuya göre süzün.", en = "Each term in Turkish and English side by side, with a short definition. Search, or filter by topic." }
+
+[labels]
+meta = { tr = "{n} terim · {k} konu", en = "{n} terms · {k} topics" }
+all = { tr = "Tümü", en = "All" }
+search = { tr = "Terim ara (Türkçe ya da İngilizce)", en = "Search terms (Turkish or English)" }
+filter = { tr = "Konuya göre süz", en = "Filter by topic" }
+count_one = { tr = "1 terim gösteriliyor", en = "Showing 1 term" }
+count = { tr = "{n} terim gösteriliyor", en = "Showing {n} terms" }
+empty = { tr = "Aramanıza uyan terim bulunamadı. Başka bir sözcük deneyin ya da süzgeci kaldırın.", en = "No terms match your search. Try another word or clear the filter." }
+aka = { tr = "Ayrıca:", en = "Also:" }
+see = { tr = "Bakınız:", en = "See also:" }
+permalink = { tr = "{term} terimine kalıcı bağlantı", en = "Permanent link to {term}" }
+letters = { tr = "Harfe git", en = "Jump to letter" }
+
+[groups]
+design = { tr = "Tasarım", en = "Design" }
+ethics = { tr = "Etik ve mevzuat", en = "Ethics and regulation" }
+conduct = { tr = "Yürütme", en = "Conduct" }
+stats = { tr = "İstatistik", en = "Statistics" }
+evidence = { tr = "Kanıt ve raporlama", en = "Evidence and reporting" }
+
+# ================================================================ TASARIM
+
+[[term]]
+id = "randomizasyon"
+tr = "Randomizasyon"
+en = "Randomization"
+aka_tr = ["rastgele atama"]
+aka_en = ["random allocation"]
+group = "design"
+see = ["tahsisin-gizlenmesi", "tabakali-randomizasyon"]
+[term.def]
+tr = "Gönüllülerin çalışma gruplarına şansa bağlı ve önceden kestirilemeyen bir yöntemle atanması. Seçim yanlılığını önler ve grupları başlangıçta karşılaştırılabilir kılar."
+en = "Assigning participants to study groups by a chance process that cannot be predicted in advance. It prevents selection bias and makes the groups comparable at baseline."
+
+[[term]]
+id = "klinik-arastirma"
+tr = "Klinik araştırma"
+en = "Clinical trial"
+aka_tr = ["klinik çalışma"]
+aka_en = ["clinical study"]
+group = "design"
+see = ["randomize-kontrollu-calisma", "gozlemsel-calisma"]
+[term.def]
+tr = "İnsanların, bir ya da birden çok girişimin sağlık sonuçları üzerindeki etkisini değerlendirmek amacıyla önceden yazılmış bir plana göre bu girişimlere atandığı araştırma. Türkçede bu söz, gözlemsel çalışmaları da kapsayan geniş anlamıyla da kullanılır."
+en = "A study in which people are prospectively assigned to one or more interventions, following a written plan, to evaluate the effects on health outcomes. The broader term clinical study also covers observational studies."
+
+[[term]]
+id = "randomize-kontrollu-calisma"
+tr = "Randomize kontrollü çalışma"
+en = "Randomized controlled trial"
+abbr_tr = "RKÇ"
+abbr_en = "RCT"
+group = "design"
+see = ["randomizasyon", "kontrol-grubu"]
+[term.def]
+tr = "Gönüllülerin girişim ve kontrol gruplarına rastgele atandığı deneysel çalışma. Rastgele atama, bilinen ve bilinmeyen etkenleri gruplara dengeli dağıttığı için bir girişimin etkisini sınamanın en güvenilir yoludur."
+en = "An experimental study in which participants are allocated at random to intervention and control groups. Because random allocation balances known and unknown factors across the groups, it is the most reliable way to test the effect of an intervention."
+
+[[term]]
+id = "tabakali-randomizasyon"
+tr = "Tabakalı randomizasyon"
+en = "Stratified randomization"
+group = "design"
+see = ["randomizasyon"]
+[term.def]
+tr = "Randomizasyonun, sonucu etkileyebilecek önemli bir özelliğe (ör. merkez, hastalık evresi) göre oluşturulan tabakaların her birinde ayrı ayrı yapılması. Bu özelliğin gruplar arasında dengeli dağılmasını güvence altına alır."
+en = "Carrying out randomization separately within strata formed by an important characteristic that may affect the outcome, such as site or disease stage. It guarantees that this characteristic is balanced between the groups."
+
+[[term]]
+id = "tahsisin-gizlenmesi"
+tr = "Tahsisin gizlenmesi"
+en = "Allocation concealment"
+aka_tr = ["atamanın gizlenmesi"]
+group = "design"
+see = ["randomizasyon", "korleme"]
+[term.def]
+tr = "Bir sonraki gönüllünün hangi gruba atanacağının, gönüllü araştırmaya alınana kadar araştırma ekibinden gizli tutulması. Körlemeden farklıdır ve her randomize çalışmada uygulanabilir."
+en = "Keeping the next group assignment hidden from the study team until the participant has been enrolled. It is different from blinding and is possible in every randomized trial."
+
+[[term]]
+id = "korleme"
+tr = "Körleme"
+en = "Blinding"
+aka_tr = ["maskeleme"]
+aka_en = ["masking"]
+group = "design"
+see = ["tahsisin-gizlenmesi", "plasebo"]
+[term.def]
+tr = "Gönüllünün, araştırmacının ya da sonucu değerlendiren kişinin kimin hangi gruba atandığını bilmemesi. Beklentilerin davranışı ve ölçümü etkilemesini önler. Kimlerin körlendiği raporda açıkça yazılmalıdır."
+en = "Keeping participants, investigators or outcome assessors unaware of who was assigned to which group. It stops expectations from influencing behaviour and measurement. Reports should state exactly who was blinded."
+
+[[term]]
+id = "plasebo"
+tr = "Plasebo"
+en = "Placebo"
+group = "design"
+see = ["korleme", "kontrol-grubu"]
+[term.def]
+tr = "Görünüşü araştırma ürününe benzeyen ama etkin madde içermeyen ürün ya da uygulama. Körlemeyi sağlamak ve girişimin kendi etkisini beklenti etkisinden ayırmak için kullanılır."
+en = "A product or procedure that looks like the investigational one but has no active component. It is used to maintain blinding and to separate the effect of the intervention itself from the effect of expectation."
+
+[[term]]
+id = "kontrol-grubu"
+tr = "Kontrol grubu"
+en = "Control group"
+aka_tr = ["karşılaştırma grubu"]
+aka_en = ["comparator group"]
+group = "design"
+[term.def]
+tr = "Sınanan girişimi almayan; onun yerine plasebo, standart tedavi alan ya da hiçbir girişim almayan grup. Girişimin etkisi bu grupla karşılaştırılarak ölçülür."
+en = "The group that does not receive the intervention under test and instead receives placebo, standard treatment or no intervention. The effect of the intervention is measured against this group."
+
+[[term]]
+id = "paralel-grup-tasarimi"
+tr = "Paralel grup tasarımı"
+en = "Parallel-group design"
+group = "design"
+see = ["capraz-tasarim"]
+[term.def]
+tr = "Her gönüllünün yalnızca bir gruba atandığı ve çalışma boyunca o grupta kaldığı tasarım. Randomize çalışmalarda en sık kullanılan düzendir."
+en = "A design in which each participant is assigned to one group only and stays in it throughout the study. It is the most common layout for randomized trials."
+
+[[term]]
+id = "capraz-tasarim"
+tr = "Çapraz tasarım"
+en = "Crossover design"
+aka_tr = ["çapraz geçişli tasarım"]
+group = "design"
+see = ["paralel-grup-tasarimi"]
+[term.def]
+tr = "Her gönüllünün girişimleri sırayla, araya bir arınma dönemi konarak aldığı tasarım. Gönüllü kendi kendisinin kontrolü olduğu için daha az kişi gerekir; ancak yalnızca kalıcı etkisi olmayan girişimlere ve kararlı seyreden hastalıklara uygundur."
+en = "A design in which each participant receives the interventions one after the other, separated by a washout period. Because participants act as their own controls, fewer people are needed, but it suits only interventions without lasting effects and conditions that are stable."
+
+[[term]]
+id = "kume-randomizasyonu"
+tr = "Küme randomizasyonu"
+en = "Cluster randomization"
+group = "design"
+[term.def]
+tr = "Bireylerin değil; klinik, okul ya da köy gibi grupların rastgele atandığı tasarım. Aynı kümedeki kişiler birbirine benzediği için örneklem büyüklüğü ve analiz buna göre düzeltilmelidir."
+en = "A design in which groups such as clinics, schools or villages, rather than individuals, are allocated at random. Because people in the same cluster resemble each other, the sample size and the analysis must be adjusted for it."
+
+[[term]]
+id = "asagi-olmama-calismasi"
+tr = "Aşağı olmama çalışması"
+en = "Non-inferiority trial"
+aka_tr = ["non-inferiority çalışması"]
+group = "design"
+see = ["protokole-uygun-analiz"]
+[term.def]
+tr = "Yeni girişimin, karşılaştırılan girişimden önceden belirlenmiş bir sınırdan daha kötü olmadığını göstermeyi amaçlayan çalışma. Sınır, çalışma başlamadan önce klinik gerekçesiyle birlikte belirlenmelidir."
+en = "A trial that aims to show that a new intervention is not worse than the comparator by more than a prespecified margin. The margin must be set, with its clinical justification, before the trial starts."
+
+[[term]]
+id = "klinik-arastirma-fazlari"
+tr = "Klinik araştırma fazları"
+en = "Phases of clinical trials"
+group = "design"
+[term.def]
+tr = "İlaç geliştirmede klinik araştırmalar dört faza ayrılır. Faz I güvenliliği ve dozu az sayıda gönüllüde inceler; Faz II etkililik için ilk kanıtı arar; Faz III etkililiği ve güvenliliği büyük gruplarda doğrular; Faz IV ruhsat sonrası kullanımı izler."
+en = "Clinical trials in drug development are grouped into four phases. Phase I studies safety and dose in a small number of people; Phase II looks for first evidence of efficacy; Phase III confirms efficacy and safety in large groups; Phase IV follows use after marketing authorisation."
+
+[[term]]
+id = "gozlemsel-calisma"
+tr = "Gözlemsel çalışma"
+en = "Observational study"
+group = "design"
+see = ["kohort-calismasi", "olgu-kontrol-calismasi", "kesitsel-calisma"]
+[term.def]
+tr = "Araştırmacının girişimi kendisinin atamadığı, yalnızca olağan bakım içinde olanı gözlediği çalışma. Kohort, olgu-kontrol ve kesitsel çalışmalar bu gruptadır."
+en = "A study in which the investigator does not assign the intervention and only observes what happens in usual care. Cohort, case-control and cross-sectional studies belong here."
+
+[[term]]
+id = "kohort-calismasi"
+tr = "Kohort çalışması"
+en = "Cohort study"
+group = "design"
+see = ["gozlemsel-calisma"]
+[term.def]
+tr = "Bir etkene maruz kalan ve kalmayan kişilerin zaman içinde izlenerek sonuçların ne sıklıkta ortaya çıktığının karşılaştırıldığı gözlemsel çalışma. İleriye ya da geriye dönük olabilir."
+en = "An observational study that follows people who are and are not exposed to a factor over time and compares how often outcomes occur. It can be prospective or retrospective."
+
+[[term]]
+id = "olgu-kontrol-calismasi"
+tr = "Olgu-kontrol çalışması"
+en = "Case-control study"
+aka_tr = ["vaka-kontrol çalışması"]
+group = "design"
+see = ["gozlemsel-calisma", "odds-orani"]
+[term.def]
+tr = "Sonucu yaşamış kişilerle (olgular) yaşamamış kişilerin (kontroller) geçmişteki maruziyetlerinin karşılaştırıldığı gözlemsel çalışma. Seyrek görülen sonuçlar için elverişlidir."
+en = "An observational study that compares past exposures between people who have the outcome (cases) and people who do not (controls). It is efficient for rare outcomes."
+
+[[term]]
+id = "kesitsel-calisma"
+tr = "Kesitsel çalışma"
+en = "Cross-sectional study"
+group = "design"
+see = ["gozlemsel-calisma"]
+[term.def]
+tr = "Maruziyetin ve sonucun aynı anda, tek bir zaman noktasında ölçüldüğü gözlemsel çalışma. Yaygınlığı gösterir, ama hangisinin önce geldiğini göstermez."
+en = "An observational study that measures exposure and outcome at the same single point in time. It shows prevalence but not which came first."
+
+[[term]]
+id = "pragmatik-calisma"
+tr = "Pragmatik çalışma"
+en = "Pragmatic trial"
+group = "design"
+[term.def]
+tr = "Bir girişimin olağan klinik uygulama koşullarında işe yarayıp yaramadığını sınayan çalışma. Geniş uygunluk ölçütleri ve gündelik bakıma yakın bir yürütme ile sonuçların genellenebilirliğini artırmayı amaçlar."
+en = "A trial that tests whether an intervention works under the conditions of usual clinical practice. With broad eligibility criteria and delivery close to routine care, it aims for results that generalise."
+
+[[term]]
+id = "pilot-calisma"
+tr = "Pilot çalışma"
+en = "Pilot study"
+aka_tr = ["fizibilite çalışması"]
+aka_en = ["feasibility study"]
+group = "design"
+[term.def]
+tr = "Asıl çalışmadan önce, yöntemlerin uygulanabilir olup olmadığını görmek için yapılan küçük ölçekli çalışma. Amacı etkiyi sınamak değil; gönüllü alım hızı, ölçümler ve süreçler hakkında bilgi toplamaktır."
+en = "A small study run before the main one to see whether its methods are workable. Its aim is not to test the effect but to learn about recruitment rate, measurements and procedures."
+
+[[term]]
+id = "arastirma-protokolu"
+tr = "Araştırma protokolü"
+en = "Study protocol"
+group = "design"
+see = ["spirit", "istatistiksel-analiz-plani"]
+[term.def]
+tr = "Araştırmanın amacını, tasarımını, yöntemini, istatistiksel yaklaşımını ve düzenini ayrıntılı olarak tanımlayan belge. Araştırma başlamadan önce yazılır ve etik kurul tarafından değerlendirilir."
+en = "The document that describes in detail the objectives, design, methods, statistical approach and organisation of a study. It is written before the study starts and is reviewed by the ethics committee."
+
+[[term]]
+id = "uygunluk-olcutleri"
+tr = "Uygunluk ölçütleri"
+en = "Eligibility criteria"
+aka_tr = ["dahil edilme ve dışlanma ölçütleri"]
+aka_en = ["inclusion and exclusion criteria"]
+group = "design"
+[term.def]
+tr = "Kimlerin araştırmaya alınabileceğini (dahil edilme) ve kimlerin alınamayacağını (dışlanma) belirleyen, protokolde yazılı koşullar. Gönüllü güvenliğini korur ve sonuçların kimlere genellenebileceğini belirler."
+en = "The conditions written in the protocol that define who can enter the study (inclusion) and who cannot (exclusion). They protect participant safety and determine to whom the results apply."
+
+[[term]]
+id = "birincil-sonlanim-noktasi"
+tr = "Birincil sonlanım noktası"
+en = "Primary endpoint"
+aka_tr = ["birincil sonuç ölçütü"]
+aka_en = ["primary outcome"]
+group = "design"
+see = ["ikincil-sonlanim-noktasi", "orneklem-buyuklugu"]
+[term.def]
+tr = "Araştırmanın ana sorusunu yanıtlayan ve önceden belirlenen sonuç ölçütü. Örneklem büyüklüğü bu ölçüte göre hesaplanır."
+en = "The prespecified outcome that answers the main question of the study. The sample size is calculated for it."
+
+[[term]]
+id = "ikincil-sonlanim-noktasi"
+tr = "İkincil sonlanım noktası"
+en = "Secondary endpoint"
+aka_tr = ["ikincil sonuç ölçütü"]
+aka_en = ["secondary outcome"]
+group = "design"
+see = ["birincil-sonlanim-noktasi", "coklu-karsilastirma"]
+[term.def]
+tr = "Girişimin başka etkilerini değerlendirmek için önceden belirlenen ek sonuç ölçütleri. Sonuçları destekleyici niteliktedir ve çoklu karşılaştırma sorunu göz önünde tutularak yorumlanır."
+en = "Additional prespecified outcomes used to assess other effects of the intervention. Their results are supportive and are interpreted with multiplicity in mind."
+
+[[term]]
+id = "vekil-sonlanim-noktasi"
+tr = "Vekil sonlanım noktası"
+en = "Surrogate endpoint"
+aka_tr = ["dolaylı sonlanım noktası"]
+group = "design"
+[term.def]
+tr = "Hastanın doğrudan hissettiği bir sonucun yerine ölçülen, laboratuvar değeri ya da görüntüleme bulgusu gibi bir gösterge (ör. inme yerine kan basıncı). Ancak klinik sonucu güvenilir biçimde öngördüğü gösterilmişse anlamlıdır."
+en = "A marker such as a laboratory value or imaging finding measured in place of an outcome that patients feel directly (for example blood pressure instead of stroke). It is meaningful only if it has been shown to predict the clinical outcome reliably."
+
+[[term]]
+id = "bilesik-sonlanim-noktasi"
+tr = "Bileşik sonlanım noktası"
+en = "Composite endpoint"
+group = "design"
+[term.def]
+tr = "Birden çok olayın tek bir sonuç ölçütünde birleştirilmesi (ör. ölüm, kalp krizi ya da inme). Olay sayısını artırır; ancak bileşenlerin önemi ya da etkilenme yönü farklıysa yorumu güçleşir."
+en = "Several events combined into one outcome (for example death, myocardial infarction or stroke). It increases the number of events, but is harder to interpret when the components differ in importance or in the direction of effect."
+
+# ================================================================ ETİK VE MEVZUAT
+
+[[term]]
+id = "iyi-klinik-uygulamalari"
+tr = "İyi Klinik Uygulamaları"
+en = "Good Clinical Practice"
+abbr_tr = "İKU"
+abbr_en = "GCP"
+group = "ethics"
+see = ["helsinki-bildirgesi"]
+[term.def]
+tr = "Klinik araştırmaların tasarlanması, yürütülmesi, kaydedilmesi ve raporlanması için uluslararası etik ve bilimsel kalite standardı. Gönüllülerin haklarını ve güvenliğini korumayı, verilerin de güvenilir olmasını amaçlar. Güncel sürümü ICH E6(R3) kılavuzudur."
+en = "The international ethical and scientific quality standard for designing, conducting, recording and reporting clinical trials. It aims to protect the rights and safety of participants and to keep the data reliable. The current version is the ICH E6(R3) guideline."
+
+[[term]]
+id = "etik-kurul"
+tr = "Etik kurul"
+en = "Ethics committee"
+aka_en = ["institutional review board (IRB)", "research ethics committee (REC)"]
+group = "ethics"
+[term.def]
+tr = "Araştırma protokolünü ve gönüllülere verilecek belgeleri; gönüllülerin haklarını, güvenliğini ve esenliğini korumak amacıyla değerlendiren bağımsız kurul. Onayı olmadan araştırma başlatılamaz."
+en = "The independent body that reviews the protocol and the documents given to participants in order to protect their rights, safety and well-being. No study may start without its approval."
+
+[[term]]
+id = "bilgilendirilmis-gonullu-oluru"
+tr = "Bilgilendirilmiş gönüllü oluru"
+en = "Informed consent"
+aka_tr = ["aydınlatılmış onam"]
+group = "ethics"
+see = ["gonullu", "savunmasiz-gruplar"]
+[term.def]
+tr = "Araştırmanın amacı, yöntemi, olası yararları ve riskleri kendisine anlaşılır biçimde anlatılan kişinin, katılmayı özgür iradesiyle kabul etmesi. Bilgilendirilmiş Gönüllü Olur Formu (BGOF) ile yazılı olarak belgelenir. Gönüllü olurunu istediği an geri çekebilir."
+en = "The voluntary agreement of a person to take part after the purpose, methods, possible benefits and risks of the study have been explained in a way they can understand. It is documented in writing on the informed consent form, and the participant may withdraw it at any time."
+
+[[term]]
+id = "gonullu"
+tr = "Gönüllü"
+en = "Participant"
+aka_tr = ["katılımcı"]
+aka_en = ["subject", "trial participant"]
+group = "ethics"
+[term.def]
+tr = "Klinik araştırmaya, kendisinin ya da yasal temsilcisinin yazılı oluru alınarak katılan hasta ya da sağlıklı kişi. Türkiye'deki mevzuat bu terimi kullanır."
+en = "A patient or healthy person who takes part in a clinical trial with their own written consent or that of their legal representative. Turkish regulations use the word “gönüllü” (volunteer) for this."
+
+[[term]]
+id = "destekleyici"
+tr = "Destekleyici"
+en = "Sponsor"
+group = "ethics"
+see = ["sozlesmeli-arastirma-kurulusu"]
+[term.def]
+tr = "Bir klinik araştırmanın başlatılmasından, yürütülmesinden ve finansmanından sorumlu olan kişi, kurum ya da kuruluş. Akademik çalışmalarda bu sorumluluğu çoğu zaman araştırmacının kendisi ya da kurumu üstlenir."
+en = "The person, company or institution that takes responsibility for initiating, managing and financing a clinical trial. In academic studies this role is often taken by the investigator or their institution."
+
+[[term]]
+id = "sorumlu-arastirmaci"
+tr = "Sorumlu araştırmacı"
+en = "Principal investigator"
+abbr_en = "PI"
+group = "ethics"
+[term.def]
+tr = "Araştırmanın bir merkezde yürütülmesinden ve o merkezdeki gönüllülerin haklarından, güvenliğinden sorumlu olan araştırmacı. Ekibine görev verebilir, ama sorumluluk kendisinde kalır."
+en = "The investigator responsible for the conduct of the study at a site and for the rights and safety of the participants there. Tasks can be delegated to the team, but the responsibility stays with the principal investigator."
+
+[[term]]
+id = "sozlesmeli-arastirma-kurulusu"
+tr = "Sözleşmeli araştırma kuruluşu"
+en = "Contract research organization"
+abbr_tr = "SAK"
+abbr_en = "CRO"
+group = "ethics"
+see = ["destekleyici"]
+[term.def]
+tr = "Destekleyicinin klinik araştırmayla ilgili görevlerinin bir bölümünü ya da tamamını yazılı sözleşmeyle devrettiği kuruluş. Görev devredilse de araştırmanın nihai sorumluluğu destekleyicide kalır."
+en = "An organisation to which the sponsor transfers some or all of its trial-related duties by written contract. Even when duties are transferred, final responsibility for the trial remains with the sponsor."
+
+[[term]]
+id = "titck"
+tr = "Türkiye İlaç ve Tıbbi Cihaz Kurumu"
+en = "Turkish Medicines and Medical Devices Agency"
+abbr_tr = "TİTCK"
+abbr_en = "TMMDA"
+group = "ethics"
+see = ["denetim"]
+[term.def]
+tr = "Sağlık Bakanlığına bağlı düzenleyici kurum. Türkiye'de ilaç ve tıbbi cihaz klinik araştırmalarına izin verir, bu araştırmaları denetler ve ilgili kılavuzları yayımlar. Mevzuatta kısaca “Kurum” olarak geçer."
+en = "The regulatory authority under the Ministry of Health of Türkiye. It authorises and inspects clinical trials of medicines and medical devices and publishes the related guidance. It is widely known by its Turkish abbreviation, TİTCK."
+
+[[term]]
+id = "helsinki-bildirgesi"
+tr = "Helsinki Bildirgesi"
+en = "Declaration of Helsinki"
+group = "ethics"
+[term.def]
+tr = "Dünya Tabipler Birliğinin, insan katılımcılarla yapılan tıbbi araştırmalar için etik ilkeler bildirgesi. İlk kez 1964'te kabul edildi, en son 2024'te gözden geçirildi."
+en = "The World Medical Association's statement of ethical principles for medical research involving human participants. First adopted in 1964 and most recently revised in 2024."
+
+[[term]]
+id = "savunmasiz-gruplar"
+tr = "Savunmasız gruplar"
+en = "Vulnerable populations"
+aka_tr = ["örselenebilir gruplar", "hassas gruplar"]
+group = "ethics"
+[term.def]
+tr = "Özgürce olur verme ya da kendi çıkarını koruma olanağı kısıtlı olabilen kişiler: çocuklar, karar verme yeterliği olmayanlar, bağımlılık ilişkisi içindekiler gibi. Bu gruplarla yapılan araştırmalarda ek koruma önlemleri gerekir."
+en = "People whose ability to consent freely or to protect their own interests may be limited, such as children, people who lack decision-making capacity or those in a dependent relationship. Research with these groups requires additional safeguards."
+
+[[term]]
+id = "bagimsiz-veri-izleme-komitesi"
+tr = "Bağımsız veri izleme komitesi"
+en = "Independent data monitoring committee"
+abbr_en = "IDMC"
+aka_en = ["data and safety monitoring board (DSMB)"]
+group = "ethics"
+see = ["ara-analiz"]
+[term.def]
+tr = "Süren bir araştırmanın güvenlilik ve etkililik verilerini belirli aralıklarla inceleyen, destekleyiciden ve araştırmacılardan bağımsız uzmanlar kurulu. Araştırmanın sürdürülmesini, değiştirilmesini ya da durdurulmasını önerir."
+en = "A group of experts, independent of the sponsor and investigators, that reviews the accumulating safety and efficacy data of an ongoing trial at intervals. It recommends whether the trial should continue, be modified or stop."
+
+[[term]]
+id = "arastirma-brosuru"
+tr = "Araştırma broşürü"
+en = "Investigator's brochure"
+abbr_en = "IB"
+group = "ethics"
+see = ["arastirma-urunu"]
+[term.def]
+tr = "Araştırma ürünüyle ilgili klinik ve klinik dışı verilerin derlendiği belge. Araştırmacının protokolün gerekçesini ve ürünün güvenlilik bilgisini anlaması için hazırlanır."
+en = "A compilation of the clinical and non-clinical data on the investigational product. It lets investigators understand the rationale of the protocol and the safety profile of the product."
+
+[[term]]
+id = "anonimlestirme"
+tr = "Anonimleştirme"
+en = "Anonymization"
+group = "ethics"
+[term.def]
+tr = "Verinin, başka verilerle eşleştirilse bile belirli bir kişiyle ilişkilendirilemeyecek hale getirilmesi. Kodlanmış veride anahtar listesi saklandığı için kişiye geri dönmek mümkündür; bu veri anonim sayılmaz."
+en = "Altering data so that it can no longer be linked to an identifiable person, even when combined with other data. Coded (pseudonymised) data is not anonymous, because the key list makes it possible to go back to the person."
+
+[[term]]
+id = "cikar-catismasi"
+tr = "Çıkar çatışması"
+en = "Conflict of interest"
+aka_en = ["competing interest"]
+group = "ethics"
+[term.def]
+tr = "Bir araştırmacının mali ya da kişisel bir çıkarının, mesleki yargısını etkileyebileceği ya da etkiliyor görünebileceği durum. Çıkar çatışmasının olması tek başına kusur değildir; beyan edilmemesi kusurdur."
+en = "A situation in which a researcher's financial or personal interest could influence, or appear to influence, their professional judgement. Having a conflict is not in itself misconduct; failing to disclose it is."
+
+# ================================================================ YÜRÜTME
+
+[[term]]
+id = "olgu-rapor-formu"
+tr = "Olgu rapor formu"
+en = "Case report form"
+abbr_tr = "ORF"
+abbr_en = "CRF"
+group = "conduct"
+see = ["kaynak-belge"]
+[term.def]
+tr = "Protokolün gerektirdiği bilgilerin her gönüllü için kaydedildiği basılı ya da elektronik form. Elektronik olanına e-ORF denir."
+en = "The paper or electronic form on which the information required by the protocol is recorded for each participant. The electronic version is called an eCRF."
+
+[[term]]
+id = "kaynak-belge"
+tr = "Kaynak belge"
+en = "Source document"
+aka_tr = ["kaynak veri"]
+aka_en = ["source data"]
+group = "conduct"
+see = ["olgu-rapor-formu"]
+[term.def]
+tr = "Verinin ilk kaydedildiği özgün belge: hasta dosyası, laboratuvar çıktısı, görüntüleme raporu gibi. Olgu rapor formundaki her verinin bir kaynak belgede karşılığı bulunmalıdır."
+en = "The original record where data is first captured, such as the medical chart, a laboratory printout or an imaging report. Every entry in the case report form should be traceable to a source document."
+
+[[term]]
+id = "izleme"
+tr = "İzleme"
+en = "Monitoring"
+aka_tr = ["monitörizasyon"]
+group = "conduct"
+see = ["yoklama", "denetim"]
+[term.def]
+tr = "Araştırmanın protokole, İyi Klinik Uygulamalarına ve mevzuata uygun yürütüldüğünün ve verilerin doğru kaydedildiğinin destekleyici adına düzenli olarak gözden geçirilmesi. Güncel yaklaşım, izlemenin riske göre planlanmasıdır."
+en = "The regular oversight, on behalf of the sponsor, that a study is conducted according to the protocol, Good Clinical Practice and regulations, and that data is recorded accurately. Current practice is to plan monitoring according to risk."
+
+[[term]]
+id = "yoklama"
+tr = "Yoklama"
+en = "Audit"
+group = "conduct"
+see = ["denetim", "izleme"]
+[term.def]
+tr = "Araştırmayla ilgili faaliyetlerin ve belgelerin, araştırma ekibinden bağımsız kişilerce sistematik olarak incelenmesi. Çoğunlukla destekleyicinin kalite güvence birimi yapar. Türkiye'deki mevzuat İngilizce “audit” karşılığı olarak bu terimi kullanır."
+en = "A systematic examination of trial-related activities and documents by people independent of the study team, usually the sponsor's quality assurance unit."
+
+[[term]]
+id = "denetim"
+tr = "Denetim"
+en = "Inspection"
+group = "conduct"
+see = ["yoklama", "titck"]
+[term.def]
+tr = "Düzenleyici kurumun (Türkiye'de TİTCK) araştırma merkezlerinde, destekleyicide ya da sözleşmeli araştırma kuruluşunda yaptığı resmî inceleme."
+en = "An official review by the regulatory authority (in Türkiye, TİTCK) carried out at study sites, the sponsor or the contract research organization."
+
+[[term]]
+id = "protokol-sapmasi"
+tr = "Protokol sapması"
+en = "Protocol deviation"
+aka_tr = ["protokol ihlali"]
+aka_en = ["protocol violation"]
+group = "conduct"
+[term.def]
+tr = "Onaylanmış protokolde yazılı olandan herhangi bir ayrılma. Gönüllü güvenliğini ya da verinin güvenilirliğini etkileyebilecek olanlar önemli sapma sayılır; kaydedilir ve bildirilir."
+en = "Any departure from what is written in the approved protocol. Deviations that may affect participant safety or the reliability of the data are considered important and are recorded and reported."
+
+[[term]]
+id = "advers-olay"
+tr = "Advers olay"
+en = "Adverse event"
+abbr_tr = "AO"
+abbr_en = "AE"
+group = "conduct"
+see = ["ciddi-advers-olay"]
+[term.def]
+tr = "Araştırmaya katılan bir gönüllüde ortaya çıkan, girişimle nedensel ilişkisi olsun ya da olmasın, istenmeyen her türlü tıbbi olay."
+en = "Any untoward medical occurrence in a trial participant, whether or not it is causally related to the intervention."
+
+[[term]]
+id = "ciddi-advers-olay"
+tr = "Ciddi advers olay"
+en = "Serious adverse event"
+abbr_tr = "CAO"
+abbr_en = "SAE"
+group = "conduct"
+see = ["advers-olay", "supheli-beklenmeyen-ciddi-advers-reaksiyon"]
+[term.def]
+tr = "Ölüme, hayati tehlikeye, hastaneye yatışa ya da yatış süresinin uzamasına, kalıcı ya da belirgin sakatlığa veya doğumsal anomaliye yol açan advers olay. “Ciddi” sözü olayın şiddetini değil sonucunu anlatır; bu olaylar kısa sürede bildirilir."
+en = "An adverse event that results in death, is life-threatening, requires or prolongs hospitalisation, causes persistent or significant disability, or is a congenital anomaly. “Serious” refers to the outcome of the event, not its intensity, and such events must be reported quickly."
+
+[[term]]
+id = "supheli-beklenmeyen-ciddi-advers-reaksiyon"
+tr = "Şüpheli beklenmeyen ciddi advers reaksiyon"
+en = "Suspected unexpected serious adverse reaction"
+abbr_tr = "SUSAR"
+abbr_en = "SUSAR"
+group = "conduct"
+see = ["ciddi-advers-olay"]
+[term.def]
+tr = "Araştırma ürünüyle ilişkili olabileceği düşünülen, ciddi ve ürünün bilinen güvenlilik bilgisiyle uyuşmayan advers reaksiyon. Düzenleyici kuruma ve etik kurula hızlandırılmış olarak bildirilir."
+en = "An adverse reaction that is suspected to be related to the investigational product, is serious, and is not consistent with the known safety information for the product. It requires expedited reporting to the regulatory authority and the ethics committee."
+
+[[term]]
+id = "arastirma-ana-dosyasi"
+tr = "Araştırma ana dosyası"
+en = "Trial master file"
+abbr_en = "TMF"
+group = "conduct"
+[term.def]
+tr = "Araştırmanın nasıl yürütüldüğünü ve verinin kalitesini değerlendirmeye olanak veren temel belgelerin tümü. Araştırma bittikten sonra da mevzuatın öngördüğü süre boyunca saklanır."
+en = "The collection of essential documents that allows the conduct of a trial and the quality of its data to be evaluated. It is kept for the period required by regulation after the trial ends."
+
+[[term]]
+id = "standart-calisma-yontemi"
+tr = "Standart çalışma yöntemi"
+en = "Standard operating procedure"
+abbr_tr = "SÇY"
+abbr_en = "SOP"
+group = "conduct"
+[term.def]
+tr = "Belirli bir işin her seferinde aynı biçimde yapılmasını sağlamak için hazırlanan ayrıntılı yazılı talimat."
+en = "Detailed written instructions that make sure a specific task is carried out the same way every time."
+
+[[term]]
+id = "arastirma-urunu"
+tr = "Araştırma ürünü"
+en = "Investigational product"
+aka_en = ["investigational medicinal product (IMP)"]
+group = "conduct"
+see = ["arastirma-brosuru"]
+[term.def]
+tr = "Klinik araştırmada sınanan ya da karşılaştırma için kullanılan ürün. Plasebo da buna dahildir."
+en = "The product being tested or used as a comparator in a clinical trial, including placebo."
+
+[[term]]
+id = "arastirma-kaydi"
+tr = "Araştırma kaydı"
+en = "Trial registration"
+group = "conduct"
+see = ["yayin-yanliligi"]
+[term.def]
+tr = "Araştırmanın temel bilgilerinin, ilk gönüllü alınmadan önce ClinicalTrials.gov gibi herkese açık bir kayıt sistemine girilmesi. Seçici raporlamayı görünür kılar. Helsinki Bildirgesi bunu ister, dergilerin çoğu da yayın koşulu sayar."
+en = "Entering the key details of a study in a public registry such as ClinicalTrials.gov before the first participant is enrolled. It makes selective reporting visible. The Declaration of Helsinki requires it and most journals make it a condition of publication."
+
+[[term]]
+id = "veri-yonetim-plani"
+tr = "Veri yönetim planı"
+en = "Data management plan"
+group = "conduct"
+[term.def]
+tr = "Verinin nasıl toplanacağını, denetleneceğini, saklanacağını, korunacağını ve paylaşılacağını tanımlayan belge."
+en = "A document that describes how data will be collected, checked, stored, protected and shared."
+
+[[term]]
+id = "takipten-cikma"
+tr = "Takipten çıkma"
+en = "Loss to follow-up"
+aka_tr = ["izlem kaybı"]
+group = "conduct"
+see = ["kayip-veri"]
+[term.def]
+tr = "Gönüllünün çalışma bitmeden izlenemez hale gelmesi ve sonuç verisinin elde edilememesi. Gruplar arasında farklı oranda olursa yanlılığa yol açar."
+en = "When a participant can no longer be followed before the study ends, so their outcome data is missing. It causes bias when it differs between the groups."
+
+[[term]]
+id = "uyunc"
+tr = "Uyunç"
+en = "Adherence"
+aka_tr = ["tedaviye uyum"]
+aka_en = ["compliance"]
+group = "conduct"
+[term.def]
+tr = "Gönüllünün araştırma girişimini protokolde tanımlandığı biçimde alma ya da uygulama düzeyi."
+en = "The extent to which a participant takes or follows the study intervention as described in the protocol."
+
+# ================================================================ İSTATİSTİK
+
+[[term]]
+id = "orneklem-buyuklugu"
+tr = "Örneklem büyüklüğü"
+en = "Sample size"
+group = "stats"
+see = ["istatistiksel-guc", "klinik-olarak-onemli-en-kucuk-fark"]
+[term.def]
+tr = "Araştırma sorusunu yeterli güçle yanıtlamak için gereken gönüllü sayısı. Beklenen etki büyüklüğüne, sonucun değişkenliğine, kabul edilen hata olasılıklarına ve beklenen kayıplara göre araştırma başlamadan hesaplanır."
+en = "The number of participants needed to answer the research question with adequate power. It is calculated before the study starts from the expected effect size, the variability of the outcome, the accepted error probabilities and the expected losses."
+
+[[term]]
+id = "istatistiksel-guc"
+tr = "İstatistiksel güç"
+en = "Statistical power"
+group = "stats"
+see = ["tip-2-hata", "orneklem-buyuklugu"]
+[term.def]
+tr = "Gerçekten var olan belirli büyüklükteki bir etkiyi çalışmanın saptayabilme olasılığı. Bir eksi Tip II hata olasılığına eşittir. Çoğu çalışma yüzde 80 ya da 90 güç hedefler."
+en = "The probability that a study will detect an effect of a given size when it truly exists. It equals one minus the probability of a type II error. Most studies aim for 80 or 90 percent."
+
+[[term]]
+id = "tip-1-hata"
+tr = "Tip I hata"
+en = "Type I error"
+aka_tr = ["yanlış pozitif", "alfa hatası"]
+aka_en = ["false positive"]
+group = "stats"
+see = ["tip-2-hata", "p-degeri"]
+[term.def]
+tr = "Gerçekte etki yokken var olduğu sonucuna varmak. Kabul edilen olasılığı alfa ile gösterilir ve çoğunlukla yüzde 5 seçilir."
+en = "Concluding that there is an effect when in truth there is none. Its accepted probability is called alpha and is usually set at 5 percent."
+
+[[term]]
+id = "tip-2-hata"
+tr = "Tip II hata"
+en = "Type II error"
+aka_tr = ["yanlış negatif", "beta hatası"]
+aka_en = ["false negative"]
+group = "stats"
+see = ["tip-1-hata", "istatistiksel-guc"]
+[term.def]
+tr = "Gerçekte var olan bir etkiyi saptayamamak. Olasılığı beta ile gösterilir; örneklem küçüldükçe artar."
+en = "Failing to detect an effect that truly exists. Its probability is called beta and rises as the sample gets smaller."
+
+[[term]]
+id = "p-degeri"
+tr = "p değeri"
+en = "p-value"
+group = "stats"
+see = ["guven-araligi", "tip-1-hata"]
+[term.def]
+tr = "Gerçekte hiçbir fark yokken, gözlenen kadar ya da daha büyük bir farkın görülme olasılığı. Etkinin büyüklüğünü ya da klinik önemini göstermez; güven aralığıyla birlikte yorumlanmalıdır."
+en = "The probability of seeing a difference at least as large as the one observed if in truth there were no difference. It says nothing about the size or clinical importance of the effect and should be read together with the confidence interval."
+
+[[term]]
+id = "guven-araligi"
+tr = "Güven aralığı"
+en = "Confidence interval"
+abbr_tr = "GA"
+abbr_en = "CI"
+group = "stats"
+see = ["p-degeri"]
+[term.def]
+tr = "Gerçek etkinin içinde bulunması beklenen değer aralığı. Yüzde 95 güven aralığı, çalışma çok kez yinelenseydi bu aralıkların yüzde 95'inin gerçek değeri içereceği anlamına gelir. Dar bir aralık daha kesin bir kestirim demektir."
+en = "The range of values within which the true effect is expected to lie. A 95 percent confidence interval means that if the study were repeated many times, 95 percent of such intervals would contain the true value. A narrow interval means a more precise estimate."
+
+[[term]]
+id = "etki-buyuklugu"
+tr = "Etki büyüklüğü"
+en = "Effect size"
+group = "stats"
+see = ["goreli-risk", "tehlike-orani", "klinik-olarak-onemli-en-kucuk-fark"]
+[term.def]
+tr = "Gruplar arasındaki farkın ya da ilişkinin büyüklüğünü gösteren ölçü: ortalama farkı, göreli risk, tehlike oranı gibi. İstatistiksel anlamlılık farkın varlığını, etki büyüklüğü ise önemini anlatır."
+en = "A measure of how large the difference or association between groups is, such as a mean difference, relative risk or hazard ratio. Statistical significance speaks to whether a difference exists; effect size speaks to whether it matters."
+
+[[term]]
+id = "goreli-risk"
+tr = "Göreli risk"
+en = "Relative risk"
+abbr_tr = "RR"
+abbr_en = "RR"
+aka_tr = ["risk oranı"]
+aka_en = ["risk ratio"]
+group = "stats"
+see = ["mutlak-risk-azalmasi", "odds-orani"]
+[term.def]
+tr = "Girişim grubundaki olay riskinin kontrol grubundaki riske oranı. 1 değeri fark olmadığını, 1'den küçük değerler riskin azaldığını gösterir."
+en = "The risk of the event in the intervention group divided by the risk in the control group. A value of 1 means no difference; values below 1 mean the risk is reduced."
+
+[[term]]
+id = "odds-orani"
+tr = "Odds oranı"
+en = "Odds ratio"
+abbr_tr = "OR"
+abbr_en = "OR"
+aka_tr = ["olasılıklar oranı"]
+group = "stats"
+see = ["goreli-risk", "olgu-kontrol-calismasi"]
+[term.def]
+tr = "Bir gruptaki olay odds değerinin diğer gruptaki odds değerine oranı. Olgu-kontrol çalışmalarının ve lojistik regresyonun temel ölçüsüdür. Olay seyrekse göreli riske yakındır; sıksa etkiyi olduğundan büyük gösterir."
+en = "The odds of the event in one group divided by the odds in the other. It is the basic measure of case-control studies and logistic regression. It approximates the relative risk when the event is rare and overstates the effect when the event is common."
+
+[[term]]
+id = "tehlike-orani"
+tr = "Tehlike oranı"
+en = "Hazard ratio"
+abbr_tr = "HR"
+abbr_en = "HR"
+aka_tr = ["hazard oranı"]
+group = "stats"
+[term.def]
+tr = "Sağkalım analizinde, bir gruptaki anlık olay hızının diğer gruptakine oranı. İzlem süresinin tamamını ve izlemden çıkanları hesaba katar."
+en = "In survival analysis, the instantaneous event rate in one group divided by that in the other. It takes into account the whole follow-up time and those who leave follow-up."
+
+[[term]]
+id = "mutlak-risk-azalmasi"
+tr = "Mutlak risk azalması"
+en = "Absolute risk reduction"
+abbr_en = "ARR"
+aka_en = ["risk difference"]
+group = "stats"
+see = ["tedavi-icin-gereken-hasta-sayisi", "goreli-risk"]
+[term.def]
+tr = "Kontrol grubundaki olay riski ile girişim grubundaki riskin farkı. Girişimin gerçek yaşamdaki yararını göreli ölçülerden daha doğrudan gösterir."
+en = "The risk of the event in the control group minus the risk in the intervention group. It shows the real-life benefit of an intervention more directly than relative measures do."
+
+[[term]]
+id = "tedavi-icin-gereken-hasta-sayisi"
+tr = "Tedavi için gereken hasta sayısı"
+en = "Number needed to treat"
+abbr_tr = "NNT"
+abbr_en = "NNT"
+group = "stats"
+see = ["mutlak-risk-azalmasi"]
+[term.def]
+tr = "Bir kişide ek bir olumsuz sonucu önlemek için belirli bir süre tedavi edilmesi gereken kişi sayısı. Mutlak risk azalmasının tersidir."
+en = "The number of people who need to be treated for a given time to prevent one additional bad outcome. It is the inverse of the absolute risk reduction."
+
+[[term]]
+id = "tedavi-amacina-gore-analiz"
+tr = "Tedavi amacına göre analiz"
+en = "Intention-to-treat analysis"
+abbr_en = "ITT"
+aka_tr = ["ITT analizi"]
+group = "stats"
+see = ["protokole-uygun-analiz"]
+[term.def]
+tr = "Gönüllülerin, tedaviyi alıp almadıklarına ya da tamamlayıp tamamlamadıklarına bakılmaksızın randomize edildikleri grupta analiz edilmesi. Randomizasyonun sağladığı dengeyi korur."
+en = "Analysing participants in the group to which they were randomized, regardless of whether they received or completed the treatment. It preserves the balance created by randomization."
+
+[[term]]
+id = "protokole-uygun-analiz"
+tr = "Protokole uygun analiz"
+en = "Per-protocol analysis"
+abbr_en = "PP"
+group = "stats"
+see = ["tedavi-amacina-gore-analiz", "asagi-olmama-calismasi"]
+[term.def]
+tr = "Yalnızca protokolü önemli bir sapma olmadan tamamlayan gönüllülerin analiz edilmesi. Randomizasyonun dengesini bozabileceği için çoğunlukla destekleyici analiz olarak sunulur; aşağı olmama çalışmalarında özellikle önemlidir."
+en = "Analysing only the participants who completed the protocol without important deviations. Because it can break the balance of randomization it is usually presented as a supporting analysis; it matters particularly in non-inferiority trials."
+
+[[term]]
+id = "ara-analiz"
+tr = "Ara analiz"
+en = "Interim analysis"
+group = "stats"
+see = ["bagimsiz-veri-izleme-komitesi"]
+[term.def]
+tr = "Çalışma tamamlanmadan, biriken veriyle yapılan ve önceden planlanan analiz. Belirgin yarar, zarar ya da yararsızlık durumunda çalışmanın erken durdurulmasına olanak verir. Tip I hatayı artırmamak için özel istatistiksel sınırlar kullanılır."
+en = "A planned analysis of the accumulating data before the study is complete. It allows a trial to stop early for clear benefit, harm or futility. Special statistical boundaries are used so that the type I error does not increase."
+
+[[term]]
+id = "alt-grup-analizi"
+tr = "Alt grup analizi"
+en = "Subgroup analysis"
+group = "stats"
+see = ["coklu-karsilastirma"]
+[term.def]
+tr = "Etkinin yaş, cinsiyet ya da hastalık şiddeti gibi özelliklere göre tanımlanan alt gruplarda ayrı ayrı incelenmesi. Önceden planlanmamışsa ve çok sayıda yapılmışsa şans bulgusu olasılığı yüksektir; yalnızca hipotez üretir."
+en = "Examining the effect separately in subgroups defined by characteristics such as age, sex or disease severity. When not prespecified and done many times, chance findings are likely; such analyses only generate hypotheses."
+
+[[term]]
+id = "coklu-karsilastirma"
+tr = "Çoklu karşılaştırma"
+en = "Multiple comparisons"
+aka_en = ["multiplicity"]
+group = "stats"
+see = ["tip-1-hata"]
+[term.def]
+tr = "Aynı veride çok sayıda istatistiksel test yapıldığında, en az birinin yalnızca şansla anlamlı çıkma olasılığının artması. Sonlanım noktalarının sıralanması ya da anlamlılık düzeyinin düzeltilmesi gibi yöntemlerle denetlenir."
+en = "The more statistical tests are run on the same data, the more likely it is that at least one is significant by chance alone. It is controlled by methods such as ordering the endpoints or adjusting the significance level."
+
+[[term]]
+id = "kayip-veri"
+tr = "Kayıp veri"
+en = "Missing data"
+aka_tr = ["eksik veri"]
+group = "stats"
+see = ["takipten-cikma"]
+[term.def]
+tr = "Toplanması planlanan ama elde edilemeyen veri. Kaybın nedeni sonuçla ilişkiliyse yanlılığa yol açar. En iyi çözüm kaybı önlemektir; analizde çoklu atama gibi yöntemler ve duyarlılık analizleri kullanılır."
+en = "Data that was planned to be collected but was not obtained. It causes bias when the reason for missingness is related to the outcome. The best remedy is prevention; analyses use methods such as multiple imputation, together with sensitivity analyses."
+
+[[term]]
+id = "estimand"
+tr = "Estimand"
+en = "Estimand"
+aka_tr = ["tahmin hedefi"]
+group = "stats"
+[term.def]
+tr = "Araştırmanın neyi kestirmeyi amaçladığının kesin tanımı: hangi toplulukta, hangi değişkende, hangi girişimler arasında, araya giren olaylar nasıl ele alınarak ve hangi özet ölçüyle karşılaştırma yapılacağını belirtir. ICH E9(R1) ile tanımlanmıştır."
+en = "The precise definition of what a trial sets out to estimate: the population, the variable, the treatments compared, how intercurrent events are handled and the summary measure. It is defined in ICH E9(R1)."
+
+[[term]]
+id = "istatistiksel-analiz-plani"
+tr = "İstatistiksel analiz planı"
+en = "Statistical analysis plan"
+abbr_tr = "İAP"
+abbr_en = "SAP"
+group = "stats"
+see = ["arastirma-protokolu"]
+[term.def]
+tr = "Protokoldeki analizlerin teknik ayrıntılarını veren belge. Körleme açılmadan ya da veri tabanı kilitlenmeden önce tamamlanır; böylece analiz kararlarının sonuçlar görülerek verilmediği gösterilir."
+en = "The document that gives the technical detail of the analyses described in the protocol. It is finalised before unblinding or database lock, which shows that analytic choices were not made after seeing the results."
+
+[[term]]
+id = "karistirici-etken"
+tr = "Karıştırıcı etken"
+en = "Confounder"
+aka_tr = ["karıştırıcı değişken"]
+aka_en = ["confounding factor"]
+group = "stats"
+see = ["yanlilik"]
+[term.def]
+tr = "Hem maruziyetle hem sonuçla ilişkili olan ve aradaki ilişkiyi olduğundan farklı gösteren üçüncü bir etken. Randomizasyon karıştırıcıları gruplara dengeli dağıtır; gözlemsel çalışmalarda tasarım ve analizle denetlenmeleri gerekir."
+en = "A third factor that is associated with both the exposure and the outcome and distorts the apparent relationship between them. Randomization balances confounders across groups; observational studies have to control them through design and analysis."
+
+[[term]]
+id = "yanlilik"
+tr = "Yanlılık"
+en = "Bias"
+aka_tr = ["taraf tutma", "sistematik hata"]
+aka_en = ["systematic error"]
+group = "stats"
+see = ["karistirici-etken", "yayin-yanliligi"]
+[term.def]
+tr = "Sonuçları gerçekten belirli bir yönde uzaklaştıran sistematik hata. Şans hatasından farklı olarak örneklem büyütülerek giderilemez. Seçim, ölçüm ve raporlama yanlılığı gibi türleri vardır."
+en = "A systematic error that pulls results away from the truth in a particular direction. Unlike random error it cannot be reduced by enlarging the sample. Types include selection, measurement and reporting bias."
+
+[[term]]
+id = "klinik-olarak-onemli-en-kucuk-fark"
+tr = "Klinik olarak önemli en küçük fark"
+en = "Minimal clinically important difference"
+abbr_en = "MCID"
+group = "stats"
+see = ["etki-buyuklugu", "orneklem-buyuklugu"]
+[term.def]
+tr = "Bir sonuç ölçütünde hastaların anlamlı bulduğu en küçük değişim. Örneklem büyüklüğü hesabında hedef fark olarak ve sonuçların klinik önemini yorumlarken kullanılır."
+en = "The smallest change in an outcome that patients perceive as meaningful. It is used as the target difference in sample size calculations and when judging the clinical importance of results."
+
+# ================================================================ KANIT VE RAPORLAMA
+
+[[term]]
+id = "consort"
+tr = "CONSORT"
+en = "CONSORT"
+group = "evidence"
+see = ["spirit", "randomize-kontrollu-calisma"]
+[term.def]
+tr = "Randomize çalışmaların raporlanması için kontrol listesi ve akış şeması. Güncel sürümü CONSORT 2025, 30 maddeden oluşur. Dergilerin çoğu makaleyle birlikte doldurulmuş listeyi ister."
+en = "A checklist and flow diagram for reporting randomized trials. The current version, CONSORT 2025, has 30 items. Most journals ask for the completed checklist with the manuscript."
+
+[[term]]
+id = "spirit"
+tr = "SPIRIT"
+en = "SPIRIT"
+group = "evidence"
+see = ["consort", "arastirma-protokolu"]
+[term.def]
+tr = "Klinik araştırma protokollerinde bulunması gereken maddeleri tanımlayan kılavuz. Güncel sürümü SPIRIT 2025, 34 maddelik bir kontrol listesi içerir."
+en = "A guideline defining the items a clinical trial protocol should contain. The current version, SPIRIT 2025, includes a 34-item checklist."
+
+[[term]]
+id = "strobe"
+tr = "STROBE"
+en = "STROBE"
+group = "evidence"
+see = ["gozlemsel-calisma"]
+[term.def]
+tr = "Gözlemsel çalışmaların (kohort, olgu-kontrol, kesitsel) raporlanması için 22 maddelik kontrol listesi."
+en = "A 22-item checklist for reporting observational studies (cohort, case-control and cross-sectional)."
+
+[[term]]
+id = "prisma"
+tr = "PRISMA"
+en = "PRISMA"
+group = "evidence"
+see = ["sistematik-derleme", "meta-analiz"]
+[term.def]
+tr = "Sistematik derlemelerin ve meta-analizlerin raporlanması için kılavuz. PRISMA 2020, 27 maddelik bir kontrol listesi ve bir akış şeması içerir."
+en = "A guideline for reporting systematic reviews and meta-analyses. PRISMA 2020 includes a 27-item checklist and a flow diagram."
+
+[[term]]
+id = "sistematik-derleme"
+tr = "Sistematik derleme"
+en = "Systematic review"
+group = "evidence"
+see = ["meta-analiz", "prisma"]
+[term.def]
+tr = "Belirli bir soruya ilişkin bütün uygun çalışmaları, önceden tanımlanmış ve yinelenebilir yöntemlerle bulan, değerlendiren ve özetleyen derleme. Protokolünün önceden kaydedilmesi beklenir."
+en = "A review that finds, appraises and summarises all eligible studies on a specific question using predefined, reproducible methods. Its protocol is expected to be registered in advance."
+
+[[term]]
+id = "meta-analiz"
+tr = "Meta-analiz"
+en = "Meta-analysis"
+group = "evidence"
+see = ["orman-grafigi", "heterojenlik"]
+[term.def]
+tr = "Birden çok çalışmanın sonuçlarını tek bir özet kestirimde birleştiren istatistiksel yöntem. Çoğunlukla bir sistematik derlemenin parçasıdır ve sonucu orman grafiğiyle gösterilir."
+en = "A statistical method that combines the results of several studies into a single summary estimate. It is usually part of a systematic review and is displayed as a forest plot."
+
+[[term]]
+id = "orman-grafigi"
+tr = "Orman grafiği"
+en = "Forest plot"
+group = "evidence"
+see = ["meta-analiz", "guven-araligi"]
+[term.def]
+tr = "Her çalışmanın etki kestirimini bir kare, güven aralığını yatay bir çizgi ile gösteren grafik. Karenin büyüklüğü çalışmanın ağırlığını, en alttaki elmas birleştirilmiş sonucu gösterir. Dikey çizgi etkinin olmadığı değerdir."
+en = "A chart that shows each study's effect estimate as a square and its confidence interval as a horizontal line. The size of the square reflects the weight of the study, and the diamond at the bottom shows the pooled result. The vertical line marks no effect."
+
+[[term]]
+id = "heterojenlik"
+tr = "Heterojenlik"
+en = "Heterogeneity"
+group = "evidence"
+see = ["meta-analiz"]
+[term.def]
+tr = "Bir meta-analizdeki çalışmaların sonuçları arasında şansla açıklanamayacak ölçüde farklılık olması. I² istatistiğiyle ölçülür; yüksekse sonuçları tek bir sayıda birleştirmek yanıltıcı olabilir."
+en = "Variation between the results of the studies in a meta-analysis beyond what chance would explain. It is quantified with the I² statistic; when it is high, pooling the results into one number can mislead."
+
+[[term]]
+id = "yayin-yanliligi"
+tr = "Yayın yanlılığı"
+en = "Publication bias"
+group = "evidence"
+see = ["arastirma-kaydi", "yanlilik"]
+[term.def]
+tr = "Olumlu ya da istatistiksel olarak anlamlı sonuçların yayımlanma olasılığının daha yüksek olması. Yayımlanmış literatürün girişimleri olduğundan daha etkili göstermesine yol açar."
+en = "The tendency for positive or statistically significant results to be more likely to be published. It makes the published literature show interventions as more effective than they are."
+
+[[term]]
+id = "grade"
+tr = "GRADE"
+en = "GRADE"
+group = "evidence"
+see = ["sistematik-derleme"]
+[term.def]
+tr = "Bir sonuca ilişkin kanıtın kesinliğini yüksek, orta, düşük ya da çok düşük olarak derecelendiren yaklaşım. Yanlılık riski, tutarsızlık, dolaylılık, kesinlik eksikliği ve yayın yanlılığı göz önüne alınır."
+en = "An approach that rates the certainty of the evidence for an outcome as high, moderate, low or very low. It considers risk of bias, inconsistency, indirectness, imprecision and publication bias."
+
+[[term]]
+id = "gercek-yasam-verisi"
+tr = "Gerçek yaşam verisi"
+en = "Real-world data"
+abbr_en = "RWD"
+group = "evidence"
+[term.def]
+tr = "Olağan sağlık hizmeti sırasında, araştırma amacı dışında toplanan veriler: elektronik sağlık kayıtları, geri ödeme kayıtları, hasta kayıt sistemleri gibi. Bu verilerin analizinden elde edilen kanıta gerçek yaşam kanıtı denir."
+en = "Data collected during routine health care rather than for research, such as electronic health records, claims data and patient registries. Evidence derived from analysing such data is called real-world evidence."
+
+[[term]]
+id = "hakem-degerlendirmesi"
+tr = "Hakem değerlendirmesi"
+en = "Peer review"
+group = "evidence"
+[term.def]
+tr = "Bir makalenin yayımlanmadan önce aynı alandaki bağımsız uzmanlarca yöntem, sonuç ve yorum açısından değerlendirilmesi. Hataları azaltır ama tümünü yakalamaz."
+en = "The evaluation of a manuscript by independent experts in the same field before publication, covering its methods, results and interpretation. It reduces errors but does not catch all of them."
+
+[[term]]
+id = "yazarlik-olcutleri"
+tr = "Yazarlık ölçütleri"
+en = "Authorship criteria"
+group = "evidence"
+see = ["cikar-catismasi"]
+[term.def]
+tr = "ICMJE önerilerine göre yazar sayılmak için dört koşulun tümü gerekir: çalışmaya önemli katkı, metnin yazımına ya da eleştirel gözden geçirilmesine katılma, son halini onaylama ve çalışmanın bütününden sorumlu olmayı kabul etme."
+en = "According to the ICMJE recommendations, authorship requires all four of the following: a substantial contribution to the work, drafting or critically revising the text, approving the final version, and agreeing to be accountable for the work as a whole."
+
+[[term]]
+id = "yagmaci-dergi"
+tr = "Yağmacı dergi"
+en = "Predatory journal"
+aka_tr = ["yırtıcı dergi", "şaibeli dergi"]
+group = "evidence"
+see = ["hakem-degerlendirmesi"]
+[term.def]
+tr = "Yazarlardan ücret alan ama gerçek bir hakem değerlendirmesi ve yayın denetimi yapmayan dergi. Dergi seçerken Think. Check. Submit. gibi kontrol listeleri yardımcı olur."
+en = "A journal that charges authors but provides no real peer review or editorial oversight. Checklists such as Think. Check. Submit. help when choosing a journal."

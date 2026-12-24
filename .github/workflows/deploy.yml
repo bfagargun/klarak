@@ -1,0 +1,49 @@
+# Siteyi üretir ve GitHub Pages'e gönderir.
+# Depo özelken yalnızca üretim ve denetim adımı çalışır; yayın adımı depo herkese açık olunca devreye girer.
+# Gereken tek ayar: Settings > Pages > Source: GitHub Actions
+name: Siteyi yayımla
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Üret ve denetle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Kurulum gerekmez: ubuntu-latest üzerindeki Python (3.12+) yeterlidir.
+      - name: Siteyi üret (içerik ve iç bağlantı denetimi dahil)
+        run: |
+          python3 --version
+          python3 build.py
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/configure-pages@v5
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: GitHub Pages'e gönder
+    if: ${{ !github.event.repository.private }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

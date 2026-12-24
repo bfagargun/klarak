@@ -1,0 +1,453 @@
+# Kaynak rehberi.
+# Yeni kaynak eklemek için dosyanın sonuna bir [[resource]] bloğu ekleyin:
+#   title  : kaynağın adı (özgün adıyla)
+#   org    : yayımlayan kurum
+#   year   : güncel sürümün yılı (isteğe bağlı)
+#   url    : yayımlayan kurumun kendi sayfası, https:// ile
+#   cat    : aşağıdaki [categories.*] anahtarlarından biri
+#   langs  : kaynağın dili, ["tr"], ["en"] ya da ["tr", "en"]
+#   note   : ne işe yaradığı, bir iki cümle, iki dilde
+#   access : kayıt ya da ücret gerekiyorsa kısa not (isteğe bağlı)
+
+footnote = { tr = "Bir kaynağın burada yer alması, içeriğinin bütünüyle onaylandığı anlamına gelmez. Bağlantılar her hafta otomatik olarak denetlenir. Çalışmayan bir bağlantı görürseniz [Katkı](page:contribute) sayfasından bildirebilirsiniz.", en = "Listing a resource here does not mean endorsing all of its content. Links are checked automatically every week. If you find a broken link, you can report it on the [Contribute](page:contribute) page." }
+
+[meta]
+title = { tr = "Kaynak rehberi", en = "Resource guide" }
+description = { tr = "Klinik araştırma için seçilmiş kaynaklar: ICH kılavuzları, etik ilkeler, Türkiye'deki mevzuat, raporlama kılavuzları, kayıt sistemleri, ücretsiz eğitimler ve araçlar.", en = "Curated resources for clinical research: ICH guidelines, ethical principles, Turkish regulations, reporting guidelines, registries, free courses and tools." }
+
+[head]
+eyebrow = { tr = "Kaynaklar", en = "Resources" }
+title = { tr = "Klinik araştırma için seçilmiş kaynaklar", en = "Curated resources for clinical research" }
+lead = { tr = "Kılavuzlar, mevzuat, raporlama standartları, kayıt sistemleri, eğitimler ve araçlar. Her bağlantı yayımlayan kurumun kendi sayfasına gider.", en = "Guidelines, regulations, reporting standards, registries, courses and tools. Every link goes to the page of the body that publishes it." }
+
+[labels]
+meta = { tr = "{n} kaynak · {k} başlık · son gözden geçirme {date}", en = "{n} resources · {k} topics · last reviewed {date}" }
+all = { tr = "Tümü", en = "All" }
+search = { tr = "Kaynak ara", en = "Search resources" }
+filter = { tr = "Başlığa göre süz", en = "Filter by topic" }
+count_one = { tr = "1 kaynak gösteriliyor", en = "Showing 1 resource" }
+count = { tr = "{n} kaynak gösteriliyor", en = "Showing {n} resources" }
+empty = { tr = "Aramanıza uyan kaynak bulunamadı. Başka bir sözcük deneyin ya da süzgeci kaldırın.", en = "No resources match your search. Try another word or clear the filter." }
+
+# ---------------------------------------------------------------- başlıklar (sayfadaki sıra budur)
+
+[categories.core]
+title = { tr = "İyi klinik uygulamalar ve temel kılavuzlar", en = "Good clinical practice and core guidance" }
+short = { tr = "Temel kılavuzlar", en = "Core guidance" }
+note = { tr = "Bir klinik araştırmanın nasıl tasarlanıp yürütüleceğini tanımlayan uluslararası metinler. İlk okunacaklar bunlardır.", en = "The international texts that define how a clinical trial is designed and run. Start here." }
+
+[categories.ethics]
+title = { tr = "Etik ilkeler", en = "Ethical principles" }
+short = { tr = "Etik", en = "Ethics" }
+note = { tr = "İnsanlarla yapılan araştırmaların dayandığı temel etik belgeler.", en = "The foundational ethics documents for research involving people." }
+
+[categories.turkiye]
+title = { tr = "Türkiye'de mevzuat ve başvuru", en = "Regulation and applications in Türkiye" }
+short = { tr = "Türkiye", en = "Türkiye" }
+note = { tr = "Düzenleyici kurumun sayfaları ve yürürlükteki yönetmelikler. Mevzuat sık değişir; her zaman güncel metne bakın.", en = "The regulator's pages and the regulations in force. Regulations change often; always check the current text." }
+
+[categories.reporting]
+title = { tr = "Raporlama kılavuzları", en = "Reporting guidelines" }
+short = { tr = "Raporlama", en = "Reporting" }
+note = { tr = "Çalışma türüne göre bir makalede ya da protokolde neyin yazılması gerektiğini gösteren kontrol listeleri.", en = "Checklists that say what a paper or protocol should contain, by type of study." }
+
+[categories.registries]
+title = { tr = "Araştırma kayıt sistemleri", en = "Study registries" }
+short = { tr = "Kayıt", en = "Registries" }
+note = { tr = "Araştırmanızı kaydedebileceğiniz ve süren ya da tamamlanmış çalışmaları arayabileceğiniz sistemler.", en = "Where you can register your study and search for ongoing or completed ones." }
+
+[categories.evidence]
+title = { tr = "Kanıt sentezi ve eleştirel değerlendirme", en = "Evidence synthesis and critical appraisal" }
+short = { tr = "Kanıt sentezi", en = "Evidence synthesis" }
+note = { tr = "Sistematik derleme yapmak ve bir çalışmanın güvenilirliğini değerlendirmek için başvuru kaynakları.", en = "Reference works for doing systematic reviews and judging how trustworthy a study is." }
+
+[categories.stats]
+title = { tr = "İstatistik ve örneklem büyüklüğü", en = "Statistics and sample size" }
+short = { tr = "İstatistik", en = "Statistics" }
+note = { tr = "Ücretsiz ve açık kaynaklı analiz araçları.", en = "Free and open-source analysis tools." }
+
+[categories.training]
+title = { tr = "Ücretsiz eğitimler", en = "Free courses" }
+short = { tr = "Eğitim", en = "Courses" }
+note = { tr = "Kendi hızınızda izleyebileceğiniz çevrim içi dersler. Bir eğitim belgesinin kurumunuzda geçerli olup olmadığını önceden sorun.", en = "Online courses you can follow at your own pace. Ask in advance whether a certificate is accepted at your institution." }
+
+[categories.publishing]
+title = { tr = "Yayın ve tez", en = "Publishing and theses" }
+short = { tr = "Yayın ve tez", en = "Publishing" }
+note = { tr = "Makale yazarken, dergi seçerken ve tez tararken işe yarayan kaynaklar.", en = "Useful when writing a paper, choosing a journal and searching theses." }
+
+# ---------------------------------------------------------------- temel kılavuzlar
+
+[[resource]]
+title = "ICH E6(R3) Good Clinical Practice"
+org = "ICH"
+year = 2025
+url = "https://ich.org/guidelines/e6/"
+cat = "core"
+langs = ["en"]
+note = { tr = "İyi Klinik Uygulamaları kılavuzunun güncel sürümü. İlkeler bölümü ile Ek 1, Ocak 2025'te kabul edildi; merkezi olmayan ve pragmatik tasarımları ele alan Ek 2 bunu Haziran 2026'da izledi. Klinik araştırmada görev alan herkesin temel metnidir.", en = "The current version of the Good Clinical Practice guideline. The Principles and Annex 1 were adopted in January 2025; Annex 2, on decentralised and pragmatic designs, followed in June 2026. The core text for everyone involved in clinical trials." }
+
+[[resource]]
+title = "ICH E8(R1) General Considerations for Clinical Studies"
+org = "ICH"
+year = 2021
+url = "https://database.ich.org/sites/default/files/ICH_E8-R1_Guideline_Step4_2021_1006.pdf"
+cat = "core"
+langs = ["en"]
+note = { tr = "Kaliteyi araştırmanın tasarımına baştan yerleştirme yaklaşımını ve kalite için kritik etkenleri anlatır. Klinik geliştirmenin bütününe bakan kısa bir giriş metnidir.", en = "Explains quality by design and the factors critical to quality. A short introduction that looks at clinical development as a whole." }
+
+[[resource]]
+title = "ICH E9 Statistical Principles for Clinical Trials"
+org = "ICH (EMA sayfası)"
+year = 1998
+url = "https://www.ema.europa.eu/en/ich-e9-statistical-principles-clinical-trials-scientific-guideline"
+cat = "core"
+langs = ["en"]
+note = { tr = "Klinik araştırmalarda istatistiğin temel ilkeleri: tasarım, yanlılığın önlenmesi, analiz kümeleri, çoklu karşılaştırma ve raporlama.", en = "The basic statistical principles for clinical trials: design, avoiding bias, analysis sets, multiplicity and reporting." }
+
+[[resource]]
+title = "ICH E9(R1) Estimands and Sensitivity Analysis"
+org = "ICH"
+year = 2019
+url = "https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf"
+cat = "core"
+langs = ["en"]
+note = { tr = "E9 kılavuzuna ek. Estimand çerçevesini tanımlar: araştırma sorusunun, araya giren olaylar da hesaba katılarak kesin biçimde nasıl kurulacağını anlatır.", en = "The addendum to E9. It defines the estimand framework: how to state the trial question precisely, taking intercurrent events into account." }
+
+[[resource]]
+title = "Guidance for Best Practices for Clinical Trials"
+org = "World Health Organization"
+year = 2024
+url = "https://www.who.int/publications/i/item/9789240097711"
+cat = "core"
+langs = ["en"]
+note = { tr = "Dünya Sağlık Örgütünün, her gelir düzeyindeki ülke ve her tür girişim için iyi tasarlanmış ve iyi yürütülen araştırmaların ortak özelliklerini anlatan kılavuzu.", en = "WHO guidance on the shared features of well-designed and well-run trials, for countries at every income level and for every kind of intervention." }
+
+# ---------------------------------------------------------------- etik
+
+[[resource]]
+title = "WMA Declaration of Helsinki"
+org = "World Medical Association"
+year = 2024
+url = "https://www.wma.net/policies-post/wma-declaration-of-helsinki/"
+cat = "ethics"
+langs = ["en"]
+note = { tr = "İnsan katılımcılarla yapılan tıbbi araştırmaların temel etik ilkeleri. Son gözden geçirme Ekim 2024'te kabul edildi.", en = "The core ethical principles for medical research involving human participants. The latest revision was adopted in October 2024." }
+
+[[resource]]
+title = "International Ethical Guidelines for Health-related Research Involving Humans"
+org = "CIOMS"
+year = 2016
+url = "https://cioms.ch/publications/product/international-ethical-guidelines-for-health-related-research-involving-humans/"
+cat = "ethics"
+langs = ["en"]
+note = { tr = "Helsinki Bildirgesi'ndeki ilkelerin uygulamada nasıl yorumlanacağını 25 kılavuz ve açıklamalarıyla anlatır. Kaynakları kısıtlı ortamlardaki araştırmalara ayrıca yer verir.", en = "Shows in 25 guidelines with commentary how the principles of the Declaration of Helsinki apply in practice, with particular attention to research in low-resource settings." }
+
+[[resource]]
+title = "The Belmont Report"
+org = "U.S. Department of Health and Human Services"
+year = 1979
+url = "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"
+cat = "ethics"
+langs = ["en"]
+note = { tr = "Kişilere saygı, yararlılık ve adalet ilkelerini tanımlayan klasik metin. Kısadır ve araştırma etiğine giriş için hâlâ en iyi başlangıçlardan biridir.", en = "The classic text that defines respect for persons, beneficence and justice. It is short and still one of the best introductions to research ethics." }
+
+# ---------------------------------------------------------------- Türkiye
+
+[[resource]]
+title = { tr = "TİTCK Klinik Araştırmalar", en = "TİTCK Clinical Trials" }
+org = "Türkiye İlaç ve Tıbbi Cihaz Kurumu"
+url = "https://www.titck.gov.tr/faaliyetalanlari/ilac/klinik-arastirmalar"
+cat = "turkiye"
+langs = ["tr"]
+note = { tr = "İlaç klinik araştırmaları için mevzuat, kılavuzlar, başvuru formları ve sık sorulan sorular. 27 Mayıs 2023 tarihli Beşeri Tıbbi Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik ve sonraki değişiklikleri buradan izlenir.", en = "Regulations, guidance, application forms and frequently asked questions for clinical trials of medicines in Türkiye, including the Regulation on Clinical Trials of Medicinal Products for Human Use of 27 May 2023 and its amendments." }
+
+[[resource]]
+title = { tr = "TİTCK Tıbbi Cihazda Klinik Araştırmalar", en = "TİTCK Clinical Investigations of Medical Devices" }
+org = "Türkiye İlaç ve Tıbbi Cihaz Kurumu"
+url = "https://www.titck.gov.tr/faaliyetalanlari/tibbicihaz/tibbi-cihazda-klinik-arastirmalar"
+cat = "turkiye"
+langs = ["tr"]
+note = { tr = "Tıbbi cihaz klinik araştırmaları ve performans çalışmaları için tanımlar, başvuru ve izin süreci. Dayanak, 8 Temmuz 2022 tarihli ve 31890 sayılı Resmî Gazete'de yayımlanan Tıbbi Cihaz Klinik Araştırmaları Yönetmeliği'dir.", en = "Definitions and the application and authorisation process for clinical investigations of medical devices and performance studies. Based on the Regulation on Clinical Investigations of Medical Devices published in the Official Gazette of 8 July 2022, issue 31890." }
+
+[[resource]]
+title = { tr = "Lisansüstü Eğitim ve Öğretim Yönetmeliği", en = "Regulation on Graduate Education" }
+org = "Yükseköğretim Kurulu · Mevzuat Bilgi Sistemi"
+year = 2016
+url = "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5"
+cat = "turkiye"
+langs = ["tr"]
+note = { tr = "Yüksek lisans ve doktora programlarının çerçevesini çizen yönetmelik: dersler, süreler, yeterlik sınavı, tez izleme komitesi ve savunma. [Doktora yolu](page:journey) sayfası bu metne dayanır.", en = "The regulation that sets the framework for master's and doctoral programmes in Türkiye: courses, time limits, the qualifying exam, the thesis monitoring committee and the defence. The [PhD journey](page:journey) page is based on it." }
+
+# ---------------------------------------------------------------- raporlama
+
+[[resource]]
+title = "CONSORT 2025 · SPIRIT 2025"
+org = "CONSORT ve SPIRIT grupları"
+year = 2025
+url = "https://www.consort-spirit.org/"
+cat = "reporting"
+langs = ["en"]
+note = { tr = "Randomize çalışmaların raporlanması için 30 maddelik CONSORT 2025 kontrol listesi ve akış şeması ile protokoller için 34 maddelik SPIRIT 2025. Açıklama belgeleri ve uzantılar da buradadır.", en = "The 30-item CONSORT 2025 checklist and flow diagram for reporting randomized trials and the 34-item SPIRIT 2025 for protocols, with the explanation documents and extensions." }
+
+[[resource]]
+title = "EQUATOR Network"
+org = "EQUATOR Network"
+url = "https://www.equator-network.org/"
+cat = "reporting"
+langs = ["en"]
+note = { tr = "Sağlık araştırmaları için raporlama kılavuzlarının kapsamlı kütüphanesi. Çalışma türünüze uygun kılavuzu bulmak için ilk bakılacak yerdir.", en = "A comprehensive library of reporting guidelines for health research. The first place to look for the guideline that fits your type of study." }
+
+[[resource]]
+title = "STROBE"
+org = "STROBE Initiative"
+url = "https://www.strobe-statement.org/"
+cat = "reporting"
+langs = ["en"]
+note = { tr = "Gözlemsel çalışmalar için: kohort, olgu-kontrol ve kesitsel çalışmaların raporlanmasında kullanılan kontrol listeleri.", en = "For observational studies: checklists for reporting cohort, case-control and cross-sectional studies." }
+
+[[resource]]
+title = "PRISMA 2020"
+org = "PRISMA"
+year = 2020
+url = "https://www.prisma-statement.org/"
+cat = "reporting"
+langs = ["en"]
+note = { tr = "Sistematik derleme ve meta-analizler için 27 maddelik kontrol listesi ve akış şeması. Kapsam belirleme derlemeleri ve protokoller için uzantıları vardır.", en = "A 27-item checklist and flow diagram for systematic reviews and meta-analyses, with extensions for scoping reviews and protocols." }
+
+[[resource]]
+title = "STARD 2015"
+org = "EQUATOR Network"
+year = 2015
+url = "https://www.equator-network.org/reporting-guidelines/stard/"
+cat = "reporting"
+langs = ["en"]
+note = { tr = "Tanısal doğruluk çalışmalarının raporlanması için kontrol listesi ve akış şeması.", en = "A checklist and flow diagram for reporting diagnostic accuracy studies." }
+
+[[resource]]
+title = "TRIPOD+AI"
+org = "TRIPOD"
+year = 2024
+url = "https://www.tripod-statement.org/"
+cat = "reporting"
+langs = ["en"]
+note = { tr = "Tanı ve prognoz için geliştirilen tahmin modellerinin raporlanması. 2024 sürümü, makine öğrenmesiyle geliştirilen modelleri de kapsar.", en = "Reporting of prediction models for diagnosis and prognosis. The 2024 version also covers models developed with machine learning." }
+
+[[resource]]
+title = "CARE"
+org = "CARE Group"
+url = "https://www.care-statement.org/"
+cat = "reporting"
+langs = ["en"]
+note = { tr = "Olgu sunumlarının yazımı için kontrol listesi ve yazım kılavuzu.", en = "A checklist and writing guidance for case reports." }
+
+# ---------------------------------------------------------------- kayıt sistemleri
+
+[[resource]]
+title = "ClinicalTrials.gov"
+org = "U.S. National Library of Medicine"
+url = "https://clinicaltrials.gov/"
+cat = "registries"
+langs = ["en"]
+note = { tr = "Dünyanın en büyük klinik araştırma kayıt sistemi. Araştırmanızı kaydedebilir, benzer çalışmaların tasarımını ve sonlanım noktalarını inceleyebilirsiniz.", en = "The largest clinical study registry in the world. Register your study here, or look up the design and endpoints of similar studies." }
+
+[[resource]]
+title = "WHO ICTRP"
+org = "World Health Organization"
+url = "https://www.who.int/tools/clinical-trials-registry-platform"
+cat = "registries"
+langs = ["en"]
+note = { tr = "Dünya Sağlık Örgütünün Uluslararası Klinik Araştırmalar Kayıt Platformu. Birincil kayıt sistemlerini tek bir arama kapısında birleştirir ve kayıtta bulunması gereken asgari bilgileri tanımlar.", en = "The WHO International Clinical Trials Registry Platform. It brings the primary registries together in one search portal and defines the minimum data set a registration should contain." }
+
+[[resource]]
+title = "EU Clinical Trials"
+org = "European Medicines Agency"
+url = "https://euclinicaltrials.eu/"
+cat = "registries"
+langs = ["en"]
+note = { tr = "Avrupa Birliği ve Avrupa Ekonomik Alanı'nda yürütülen ilaç klinik araştırmalarının herkese açık arama sayfası (CTIS).", en = "The public search site for clinical trials of medicines run in the European Union and European Economic Area (CTIS)." }
+
+[[resource]]
+title = "ISRCTN"
+org = "ISRCTN Registry"
+url = "https://www.isrctn.com/"
+cat = "registries"
+langs = ["en"]
+note = { tr = "Dünya Sağlık Örgütünün tanıdığı birincil kayıt sistemlerinden biri. Girişimsel ve gözlemsel her tür sağlık araştırmasını kabul eder.", en = "One of the primary registries recognised by WHO. It accepts all kinds of health research, interventional and observational." }
+access = { tr = "Kayıt ücretlidir", en = "Registration fee applies" }
+
+[[resource]]
+title = "PROSPERO"
+org = "University of York, Centre for Reviews and Dissemination"
+url = "https://www.crd.york.ac.uk/prospero/"
+cat = "registries"
+langs = ["en"]
+note = { tr = "Sistematik derleme protokollerinin uluslararası kayıt sistemi. Derlemeye başlamadan önce protokolünüzü kaydedin ve aynı sorunun çalışılıp çalışılmadığına bakın.", en = "The international register of systematic review protocols. Register your protocol before you start, and check whether the same question is already being reviewed." }
+
+# ---------------------------------------------------------------- kanıt sentezi
+
+[[resource]]
+title = "Cochrane Handbook for Systematic Reviews of Interventions"
+org = "Cochrane"
+year = 2024
+url = "https://www.cochrane.org/authors/handbooks-and-manuals/handbook"
+cat = "evidence"
+langs = ["en"]
+note = { tr = "Girişimlerin sistematik derlemeleri için yöntem el kitabı. Soru kurmaktan meta-analize ve kanıtın yorumuna kadar her adımı anlatır; çevrim içi sürümü ücretsizdir.", en = "The methods handbook for systematic reviews of interventions, covering every step from framing the question to meta-analysis and interpreting the evidence. The online version is free." }
+
+[[resource]]
+title = "RoB 2"
+org = "Cochrane Methods"
+year = 2019
+url = "https://methods.cochrane.org/bias/resources/rob-2"
+cat = "evidence"
+langs = ["en"]
+note = { tr = "Randomize çalışmalarda yanlılık riskini beş alanda değerlendiren araç. Bir makaleyi eleştirel okurken de iyi bir yol göstericidir.", en = "The tool for assessing risk of bias in randomized trials across five domains. Also a good guide when reading a paper critically." }
+
+[[resource]]
+title = "GRADE Handbook"
+org = "GRADE Working Group"
+url = "https://gdt.gradepro.org/app/handbook/handbook.html"
+cat = "evidence"
+langs = ["en"]
+note = { tr = "Kanıtın kesinliğini derecelendirmek ve öneri oluşturmak için GRADE yaklaşımının el kitabı.", en = "The handbook of the GRADE approach for rating the certainty of evidence and making recommendations." }
+
+[[resource]]
+title = "Catalogue of Bias"
+org = "Centre for Evidence-Based Medicine, University of Oxford"
+url = "https://catalogofbias.org/"
+cat = "evidence"
+langs = ["en"]
+note = { tr = "Sağlık araştırmalarını etkileyen yanlılık türlerinin örnekli kataloğu: her biri için tanım, etkisi ve önleme yolları.", en = "A catalogue of the biases that affect health research, each with a definition, examples, its impact and ways to prevent it." }
+
+[[resource]]
+title = "Cochrane Library"
+org = "Cochrane"
+url = "https://www.cochranelibrary.com/"
+cat = "evidence"
+langs = ["en"]
+note = { tr = "Cochrane sistematik derlemelerinin ve kontrollü çalışmalar kayıt veri tabanının (CENTRAL) arama sayfası.", en = "The search site for Cochrane systematic reviews and the CENTRAL register of controlled trials." }
+access = { tr = "Bazı tam metinler abonelik ister", en = "Some full texts need a subscription" }
+
+# ---------------------------------------------------------------- istatistik
+
+[[resource]]
+title = "G*Power"
+org = "Heinrich-Heine-Universität Düsseldorf"
+url = "https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower"
+cat = "stats"
+langs = ["en"]
+note = { tr = "Güç analizi ve örneklem büyüklüğü hesabı için ücretsiz program. Sık kullanılan testlerin çoğunu kapsar; Windows ve macOS sürümleri vardır.", en = "A free program for power analysis and sample size calculation. It covers most commonly used tests and runs on Windows and macOS." }
+
+[[resource]]
+title = "jamovi"
+org = "The jamovi project"
+url = "https://www.jamovi.org/"
+cat = "stats"
+langs = ["en"]
+note = { tr = "R üzerine kurulu, menülerle kullanılan ücretsiz ve açık kaynaklı istatistik programı. Yapılan her analiz R koduna dönüştürülebilir.", en = "A free, open-source statistics program built on R and driven by menus. Every analysis can be turned into R code." }
+
+[[resource]]
+title = "JASP"
+org = "University of Amsterdam"
+url = "https://jasp-stats.org/"
+cat = "stats"
+langs = ["en"]
+note = { tr = "Klasik ve Bayesçi analizleri aynı arayüzde sunan ücretsiz ve açık kaynaklı istatistik programı.", en = "A free, open-source statistics program that offers classical and Bayesian analyses in the same interface." }
+
+[[resource]]
+title = "R"
+org = "The R Foundation"
+url = "https://www.r-project.org/"
+cat = "stats"
+langs = ["en"]
+note = { tr = "İstatistiksel hesaplama ve grafik için ücretsiz programlama dili ve ortamı. Analizin kodla yazılması, sonuçların yinelenebilir olmasını sağlar.", en = "A free language and environment for statistical computing and graphics. Writing the analysis as code makes the results reproducible." }
+
+# ---------------------------------------------------------------- eğitim
+
+[[resource]]
+title = "Good Clinical Practice Course"
+org = "NIDA Clinical Trials Network"
+year = 2026
+url = "https://gcp.nidatraining.org/"
+cat = "training"
+langs = ["en"]
+note = { tr = "ICH E6(R3) ile uyumlu, çevrim içi İyi Klinik Uygulamaları eğitimi. Yaklaşık 4-6 saat sürer ve sonunda belge verir.", en = "An online Good Clinical Practice course aligned with ICH E6(R3). It takes about 4-6 hours and ends with a certificate." }
+access = { tr = "Ücretsiz kayıt gerekir", en = "Free registration needed" }
+
+[[resource]]
+title = "ICH E6(R3) Training Materials"
+org = "ICH"
+url = "https://ich.org/training-materials/e6-r3-training/"
+cat = "training"
+langs = ["en"]
+note = { tr = "Kılavuzu yazan kuruluşun kendi eğitim materyalleri: E6(R3) ile neyin değiştiğini ve ilkelerin nasıl uygulanacağını anlatır.", en = "Training materials from the body that wrote the guideline, explaining what changed with E6(R3) and how to apply its principles." }
+
+[[resource]]
+title = "Introduction to the Principles and Practice of Clinical Research"
+org = "NIH Clinical Center"
+url = "https://ocreco.od.nih.gov/courses/ippcr.html"
+cat = "training"
+langs = ["en"]
+note = { tr = "ABD Ulusal Sağlık Enstitülerinin klinik araştırmaya giriş dersi: tasarım, biyoistatistik, etik ve düzenleyici konular.", en = "The introductory course on clinical research from the U.S. National Institutes of Health: design, biostatistics, ethics and regulatory topics." }
+access = { tr = "Ücretsiz kayıt gerekir", en = "Free registration needed" }
+
+[[resource]]
+title = "Global Health Training Centre"
+org = "The Global Health Network"
+url = "https://globalhealthtrainingcentre.tghn.org/elearning/"
+cat = "training"
+langs = ["en"]
+note = { tr = "Klinik araştırma konusunda kısa, ücretsiz çevrim içi dersler: İyi Klinik Uygulamaları, araştırma etiği, veri yönetimi ve daha fazlası.", en = "Short, free online courses on clinical research: Good Clinical Practice, research ethics, data management and more." }
+access = { tr = "Ücretsiz kayıt gerekir", en = "Free registration needed" }
+
+# ---------------------------------------------------------------- yayın ve tez
+
+[[resource]]
+title = "ICMJE Recommendations"
+org = "International Committee of Medical Journal Editors"
+year = 2026
+url = "https://www.icmje.org/recommendations/"
+cat = "publishing"
+langs = ["en"]
+note = { tr = "Tıp dergilerinde yazarlık ölçütleri, çıkar çatışması beyanı, araştırma kaydı ve veri paylaşımı için ortak kurallar. Dergilerin çoğu bu önerileri izler.", en = "The shared rules of medical journals on authorship criteria, disclosure of interests, trial registration and data sharing. Most journals follow them." }
+
+[[resource]]
+title = "COPE"
+org = "Committee on Publication Ethics"
+url = "https://publicationethics.org/"
+cat = "publishing"
+langs = ["en"]
+note = { tr = "Yayın etiği için rehberler ve akış şemaları: yazarlık anlaşmazlıkları, intihal ve yinelenen yayın gibi durumlarda ne yapılacağını gösterir.", en = "Guidance and flowcharts on publication ethics, showing what to do in cases such as authorship disputes, plagiarism and redundant publication." }
+
+[[resource]]
+title = "Think. Check. Submit."
+org = "Think. Check. Submit."
+url = "https://thinkchecksubmit.org/"
+cat = "publishing"
+langs = ["en"]
+note = { tr = "Makalenizi göndermeden önce derginin güvenilir olup olmadığını denetlemek için kısa bir kontrol listesi.", en = "A short checklist for judging whether a journal can be trusted before you submit to it." }
+
+[[resource]]
+title = "ORCID"
+org = "ORCID"
+url = "https://orcid.org/"
+cat = "publishing"
+langs = ["en"]
+note = { tr = "Araştırmacılar için ücretsiz ve kalıcı kimlik numarası. Yayınlarınızı ad benzerliklerinden bağımsız olarak size bağlar; dergilerin ve fon kuruluşlarının çoğu ister.", en = "A free, persistent identifier for researchers. It links your publications to you regardless of name similarities; most journals and funders ask for it." }
+
+[[resource]]
+title = "TR Dizin"
+org = "TÜBİTAK ULAKBİM"
+url = "https://trdizin.gov.tr/"
+cat = "publishing"
+langs = ["tr", "en"]
+note = { tr = "Türkiye'nin ulusal atıf dizini. Dizindeki dergileri ve bu dergilerde yayımlanan makaleleri arayabilirsiniz.", en = "The national citation index of Türkiye. Search the indexed journals and the articles published in them." }
+
+[[resource]]
+title = { tr = "YÖK Ulusal Tez Merkezi", en = "YÖK National Thesis Center" }
+org = "Yükseköğretim Kurulu"
+url = "https://tez.yok.gov.tr/UlusalTezMerkezi/"
+cat = "publishing"
+langs = ["tr", "en"]
+note = { tr = "Türkiye'de tamamlanan yüksek lisans, doktora ve uzmanlık tezlerinin arşivi. Konunuzda daha önce yapılmış tezleri taramak için kullanılır.", en = "The archive of master's, doctoral and specialty theses completed in Türkiye. Use it to search for earlier theses on your topic." }

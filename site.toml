@@ -1,0 +1,55 @@
+# Site ayarları
+# Sitenin adı, adresi ve iletişim kanalı yalnızca bu dosyada yazar.
+# Değiştirdikten sonra: python3 tools/make_images.py && python3 build.py
+
+# Sitenin adı. Metinlerde {name} yazan her yere bu değer gelir.
+name = "Klarak"
+
+# Sitenin yayın adresi (sonda / olmadan).
+# Kendi alan adı bağlandığında yalnızca bu satır değişir, ör. url = "https://klarak.org"
+url = "https://besimagargun.com/klarak"
+
+# false iken arama motorları siteyi dizine eklemez (önizleme dönemi).
+# Site herkese duyurulacağı zaman true yapın.
+indexable = false
+
+# GitHub deposu. show_repo = true olursa alt bilgide depo bağlantısı görünür
+# (depo herkese açık olduktan sonra açın).
+repo = "bfagargun/klarak"
+show_repo = false
+
+# İçeriğin son gözden geçirildiği tarih (YYYY-AA-GG).
+reviewed = "2026-12-24"
+
+# Adın açılımı. Metinlerde {expansion} yazan yere gelir.
+[expansion]
+tr = "Klinik Araştırma Akademisi"
+en = "Clinical Research Academy"
+
+[description]
+tr = "{name}, klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesidir: seçilmiş kaynaklar, iki dilli terimler sözlüğü ve doktora yol haritası."
+en = "{name} is a Turkish and English reference site for people who learn and do clinical research: curated resources, a bilingual glossary and a roadmap of the doctoral journey."
+
+[contact]
+# İletişim kanalı. İkisi de boşsa Katkı sayfasında "form hazırlanıyor" notu görünür.
+# email: öneriler bu adrese e-posta taslağı olarak açılır (adres sayfada görünür).
+# form_url: bir çevrim içi formun adresi (ör. Google Forms). Doluysa düğme oraya gider.
+email = ""
+form_url = ""
+
+# Adın hangi parçalardan oluştuğu (Hakkında sayfasındaki kutu).
+# Ad değişirse bu parçaları da değiştirin. Hepsi silinirse kutu görünmez.
+[[name_part]]
+syll = "Kl"
+tr = "Klinik"
+en = "Clinical"
+
+[[name_part]]
+syll = "ar"
+tr = "Araştırma"
+en = "Research"
+
+[[name_part]]
+syll = "ak"
+tr = "Akademisi"
+en = "Academy"

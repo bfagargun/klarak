@@ -1,0 +1,93 @@
+# Hakkında sayfası. {name} ve {expansion} yer tutucuları site.toml içinden dolar.
+
+[meta]
+title = { tr = "Hakkında", en = "About" }
+description = { tr = "{name} neden var, kimler için ve nasıl hazırlanıyor. Bağımsız, reklamsız ve iki dilli bir klinik araştırma başvuru sitesi.", en = "Why {name} exists, who it is for and how it is put together. An independent, ad-free, bilingual reference site for clinical research." }
+
+[head]
+eyebrow = { tr = "Hakkında", en = "About" }
+title = { tr = "Klinik araştırma için sade bir başvuru yeri", en = "A plain reference point for clinical research" }
+lead = { tr = "{name} neden var, kimler için ve nasıl hazırlanıyor.", en = "Why {name} exists, who it is for and how it is put together." }
+
+[why]
+title = { tr = "Neden böyle bir site", en = "Why this site" }
+
+[why.paragraphs]
+tr = [
+  "Klinik araştırma öğrenen biri kısa sürede çok sayıda belgeyle karşılaşır: İyi Klinik Uygulamaları kılavuzu, yönetmelikler, etik kurul formları, raporlama kontrol listeleri, istatistik kılavuzları. Bu belgeler farklı kurumların sitelerine dağılmıştır ve çoğu İngilizcedir.",
+  "{name} bu dağınıklığı azaltmak için hazırlandı. Güvenilir kaynakları tek yerde toplar, her birinin ne işe yaradığını bir iki cümleyle anlatır ve terimleri iki dilde verir.",
+  "Site yeni bilgi üretmez; var olan birincil kaynaklara giden yolu kısaltır. Bir konuda son söz her zaman kaynağın kendisindedir.",
+  "{name}, klinik araştırma alanında doktora yapan bir öğrencinin girişimidir ve gönüllü olarak sürdürülür.",
+]
+en = [
+  "Anyone learning clinical research meets a large number of documents in a short time: the Good Clinical Practice guideline, regulations, ethics committee forms, reporting checklists, statistical guidance. These documents are scattered across the websites of different bodies, and most are in English.",
+  "{name} was built to reduce that scatter. It gathers reliable sources in one place, says in a sentence or two what each is for, and gives the terminology in two languages.",
+  "The site does not produce new knowledge; it shortens the way to existing primary sources. On any topic, the source itself always has the last word.",
+  "{name} is the initiative of a doctoral student in clinical research and is maintained on a voluntary basis.",
+]
+
+# Adın parçaları (Kl, ar, ak) site.toml içindeki [[name_part]] satırlarından gelir.
+[name]
+title = { tr = "Ad nereden geliyor", en = "Where the name comes from" }
+aria = { tr = "{name} adını oluşturan parçalar", en = "The parts that make up the name {name}" }
+text = { tr = "{name}, “{expansion}” sözünün kısaltmasıdır. Ad bir kurumu değil, sitenin konusunu anlatır.", en = "{name} is short for the Turkish phrase “{expansion_tr}” ({expansion_en}). The name describes the subject of the site, not an institution." }
+
+[who]
+title = { tr = "Kimler için", en = "Who it is for" }
+intro = { tr = "Klinik araştırmayla yolu kesişen herkes için, özellikle de yola yeni çıkanlar için.", en = "For anyone whose path crosses clinical research, especially those who are just starting." }
+
+[who.items]
+tr = [
+  "**Lisansüstü öğrenciler:** tezini bir klinik araştırma olarak planlayan yüksek lisans ve doktora öğrencileri.",
+  "**Araştırmacı hekimler ve sağlık çalışanları:** ilk araştırmasını tasarlayanlar ya da bir araştırma ekibine yeni katılanlar.",
+  "**Araştırma ekipleri:** saha görevlileri, araştırma hemşireleri, veri yöneticileri ve izleyiciler.",
+  "**Merak edenler:** klinik araştırmaların nasıl yapıldığını ve nasıl okunacağını öğrenmek isteyen herkes.",
+]
+en = [
+  "**Graduate students:** master's and doctoral students who plan their thesis as a clinical study.",
+  "**Clinician researchers and health professionals:** those designing their first study or new to a research team.",
+  "**Research teams:** site coordinators, research nurses, data managers and monitors.",
+  "**The curious:** anyone who wants to learn how clinical studies are done and how to read them.",
+]
+
+[how]
+title = { tr = "Nasıl hazırlanıyor", en = "How it is put together" }
+intro = { tr = "İçerik elle seçilir ve düzenli olarak gözden geçirilir.", en = "Content is selected by hand and reviewed regularly." }
+
+[[how_item]]
+title = { tr = "Kaynak seçimi", en = "Choosing sources" }
+text = { tr = "Önce kılavuzu ya da mevzuatı yayımlayan kurumun kendi sayfasına bakılır. İkincil kaynaklar yalnızca asıl metne ulaşılamadığında kullanılır.", en = "The first choice is always the page of the body that publishes the guideline or regulation. Secondary sources are used only when the original text cannot be reached." }
+
+[[how_item]]
+title = { tr = "Tanımlar", en = "Definitions" }
+text = { tr = "Sözlük tanımları kısa tutulur ve ICH, CONSORT, Cochrane gibi yerleşik kaynakların kullanımına dayanır. Türkçe karşılıklarda TİTCK mevzuatındaki terimler esas alınır.", en = "Glossary definitions are kept short and follow the usage of established sources such as ICH, CONSORT and Cochrane. Turkish equivalents follow the terminology of the regulations of TİTCK, the Turkish medicines agency." }
+
+[[how_item]]
+title = { tr = "Güncelleme", en = "Updates" }
+text = { tr = "Dış bağlantılar her hafta otomatik olarak denetlenir. Kılavuzların yeni sürümleri çıktığında ilgili satırlar güncellenir. Son gözden geçirme tarihi her sayfanın altında yazar.", en = "External links are checked automatically every week. Entries are updated when new versions of guidelines appear. The date of the last review is at the bottom of every page." }
+
+[[how_item]]
+title = { tr = "Düzeltme", en = "Corrections" }
+text = { tr = "Hata bildirimi en değerli katkıdır. Yanlış ya da eskimiş bir bilgi görürseniz [Katkı](page:contribute) sayfasından bildirebilirsiniz.", en = "Error reports are the most valuable contribution. If you see something wrong or out of date, you can report it on the [Contribute](page:contribute) page." }
+
+[not]
+title = { tr = "Ne değildir", en = "What it is not" }
+intro = { tr = "Yanlış anlaşılmaması için birkaç sınır.", en = "A few limits, to avoid misunderstanding." }
+
+[not.items]
+tr = [
+  "Bir derneğin, üniversitenin, enstitünün ya da şirketin resmî sitesi değildir.",
+  "Tıbbi ya da hukuki tavsiye vermez. Mevzuat konularında bağlayıcı olan, Resmî Gazete'de yayımlanan metin ve kurumunuzun kendi yönergeleridir.",
+  "Etik kurul ya da Kurum başvurusu yapmaz, başvuru yerine geçmez.",
+  "Hastalara ya da gönüllülere yönelik bir bilgilendirme sitesi değildir.",
+]
+en = [
+  "It is not the official site of any association, university, institute or company.",
+  "It gives no medical or legal advice. On regulatory matters, what binds you is the text published in the Official Gazette and the rules of your own institution.",
+  "It does not file ethics committee or agency applications and is no substitute for them.",
+  "It is not an information site for patients or study participants.",
+]
+
+[privacy]
+title = { tr = "Gizlilik", en = "Privacy" }
+text = { tr = "Site çerez kullanmaz, ziyaretçileri izlemez ve üçüncü taraflardan dosya yüklemez. Yazı tipleri sitenin kendisinden gelir. Tema ve dil tercihiniz yalnızca kendi tarayıcınızda saklanır. Site GitHub Pages üzerinde barındırılır; GitHub, her barındırma hizmeti gibi, teknik erişim kayıtları tutabilir.", en = "The site uses no cookies, does not track visitors and loads nothing from third parties. Fonts are served from the site itself. Your theme and language preferences are stored only in your own browser. The site is hosted on GitHub Pages; like any host, GitHub may keep technical access logs." }

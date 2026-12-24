@@ -1,0 +1,141 @@
+# Ana sayfa metinleri. {name} yazan yere site.toml içindeki ad gelir.
+
+[hero]
+title_a = { tr = "İyi soru, sağlam yöntem,", en = "Good questions, sound methods," }
+title_em = { tr = "güvenilir kanıt.", en = "trustworthy evidence." }
+lead = { tr = "{name}, klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesidir. Her bağlantı birincil kaynağına gider, her terimin iki dilde karşılığı vardır.", en = "{name} is a reference site in Turkish and English for people who learn and do clinical research. Every link goes to the primary source, and every term comes with its counterpart in the other language." }
+cta_primary = { tr = "Kaynak rehberine git", en = "Browse the resource guide" }
+cta_secondary = { tr = "Sözlüğü aç", en = "Open the glossary" }
+
+# Sayılar kaynak ve terim listelerinden kendiliğinden hesaplanır.
+[stats]
+resources = { tr = "Seçilmiş kaynak", en = "Curated resources" }
+terms = { tr = "Sözlük terimi", en = "Glossary terms" }
+languages = { tr = "Dil", en = "Languages" }
+
+# Şekil 1: orman grafiği. Gösterim amaçlıdır, gerçek veri içermez.
+[figure]
+label = { tr = "Şekil 1", en = "Figure 1" }
+caption = { tr = "Bir klinik araştırmanın altı adımı, orman grafiği biçiminde.", en = "Six steps of a clinical study, drawn as a forest plot." }
+note = { tr = "Gösterim amaçlıdır, gerçek veri içermez.", en = "Illustrative only; it contains no real data." }
+head_left = { tr = "Adım", en = "Step" }
+head_right = { tr = "Katkı (%95 GA)", en = "Contribution (95% CI)" }
+pooled = { tr = "Kanıt", en = "Evidence" }
+axis_null = { tr = "Etki yok", en = "No effect" }
+axis_right = { tr = "Daha güçlü kanıt", en = "Stronger evidence" }
+rows = [
+  { tr = "Soru", en = "Question" },
+  { tr = "Tasarım", en = "Design" },
+  { tr = "Etik", en = "Ethics" },
+  { tr = "Veri", en = "Data" },
+  { tr = "Analiz", en = "Analysis" },
+  { tr = "Raporlama", en = "Reporting" },
+]
+
+[sections]
+heading = { tr = "Şimdi sitede", en = "On the site now" }
+intro = { tr = "Üç bölüm yayında. Hepsi iki dilde ve herkese açık.", en = "Three sections are live. All are bilingual and open to everyone." }
+
+[[cards]]
+key = "resources"
+title = { tr = "Kaynak rehberi", en = "Resource guide" }
+text = { tr = "Kılavuzlar, mevzuat, raporlama standartları, ücretsiz eğitimler ve araçlar. Her kaynağın yanında ne işe yaradığı kısaca yazar.", en = "Guidelines, regulations, reporting standards, free courses and tools. Each entry says briefly what it is good for." }
+cta = { tr = "Rehbere git", en = "Go to the guide" }
+art = ["ICH E6(R3)", "Helsinki 2024", "CONSORT 2025", "SPIRIT 2025"]
+
+[[cards]]
+key = "glossary"
+title = { tr = "Terimler sözlüğü", en = "Glossary" }
+text = { tr = "Klinik araştırma terimlerinin Türkçe ve İngilizce karşılıkları, kısa ve sade tanımlarla. Arayabilir, konuya göre süzebilirsiniz.", en = "Clinical research terms in Turkish and English with short, plain definitions. Search them or filter by topic." }
+cta = { tr = "Sözlüğü aç", en = "Open the glossary" }
+# Sırasıyla Türkçe ve İngilizce örnek terim.
+art = ["Körleme", "Blinding"]
+
+[[cards]]
+key = "journey"
+title = { tr = "Doktora yolu", en = "PhD journey" }
+text = { tr = "Ders döneminden tez savunmasına kadar doktoranın aşamaları, süreleri ve her aşama için pratik notlar.", en = "The stages of a doctorate in Türkiye from coursework to the thesis defence, with time limits and practical notes for each stage." }
+cta = { tr = "Yolu gör", en = "See the journey" }
+art = []
+art_steps = { tr = ["Ders", "Yeterlik", "Öneri", "Tez", "Savunma"], en = ["Courses", "Qualifying", "Proposal", "Thesis", "Defence"] }
+
+[term]
+heading = { tr = "Günün terimi", en = "Term of the day" }
+intro = { tr = "Sözlükten her gün başka bir terim. Türkçesi ve İngilizcesi yan yana.", en = "A different term from the glossary every day, in Turkish and English side by side." }
+open = { tr = "Sözlükte aç", en = "Open in the glossary" }
+shuffle = { tr = "Başka bir terim", en = "Another term" }
+
+[principles]
+heading = { tr = "Dört ilke", en = "Four principles" }
+intro = { tr = "Sitedeki her sayfa bu dört ilkeye göre hazırlanır.", en = "Every page on the site follows these four principles." }
+
+[[principle]]
+title = { tr = "Birincil kaynak", en = "Primary sources" }
+text = { tr = "Bağlantılar kılavuzu ya da mevzuatı yayımlayan kurumun kendi sayfasına gider. Amaç, özetini değil aslını okumayı kolaylaştırmaktır.", en = "Links go to the page of the body that publishes the guideline or regulation. The aim is to make it easy to read the original, not a summary of it." }
+
+[[principle]]
+title = { tr = "İki dil", en = "Two languages" }
+text = { tr = "Her sayfanın Türkçesi ve İngilizcesi vardır. Terimler iki dilde birlikte verilir, çünkü ikisi de her gün kullanılır.", en = "Every page exists in Turkish and English. Terms are given in both languages together, because both are used every day." }
+
+[[principle]]
+title = { tr = "Açık erişim", en = "Open access" }
+text = { tr = "Site ücretsizdir, üyelik istemez. Ücretli ya da kayıt isteyen kaynaklar açıkça belirtilir.", en = "The site is free and needs no account. Resources that require payment or registration are clearly marked." }
+
+[[principle]]
+title = { tr = "Bağımsızlık", en = "Independence" }
+text = { tr = "Reklam, sponsor ve izleme yoktur. Bir kaynağın burada yer alması ticari bir ilişkiye dayanmaz.", en = "There are no ads, sponsors or trackers. No resource is listed because of a commercial relationship." }
+
+# Yol haritası. Her satırın "phase" değeri (1, 2 ya da 3) işaretin hangi sütuna konacağını belirler.
+[roadmap]
+heading = { tr = "Yol haritası", en = "Roadmap" }
+intro = { tr = "Site aşama aşama büyüyecek. Aşağıdaki çizelge, bir araştırma protokolündeki değerlendirme çizelgesi gibi okunur.", en = "The site will grow in phases. Read the table below like the schedule of assessments in a study protocol." }
+caption = { tr = "Bölümlerin fazlara göre durumu", en = "Status of sections by phase" }
+col_section = { tr = "Bölüm", en = "Section" }
+
+[[roadmap.phases]]
+name = { tr = "Faz I", en = "Phase I" }
+status = { tr = "Yayında", en = "Live" }
+
+[[roadmap.phases]]
+name = { tr = "Faz II", en = "Phase II" }
+status = { tr = "Hazırlanıyor", en = "In preparation" }
+
+[[roadmap.phases]]
+name = { tr = "Faz III", en = "Phase III" }
+status = { tr = "Planlanıyor", en = "Planned" }
+
+[[roadmap.row]]
+label = { tr = "Kaynak rehberi", en = "Resource guide" }
+phase = 1
+page = "resources"
+
+[[roadmap.row]]
+label = { tr = "Terimler sözlüğü", en = "Glossary" }
+phase = 1
+page = "glossary"
+
+[[roadmap.row]]
+label = { tr = "Doktora yolu", en = "PhD journey" }
+phase = 1
+page = "journey"
+
+[[roadmap.row]]
+label = { tr = "Öneri formu", en = "Suggestion form" }
+phase = 2
+
+[[roadmap.row]]
+label = { tr = "Etkinlik ve seminer duyuruları", en = "Event and seminar announcements" }
+phase = 2
+
+[[roadmap.row]]
+label = { tr = "Makale kulübü notları", en = "Journal club notes" }
+phase = 3
+
+[[roadmap.row]]
+label = { tr = "Tez ve yayın arşivi", en = "Thesis and publication archive" }
+phase = 3
+
+[cta]
+title = { tr = "Eksik bir kaynak ya da terim mi gördünüz?", en = "Spotted a missing resource or term?" }
+text = { tr = "Site önerilerle büyür. Bir kaynak, bir terim ya da bir düzeltme önerebilirsiniz.", en = "The site grows through suggestions. You can propose a resource, a term or a correction." }
+button = { tr = "Katkı sayfasına git", en = "Go to the contribute page" }

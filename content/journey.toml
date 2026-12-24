@@ -1,0 +1,282 @@
+# Doktora yolu sayfası.
+# Süre ve sayılar YÖK Lisansüstü Eğitim ve Öğretim Yönetmeliği'ne (RG 20.04.2016, 29690) dayanır.
+# Yönetmelik değişirse bu dosyadaki ilgili satırları güncelleyin.
+
+notice = { tr = "Bu sayfa, Yükseköğretim Kurulunun Lisansüstü Eğitim ve Öğretim Yönetmeliği'ndeki genel çerçeveyi özetler. Sizin için bağlayıcı olan, kayıtlı olduğunuz üniversitenin ve enstitünün kendi yönetmeliğidir. Kurumların kuralları daha sıkı olabilir: bazıları daha çok ders, birçoğu savunmadan önce yayın ister.", en = "This page summarises the general framework set by the Council of Higher Education (YÖK) in its Regulation on Graduate Education. What binds you is the regulation of the university and institute where you are enrolled. Institutions may be stricter: some require more courses, and many require a publication before the defence." }
+
+[meta]
+title = { tr = "Doktora yolu", en = "PhD journey" }
+description = { tr = "Türkiye'de doktoranın aşamaları: ders dönemi, yeterlik sınavı, tez izleme komitesi, tez önerisi, tez çalışması ve savunma. Süreler, kurallar ve pratik notlar.", en = "The stages of a doctorate in Türkiye: coursework, qualifying exam, thesis monitoring committee, thesis proposal, thesis work and defence. Time limits, rules and practical notes." }
+
+[head]
+eyebrow = { tr = "Doktora yolu", en = "PhD journey" }
+title = { tr = "Ders döneminden savunmaya doktora", en = "The doctorate, from coursework to defence" }
+lead = { tr = "Doktoranın altı aşaması, çerçeve yönetmelikteki süreler ve her aşama için pratik notlar. Klinik araştırma tezi yazanlar için ek adımlar sayfanın sonundadır.", en = "The six stages of a doctorate in Türkiye, the time limits in the framework regulation and practical notes for each stage. Extra steps for a clinical research thesis are at the end of the page." }
+
+# Şekil 2: yarıyıllara göre zaman çizelgesi (yüksek lisans derecesiyle başlayan öğrenci).
+# start ve end yarıyıl numarasıdır. point = true ise çubuk yerine "end" yarıyılının sonuna elmas konur.
+# max, azami sürenin bittiği yarıyıldır.
+[figure]
+label = { tr = "Şekil 2", en = "Figure 2" }
+caption = { tr = "Yüksek lisans derecesiyle başlayan bir öğrenci için çerçeve yönetmelikteki süreler. Elmaslar bir aşamanın en geç tamamlanacağı yarıyıl sonunu gösterir.", en = "Time limits in the framework regulation for a student who enters with a master's degree. Diamonds mark the end of the semester by which a stage must be completed." }
+axis = { tr = "Yarıyıl", en = "Semester" }
+
+[figure.legend]
+bar = { tr = "Olağan dönem", en = "Usual period" }
+point = { tr = "En geç", en = "Latest date" }
+max = { tr = "Azami süreye kadar", en = "Up to the maximum period" }
+
+[[figure.bars]]
+label = { tr = "Dersler ve seminer", en = "Courses and seminar" }
+start = 1
+end = 4
+
+[[figure.bars]]
+label = { tr = "Yeterlik sınavı", en = "Qualifying exam" }
+start = 5
+end = 5
+point = true
+
+[[figure.bars]]
+label = { tr = "Tez önerisi", en = "Thesis proposal" }
+start = 6
+end = 6
+point = true
+
+[[figure.bars]]
+label = { tr = "Tez çalışması ve raporlar", en = "Thesis work and reports" }
+start = 7
+end = 8
+max = 12
+accent = true
+
+[[figure.bars]]
+label = { tr = "Tez savunması", en = "Thesis defence" }
+start = 8
+end = 8
+max = 12
+point = true
+
+[labels]
+stages = { tr = "Altı aşama", en = "Six stages" }
+stages_intro = { tr = "Her aşamada önce yönetmeliğin ne dediği, sonra işinizi kolaylaştıracak notlar yer alır.", en = "Each stage lists first what the regulation says, then notes that make the work easier." }
+facts = { tr = "Yönetmelik ne diyor", en = "What the regulation says" }
+tips = { tr = "Pratik notlar", en = "Practical notes" }
+
+[[stage]]
+id = "ders-donemi"
+id_en = "coursework"
+when = { tr = "1.-4. yarıyıl", en = "Semesters 1-4" }
+title = { tr = "Ders dönemi", en = "Coursework" }
+text = { tr = "Doktora derslerle başlar. Yüksek lisans derecesiyle kabul edilenler için çerçeve yönetmelik en az yedi ders ve 21 kredi ister; buna seminer eklenir.", en = "A doctorate starts with courses. For students admitted with a master's degree, the framework regulation requires at least seven courses and 21 credits, plus a seminar." }
+
+[stage.facts]
+tr = [
+  "En az 7 ders ve 21 kredi. Programın tamamı en az 240 AKTS'dir.",
+  "Kredili dersler en geç 4. yarıyılın sonunda başarıyla tamamlanır.",
+  "Lisansüstü eğitim sırasında bilimsel araştırma teknikleri ile araştırma ve yayın etiğini içeren en az bir ders zorunludur.",
+  "Lisans derecesiyle kabul edilenler için ölçüler farklıdır: en az 14 ders, 42 kredi, 300 AKTS ve dersler için 6 yarıyıl.",
+]
+en = [
+  "At least 7 courses and 21 credits. The whole programme is at least 240 ECTS.",
+  "Credit courses must be passed by the end of semester 4 at the latest.",
+  "At least one course covering research methods and research and publication ethics is compulsory during graduate education.",
+  "The figures differ for students admitted with a bachelor's degree: at least 14 courses, 42 credits, 300 ECTS and 6 semesters for the courses.",
+]
+
+[stage.tips]
+tr = [
+  "Dersleri tez konunuza göre seçin. Biyoistatistik, epidemiyoloji, araştırma etiği ve yöntem dersleri sonraki her aşamada işe yarar.",
+  "Semineri tez konunuzun literatür taraması olarak planlarsanız aynı emek iki kez işe yarar.",
+  "[İyi Klinik Uygulamaları](term:iyi-klinik-uygulamalari) eğitimini bu dönemde alın. Bir araştırma ekibinde yer almak için çoğu zaman bu eğitimin belgesi istenir.",
+]
+en = [
+  "Choose courses with your thesis topic in mind. Biostatistics, epidemiology, research ethics and methods courses pay off at every later stage.",
+  "If you plan the seminar as the literature review for your thesis topic, the same effort counts twice.",
+  "Take [Good Clinical Practice](term:iyi-klinik-uygulamalari) training during this period. Proof of this training is usually required to join a study team.",
+]
+
+[[stage]]
+id = "yeterlik-sinavi"
+id_en = "qualifying-exam"
+when = { tr = "En geç 5. yarıyıl sonu", en = "By the end of semester 5" }
+title = { tr = "Yeterlik sınavı", en = "Qualifying exam" }
+text = { tr = "Yeterlik sınavı, alanınızdaki temel bilgiyi ve bilimsel araştırma derinliğinizi ölçer. Yazılı ve sözlü olmak üzere iki bölümdür.", en = "The qualifying exam tests your core knowledge of the field and your depth in scientific research. It has a written and an oral part." }
+
+[stage.facts]
+tr = [
+  "Derslerini ve seminerini tamamlayan öğrenci sınava girer. Yüksek lisans derecesiyle başlayanlar en geç 5. yarıyılın sonunda girmek zorundadır.",
+  "Sınavlar yılda iki kez yapılır.",
+  "Jüri, danışman dahil beş öğretim üyesinden oluşur; en az ikisi başka bir yükseköğretim kurumundandır.",
+  "Başarısız olan öğrenci bir sonraki yarıyılda yeniden sınava girer. İkinci kez başarısız olanın programla ilişiği kesilir.",
+]
+en = [
+  "Students who have completed their courses and seminar sit the exam. Those who entered with a master's degree must sit it by the end of semester 5.",
+  "Exams are held twice a year.",
+  "The jury has five faculty members including the advisor; at least two come from another higher education institution.",
+  "A student who fails retakes the exam in the following semester. A second failure ends enrolment in the programme.",
+]
+
+[stage.tips]
+tr = [
+  "Enstitünüzün sınav takvimini ilk yıldan öğrenin. Başvuru süreleri kısa olabilir.",
+  "Yazılı sınav için çekirdek konuların listesini danışmanınızla birlikte çıkarın.",
+  "Yöntem sorularına hazırlanırken temel metinleri özetlerinden değil asıllarından okuyun: ICH E6, E8, E9 ve CONSORT gibi. Hepsi [kaynak rehberinde](page:resources) var.",
+]
+en = [
+  "Find out your institute's exam calendar in the first year. Application windows can be short.",
+  "Draw up the list of core topics for the written exam together with your advisor.",
+  "When preparing for methods questions, read the core texts in the original rather than in summaries: ICH E6, E8, E9 and CONSORT, for example. All are in the [resource guide](page:resources).",
+]
+
+[[stage]]
+id = "tez-izleme-komitesi"
+id_en = "thesis-monitoring-committee"
+when = { tr = "Yeterlikten sonraki 1 ay içinde", en = "Within 1 month of the qualifying exam" }
+title = { tr = "Tez izleme komitesi", en = "Thesis monitoring committee" }
+text = { tr = "Yeterlik sınavını geçen öğrenci için bir tez izleme komitesi (TİK) kurulur. Komite tez boyunca çalışmayı izler ve yön verir.", en = "A thesis monitoring committee (TİK in Turkish) is formed for each student who passes the qualifying exam. It follows and guides the work throughout the thesis." }
+
+[stage.facts]
+tr = [
+  "Komite üç öğretim üyesinden oluşur: danışman, anabilim dalı içinden bir üye ve anabilim dalı dışından bir üye.",
+  "Yeterlik sınavında başarılı olunan tarihten sonraki bir ay içinde kurulur.",
+  "İkinci danışman varsa komite toplantılarına katılabilir.",
+]
+en = [
+  "The committee has three faculty members: the advisor, one member from within the department and one from outside it.",
+  "It is formed within one month of the date the qualifying exam is passed.",
+  "A co-advisor, if there is one, may attend the committee meetings.",
+]
+
+[stage.tips]
+tr = [
+  "Anabilim dalı dışından üyeyi, tezin en çok desteğe ihtiyaç duyacağı yana göre düşünün: istatistik, epidemiyoloji ya da ilgili klinik alan.",
+  "Komiteyi yalnızca toplantılarda değil, önemli karar noktalarında da bilgilendirin.",
+]
+en = [
+  "Think of the outside member in terms of where the thesis will need most support: statistics, epidemiology or the relevant clinical field.",
+  "Keep the committee informed at important decision points, not only at meetings.",
+]
+
+[[stage]]
+id = "tez-onerisi"
+id_en = "thesis-proposal"
+when = { tr = "Yeterlikten sonraki 6 ay içinde", en = "Within 6 months of the qualifying exam" }
+title = { tr = "Tez önerisi", en = "Thesis proposal" }
+text = { tr = "Tez önerisi araştırmanın amacını, yöntemini ve çalışma planını kapsar. Komite önünde sözlü olarak savunulur.", en = "The thesis proposal covers the aim, the methods and the work plan of the research. It is defended orally before the committee." }
+
+[stage.facts]
+tr = [
+  "Yazılı öneri, sözlü savunmadan en az 15 gün önce komite üyelerine dağıtılır.",
+  "Öneri reddedilirse öğrenci aynı danışman ve konuyla 3 ay, danışman ya da konu değişirse 6 ay içinde yeniden savunur.",
+  "Önerisi ikinci kez reddedilen öğrencinin programla ilişiği kesilir.",
+]
+en = [
+  "The written proposal is distributed to the committee members at least 15 days before the oral defence.",
+  "If the proposal is rejected, the student defends again within 3 months with the same advisor and topic, or within 6 months if the advisor or topic changes.",
+  "A second rejection ends enrolment in the programme.",
+]
+
+[stage.tips]
+tr = [
+  "Öneriyi bir araştırma protokolü gibi yazın. Girişimsel bir çalışma için [SPIRIT](term:spirit) maddeleri iyi bir iskelet verir.",
+  "[Örneklem büyüklüğü](term:orneklem-buyuklugu) hesabını ve [birincil sonlanım noktasını](term:birincil-sonlanim-noktasi) öneri aşamasında netleştirin.",
+  "Etik kurul başvurusunun süresini takvime ekleyin. Onay gelmeden veri toplanamaz.",
+]
+en = [
+  "Write the proposal like a study protocol. For an interventional study, the [SPIRIT](term:spirit) items give a good skeleton.",
+  "Settle the [sample size](term:orneklem-buyuklugu) calculation and the [primary endpoint](term:birincil-sonlanim-noktasi) at the proposal stage.",
+  "Add the time needed for ethics committee review to your calendar. No data can be collected before approval.",
+]
+
+[[stage]]
+id = "tez-calismasi"
+id_en = "thesis-work"
+when = { tr = "Öneriden savunmaya kadar", en = "From proposal to defence" }
+title = { tr = "Tez çalışması ve komite raporları", en = "Thesis work and committee reports" }
+text = { tr = "Öneri kabul edildikten sonra tez çalışması başlar. Komite yılda en az iki kez toplanır ve ilerlemeyi değerlendirir.", en = "Thesis work begins once the proposal is accepted. The committee meets at least twice a year and assesses progress." }
+
+[stage.facts]
+tr = [
+  "Komite, Ocak-Haziran ve Temmuz-Aralık dönemlerinde birer kez olmak üzere yılda en az iki kez toplanır.",
+  "Öğrenci toplantıdan en az bir ay önce yazılı bir rapor sunar: o güne kadar yapılanlar ve bir sonraki dönemin planı.",
+  "Çalışma “başarılı” ya da “başarısız” olarak değerlendirilir. Üst üste iki kez ya da aralıklı olarak üç kez başarısız bulunan öğrencinin ilişiği kesilir.",
+  "Tezin savunulabilmesi için en az üç komite raporu gerekir.",
+]
+en = [
+  "The committee meets at least twice a year, once between January and June and once between July and December.",
+  "The student submits a written report at least one month before the meeting: what has been done so far and the plan for the next period.",
+  "The work is judged “successful” or “unsuccessful”. Two consecutive or three non-consecutive unsuccessful reports end enrolment.",
+  "At least three committee reports are needed before the thesis can be defended.",
+]
+
+[stage.tips]
+tr = [
+  "Her rapor dönemini bir ara hedefle eşleştirin: onaylar, ilk gönüllü, veri tabanının kilitlenmesi, analiz.",
+  "Protokol değişikliklerini ve nedenlerini tarihleriyle kaydedin. Tezin yöntem bölümü bu kayıtlardan yazılır.",
+  "Birçok enstitü savunmadan önce tezden üretilmiş bir yayın ister. Koşulu ve kabul edilen dizinleri erken öğrenin.",
+]
+en = [
+  "Pair each reporting period with a milestone: approvals, first participant, database lock, analysis.",
+  "Record protocol changes and the reasons for them with dates. The methods chapter of the thesis is written from these records.",
+  "Many institutes require a publication derived from the thesis before the defence. Find out the requirement and the accepted indexes early.",
+]
+
+[[stage]]
+id = "tez-savunmasi"
+id_en = "thesis-defence"
+when = { tr = "Olağan süre 8 yarıyıl, azami 12", en = "Normally 8 semesters, at most 12" }
+title = { tr = "Tez savunması", en = "Thesis defence" }
+text = { tr = "Tamamlanan tez jüri önünde sözlü olarak savunulur. Savunma, öğretim elemanlarından, lisansüstü öğrencilerden ve alanın uzmanlarından oluşan dinleyicilere açıktır.", en = "The completed thesis is defended orally before a jury. The defence is open to an audience of academic staff, graduate students and experts in the field." }
+
+[stage.facts]
+tr = [
+  "Jüri, üçü tez izleme komitesinden olmak üzere danışman dahil beş öğretim üyesinden oluşur; en az ikisi başka bir yükseköğretim kurumundandır.",
+  "Sonuç “kabul”, “ret” ya da “düzeltme” olur. Düzeltme kararında tez en geç 6 ay içinde yeniden savunulur.",
+  "Program olağan olarak 8 yarıyılda, en çok 12 yarıyılda tamamlanır. Lisans derecesiyle başlayanlar için bu süreler 10 ve 14 yarıyıldır.",
+]
+en = [
+  "The jury has five faculty members including the advisor, three of them from the thesis monitoring committee; at least two come from another higher education institution.",
+  "The outcome is “accepted”, “rejected” or “revision”. After a revision decision the thesis is defended again within 6 months at the latest.",
+  "The programme normally takes 8 semesters and at most 12. For students who entered with a bachelor's degree these are 10 and 14 semesters.",
+]
+
+[stage.tips]
+tr = [
+  "Tezi yazarken ilgili raporlama kılavuzunun kontrol listesini yanınızda tutun: randomize çalışma için CONSORT, gözlemsel çalışma için STROBE.",
+  "Benzerlik raporu ve biçim denetimi için enstitünün takvimine göre süre bırakın.",
+  "Savunma sunumunu, birincil sonlanım noktasının sonucunu ilk beş dakikada söyleyecek biçimde kurun.",
+]
+en = [
+  "Keep the checklist of the relevant reporting guideline beside you while writing: CONSORT for a randomized trial, STROBE for an observational study.",
+  "Leave time for the similarity report and the format check according to your institute's calendar.",
+  "Build the defence talk so that the result for the primary endpoint is stated within the first five minutes.",
+]
+
+[clinical]
+title = { tr = "Teziniz bir klinik araştırma ise", en = "If your thesis is a clinical study" }
+intro = { tr = "Aşağıdaki adımlar doktora takvimine eklenir. Sıra ve ayrıntı araştırmanın türüne göre değişir.", en = "These steps come on top of the doctoral timeline. Their order and detail depend on the type of study." }
+
+[clinical.items]
+tr = [
+  "Araştırmanın türünü belirleyin: ilaç, tıbbi cihaz ya da başka bir girişimle yapılan bir çalışma mı, yoksa gözlemsel bir çalışma mı. Başvuru yolu buna göre değişir.",
+  "Protokolü yazın. Birincil sonlanım noktası, örneklem büyüklüğü ve analiz planı protokolde yer almalıdır.",
+  "[Etik kurul](term:etik-kurul) onayını alın. İlaç ve tıbbi cihazla yapılan klinik araştırmalarda çoğu durumda ayrıca [TİTCK](term:titck) izni gerekir; güncel koşullar için Kurumun sayfasına bakın.",
+  "İlk gönüllü alınmadan önce araştırmayı herkese açık bir kayıt sistemine kaydedin (ör. ClinicalTrials.gov). Dergilerin çoğu bunu yayın koşulu sayar.",
+  "[Bilgilendirilmiş gönüllü oluru](term:bilgilendirilmis-gonullu-oluru) sürecini ve formunu hazırlayın.",
+  "Veriyi nasıl toplayacağınızı, saklayacağınızı ve koruyacağınızı önceden planlayın.",
+  "Sonuçları ilgili raporlama kılavuzuna göre yazın. Olumsuz sonuçlar da yayımlanmalıdır.",
+]
+en = [
+  "Decide what kind of study it is: one with a medicine, a medical device or another intervention, or an observational study. The application route depends on this.",
+  "Write the protocol. It must contain the primary endpoint, the sample size and the analysis plan.",
+  "Obtain [ethics committee](term:etik-kurul) approval. Clinical trials of medicines and medical devices in Türkiye in most cases also need authorisation from [TİTCK](term:titck); check the agency's page for current requirements.",
+  "Register the study in a public registry (for example ClinicalTrials.gov) before the first participant is enrolled. Most journals make this a condition of publication.",
+  "Prepare the [informed consent](term:bilgilendirilmis-gonullu-oluru) process and form.",
+  "Plan in advance how you will collect, store and protect the data.",
+  "Write up the results following the relevant reporting guideline. Negative results should be published too.",
+]
+
+[source]
+title = { tr = "Dayanak", en = "Sources" }
+text = { tr = "Bu sayfadaki süre ve sayılar, 20 Nisan 2016 tarihli ve 29690 sayılı Resmî Gazete'de yayımlanan Lisansüstü Eğitim ve Öğretim Yönetmeliği'nin doktora programına ilişkin hükümlerine dayanır. Güncel metin için [Mevzuat Bilgi Sistemi](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5) sayfasına, kendi kurallarınız için enstitünüzün yönetmeliğine bakın. Yönetmelikler değişebilir; bu sayfa hukuki dayanak olarak kullanılmamalıdır.", en = "The time limits and figures on this page are based on the doctoral provisions of the Regulation on Graduate Education published in the Official Gazette of 20 April 2016, issue 29690. For the current text see the [Legislation Information System](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5) (in Turkish), and for the rules that apply to you see your own institute's regulation. Regulations change; this page should not be used as a legal reference." }

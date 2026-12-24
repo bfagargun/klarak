@@ -1,0 +1,73 @@
+# Katkı sayfası. Öneri kanalı site.toml içindeki [contact] ayarına göre kendiliğinden değişir:
+# form_url doluysa form düğmesi, email doluysa e-posta taslağı formu, ikisi de boşsa "hazırlanıyor" notu.
+
+kinds_title = { tr = "Katkı türleri", en = "Kinds of contribution" }
+
+[meta]
+title = { tr = "Katkı", en = "Contribute" }
+description = { tr = "{name} için kaynak, terim ya da düzeltme önerin. Hangi katkıların beklendiği ve bir kaynağın hangi ölçütlerle eklendiği.", en = "Suggest a resource, a term or a correction for {name}. What kinds of contribution are welcome and what a resource needs to be listed." }
+
+[head]
+eyebrow = { tr = "Katkı", en = "Contribute" }
+title = { tr = "Bir kaynak, bir terim ya da bir düzeltme önerin", en = "Suggest a resource, a term or a correction" }
+lead = { tr = "Site önerilerle büyür. Aşağıdaki dört tür katkının hepsi değerlidir.", en = "The site grows through suggestions. All four kinds of contribution below are welcome." }
+
+
+[[kind]]
+title = { tr = "Kaynak önerisi", en = "A resource" }
+text = { tr = "Rehberde olmayan, güvenilir ve açık erişimli bir kaynak. Yayımlayan kurumun kendi sayfasının bağlantısı yeterlidir.", en = "A reliable, openly accessible resource that is missing from the guide. A link to the publishing body's own page is enough." }
+
+[[kind]]
+title = { tr = "Terim önerisi", en = "A term" }
+text = { tr = "Sözlükte olmayan bir terim ya da daha iyi bir Türkçe karşılık. Terimin geçtiği kaynağı eklerseniz değerlendirme kolaylaşır.", en = "A term missing from the glossary, or a better Turkish equivalent. Adding the source where the term is used makes review easier." }
+
+[[kind]]
+title = { tr = "Düzeltme", en = "A correction" }
+text = { tr = "Yanlış, eksik ya da eskimiş bir bilgi, çalışmayan bir bağlantı ya da bir yazım hatası.", en = "Information that is wrong, incomplete or out of date, a broken link or a typo." }
+
+[[kind]]
+title = { tr = "Yeni bölüm fikri", en = "An idea for a new section" }
+text = { tr = "Sitede görmek istediğiniz bir bölüm ya da araç. Kime, ne zaman yarayacağını bir iki cümleyle anlatın.", en = "A section or tool you would like to see. Say in a sentence or two who it would help and when." }
+
+[criteria]
+title = { tr = "Bir kaynak hangi ölçütlerle eklenir", en = "What a resource needs to be listed" }
+
+[criteria.items]
+tr = [
+  "Yayımlayan kurum ya da yazar bellidir.",
+  "Birincil kaynaktır ya da birincil kaynağa açıkça dayanır.",
+  "Ücretsiz okunabilir. Kayıt ya da ücret gerekiyorsa bu açıkça belirtilir.",
+  "Günceldir ya da tarihsel önemi nedeniyle yer alır.",
+  "Ticari tanıtım amacı taşımaz.",
+]
+en = [
+  "The publishing body or author is clearly identified.",
+  "It is a primary source or clearly builds on one.",
+  "It can be read free of charge. If registration or payment is needed, this is stated.",
+  "It is current, or it is listed for its historical importance.",
+  "It does not serve commercial promotion.",
+]
+
+[channel]
+# site.toml içinde form_url doluysa
+form_title = { tr = "Öneri formu", en = "Suggestion form" }
+form_text = { tr = "Öneriler kısa bir formla alınır. Form yeni sekmede açılır.", en = "Suggestions are collected with a short form. It opens in a new tab." }
+form_button = { tr = "Formu aç", en = "Open the form" }
+
+# site.toml içinde email doluysa
+mail_title = { tr = "Önerinizi gönderin", en = "Send your suggestion" }
+mail_text = { tr = "Öneriler e-posta ile alınır. Aşağıdaki alanları doldurduğunuzda e-posta programınızda hazır bir taslak açılır. İsterseniz doğrudan şu adrese de yazabilirsiniz:", en = "Suggestions are received by e-mail. Filling in the fields below opens a ready draft in your mail program. You can also write directly to:" }
+mail_button = { tr = "E-posta taslağını aç", en = "Open e-mail draft" }
+mail_hint = { tr = "Bu form siteye hiçbir veri göndermez. Yazdıklarınız yalnızca kendi e-posta programınızda açılır.", en = "This form sends nothing to the site. What you write opens only in your own mail program." }
+
+# ikisi de boşsa
+soon_status = { tr = "Hazırlanıyor", en = "In preparation" }
+soon_title = { tr = "Öneri formu yakında açılacak", en = "The suggestion form will open soon" }
+soon_text = { tr = "Öneri kanalı hazırlanıyor; açıldığında bu kutuda yer alacak. O zamana kadar önerinizi not edin: kaynağın adı, bağlantısı ve neden yararlı olduğu yeterlidir.", en = "The suggestion channel is being set up and will appear in this box once it is open. Until then, note your suggestion down: the name of the resource, its link and why it is useful are enough." }
+
+[channel.fields]
+kind = { tr = "Katkı türü", en = "Kind of contribution" }
+title = { tr = "Başlık", en = "Title" }
+link = { tr = "Bağlantı (varsa)", en = "Link (if any)" }
+note = { tr = "Açıklama", en = "Details" }
+name = { tr = "Adınız (isteğe bağlı)", en = "Your name (optional)" }
