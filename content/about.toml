@@ -17,13 +17,13 @@ tr = [
   "Klinik araştırma öğrenen biri kısa sürede çok sayıda belgeyle karşılaşır: İyi Klinik Uygulamaları kılavuzu, yönetmelikler, etik kurul formları, raporlama kontrol listeleri, istatistik kılavuzları. Bu belgeler farklı kurumların sitelerine dağılmıştır ve çoğu İngilizcedir.",
   "{name} bu dağınıklığı azaltmak için hazırlandı. Güvenilir kaynakları tek yerde toplar, her birinin ne işe yaradığını bir iki cümleyle anlatır ve terimleri iki dilde verir.",
   "Site yeni bilgi üretmez; var olan birincil kaynaklara giden yolu kısaltır. Bir konuda son söz her zaman kaynağın kendisindedir.",
-  "{name}, klinik araştırma alanında doktora yapan bir öğrencinin girişimidir ve gönüllü olarak sürdürülür.",
+  "{name}, İstanbul Üniversitesi Sağlık Bilimleri Enstitüsü'ndeki Klinik Araştırmalar doktora programında okuyan bir öğrencinin girişimidir ve gönüllü olarak sürdürülür. Programı ve hocalarımızı [Program](page:program) sayfasında tanıtıyoruz.",
 ]
 en = [
   "Anyone learning clinical research meets a large number of documents in a short time: the Good Clinical Practice guideline, regulations, ethics committee forms, reporting checklists, statistical guidance. These documents are scattered across the websites of different bodies, and most are in English.",
   "{name} was built to reduce that scatter. It gathers reliable sources in one place, says in a sentence or two what each is for, and gives the terminology in two languages.",
   "The site does not produce new knowledge; it shortens the way to existing primary sources. On any topic, the source itself always has the last word.",
-  "{name} is the initiative of a doctoral student in clinical research and is maintained on a voluntary basis.",
+  "{name} is the initiative of a student in the doctoral programme in clinical research at Istanbul University's Institute of Graduate Studies in Health Sciences, and is maintained on a voluntary basis. The programme and our professors are introduced on the [Programme](page:program) page.",
 ]
 
 # Adın parçaları (Kl, ar, ak) site.toml içindeki [[name_part]] satırlarından gelir.

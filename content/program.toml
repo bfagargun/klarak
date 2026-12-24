@@ -1,0 +1,118 @@
+# Program sayfası.
+# Bu dosyadaki kişi ve kurum bilgileri gerçektir: yalnızca doğrulanmış bilgi yazın.
+# Hocaların birim bilgileri İstanbul Üniversitesi akademik profil sayfalarından (AVESİS) alınmıştır (24.12.2026).
+# Program süreleri YÖK Lisansüstü Eğitim ve Öğretim Yönetmeliği'ndeki (RG 20.04.2016, 29690) çerçeve kurallardır.
+# Fotoğraf eklemek için: dosyayı src/assets/img/people/ altına koyun,
+# ilgili kişiye  photo = "img/people/dosya-adi.jpg"  satırını ekleyin.
+# Kısa özgeçmiş eklemek için kişiye  bio = { tr = "...", en = "..." }  satırını ekleyin.
+
+notice = { tr = "Bu sayfa tanıtım amaçlıdır; programın ya da üniversitenin resmî sayfası değildir. Başvuru koşulları, kontenjanlar ve takvim için [Sağlık Bilimleri Enstitüsü](https://saglikbilimleri.istanbul.edu.tr/tr) duyuruları esastır.", en = "This page is an introduction, not the official page of the programme or the university. For admission requirements, quotas and dates, the announcements of the [Institute of Graduate Studies in Health Sciences](https://saglikbilimleri.istanbul.edu.tr/tr) are authoritative." }
+
+[meta]
+title = { tr = "Program", en = "Programme" }
+description = { tr = "İstanbul Üniversitesi Sağlık Bilimleri Enstitüsü'ndeki Klinik Araştırmalar doktora ve yüksek lisans programları ile programın hocaları.", en = "The doctoral and master's programmes in clinical research at Istanbul University's Institute of Graduate Studies in Health Sciences, and the professors of the programme." }
+
+[head]
+eyebrow = { tr = "Program", en = "Programme" }
+title = { tr = "İstanbul Üniversitesi'nde klinik araştırma eğitimi", en = "Clinical research training at Istanbul University" }
+lead = { tr = "{name}, İstanbul Üniversitesi Sağlık Bilimleri Enstitüsü'ndeki Klinik Araştırmalar lisansüstü programlarının çevresinde doğdu. Bu sayfa programları ve hocalarımızı tanıtır.", en = "{name} grew out of the graduate programmes in clinical research (Klinik Araştırmalar) at Istanbul University's Institute of Graduate Studies in Health Sciences. This page introduces the programmes and our professors." }
+
+[programs]
+title = { tr = "Doktora ve yüksek lisans", en = "Doctorate and master's" }
+intro = { tr = "Enstitünün Klinik Araştırmalar Anabilim Dalı'nda bir doktora programı ve bir tezli yüksek lisans programı yürütülür.", en = "The institute's Department of Clinical Research runs one doctoral programme and one master's programme with thesis." }
+facts_label = { tr = "Çerçeve kurallar", en = "Framework rules" }
+
+[[program]]
+level = { tr = "Doktora", en = "Doctorate" }
+name = { tr = "Klinik Araştırmalar Doktora Programı", en = "Doctoral Programme in Clinical Research" }
+text = { tr = "Çerçeve yönetmeliğin tanımıyla doktora, bağımsız araştırma yapma, bilimsel sorunları geniş bir bakışla irdeleme ve yeni sentezlere ulaşma becerisi kazandırır. Bu programda o beceri klinik araştırmalar alanında kazanılır.", en = "As the framework regulation defines it, a doctorate builds the ability to do independent research, to examine scientific problems from a broad perspective and to reach new syntheses. In this programme that ability is built in the field of clinical research." }
+
+[program.facts]
+tr = [
+  "Olağan süre sekiz, azami süre on iki yarıyıldır (yüksek lisans derecesiyle başlayanlar için).",
+  "Aşamalar: dersler ve seminer, yeterlik sınavı, tez önerisi, tez çalışması, tez savunması.",
+  "Her aşamanın kuralları ve pratik notlar [Doktora yolu](page:journey) sayfasındadır.",
+]
+en = [
+  "The usual length is eight semesters and the maximum is twelve (for students who enter with a master's degree).",
+  "Stages: courses and seminar, qualifying examination, thesis proposal, thesis work, thesis defence.",
+  "The rules for each stage, with practical notes, are on the [PhD journey](page:journey) page.",
+]
+
+[[program]]
+level = { tr = "Yüksek lisans", en = "Master's" }
+name = { tr = "Klinik Araştırmalar Tezli Yüksek Lisans Programı", en = "Master's Programme in Clinical Research (with thesis)" }
+text = { tr = "Çerçeve yönetmeliğin tanımıyla tezli yüksek lisans, bilimsel araştırma yöntemlerini kullanarak bilgiye erişme, bilgiyi değerlendirme ve yorumlama yeterliliği kazandırır. Klinik araştırma ekiplerinde görev almak ya da doktoraya hazırlanmak isteyenler için ilk adımdır.", en = "As the framework regulation defines it, a master's degree with thesis builds the competence to find, assess and interpret knowledge using scientific research methods. It is the first step for those who want to work in clinical research teams or to prepare for a doctorate." }
+
+[program.facts]
+tr = [
+  "En az yedi ders, bir seminer ve tez çalışmasından oluşur; toplam en az 21 kredi ve 120 AKTS.",
+  "Olağan süre dört, azami süre altı yarıyıldır.",
+  "Tez bir danışmanın yönetiminde hazırlanır ve jüri önünde savunulur.",
+]
+en = [
+  "At least seven courses, one seminar and a thesis; at least 21 credits and 120 ECTS in total.",
+  "The usual length is four semesters and the maximum is six.",
+  "The thesis is prepared under a supervisor and defended before a jury.",
+]
+
+[people]
+title = { tr = "Hocalarımız", en = "Our professors" }
+intro = { tr = "Programda birlikte çalıştığımız hocalarımız. Birim bilgileri üniversitenin akademik profil sayfalarından alınmıştır.", en = "The professors we work with in the programme. Affiliations are taken from the university's academic profile pages." }
+profile = { tr = "Akademik profil", en = "Academic profile" }
+areas = { tr = "Çalışma alanı", en = "Field" }
+
+[[person]]
+name = "Prof. Dr. Yağız Üresin"
+initials = "YÜ"
+unit = { tr = "İstanbul Üniversitesi İstanbul Tıp Fakültesi, Tıbbi Farmakoloji Anabilim Dalı", en = "Istanbul University, Istanbul Faculty of Medicine, Department of Medical Pharmacology" }
+areas = { tr = "Farmakoloji ve klinik farmakoloji", en = "Pharmacology and clinical pharmacology" }
+url = "https://avesis.istanbul.edu.tr/yagiz"
+
+[[person]]
+name = "Prof. Dr. Emine Akalın"
+initials = "EA"
+unit = { tr = "İstanbul Üniversitesi Eczacılık Fakültesi, Farmasötik Botanik Anabilim Dalı", en = "Istanbul University, Faculty of Pharmacy, Department of Pharmaceutical Botany" }
+areas = { tr = "Farmasötik botanik", en = "Pharmaceutical botany" }
+url = "https://avesis.istanbul.edu.tr/akaline"
+
+[relation]
+title = { tr = "{name} ile programın ilişkisi", en = "How {name} relates to the programme" }
+
+[relation.text]
+tr = [
+  "{name}, bu programda doktora yapan bir öğrencinin girişimidir. Programda öğrenilenleri ve klinik araştırma yapanların sık başvurduğu kaynakları herkesin yararlanabileceği bir yerde toplamayı amaçlar.",
+  "Site programın ya da üniversitenin resmî yayını değildir. İçeriğinden hazırlayanı sorumludur; bir hata görürseniz [Katkı](page:contribute) sayfasından bildirebilirsiniz.",
+]
+en = [
+  "{name} is the initiative of a doctoral student in this programme. It aims to gather what is learned in the programme, and the sources that people doing clinical research turn to most often, in one place that anyone can use.",
+  "The site is not an official publication of the programme or the university. Its author is responsible for the content; if you spot a mistake you can report it on the [Contribute](page:contribute) page.",
+]
+
+[[relation.link]]
+page = "guide"
+title = { tr = "Araştırmacı rehberi", en = "Researcher's guide" }
+text = { tr = "Fikirden yayına bir klinik araştırmanın on iki adımı.", en = "The twelve steps of a clinical study, from idea to publication." }
+
+[[relation.link]]
+page = "ethics"
+title = { tr = "Etik kurul", en = "Ethics committee" }
+text = { tr = "Hangi araştırma nereye başvurur, dosyada neler bulunur, süreç nasıl işler.", en = "Which study applies where, what goes in the dossier and how the process runs." }
+
+[[relation.link]]
+page = "journey"
+title = { tr = "Doktora yolu", en = "PhD journey" }
+text = { tr = "Ders döneminden tez savunmasına doktoranın aşamaları.", en = "The stages of a doctorate, from coursework to the thesis defence." }
+
+[official]
+title = { tr = "Resmî sayfalar", en = "Official pages" }
+
+[[official.link]]
+url = "https://saglikbilimleri.istanbul.edu.tr/tr"
+title = { tr = "İstanbul Üniversitesi Sağlık Bilimleri Enstitüsü", en = "Istanbul University, Institute of Graduate Studies in Health Sciences" }
+text = { tr = "Başvuru duyuruları, yönetmelikler ve formlar.", en = "Admission announcements, regulations and forms (in Turkish)." }
+
+[[official.link]]
+url = "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5"
+title = { tr = "Lisansüstü Eğitim ve Öğretim Yönetmeliği", en = "Regulation on Graduate Education" }
+text = { tr = "Doktora ve yüksek lisansın çerçeve kuralları (Resmî Gazete: 20.04.2016, 29690).", en = "The framework rules for doctoral and master's degrees in Türkiye (Official Gazette: 20 April 2016, no. 29690; in Turkish)." }

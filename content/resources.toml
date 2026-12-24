@@ -163,6 +163,15 @@ langs = ["tr"]
 note = { tr = "İlaç klinik araştırmaları için mevzuat, kılavuzlar, başvuru formları ve sık sorulan sorular. 27 Mayıs 2023 tarihli Beşeri Tıbbi Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik ve sonraki değişiklikleri buradan izlenir.", en = "Regulations, guidance, application forms and frequently asked questions for clinical trials of medicines in Türkiye, including the Regulation on Clinical Trials of Medicinal Products for Human Use of 27 May 2023 and its amendments." }
 
 [[resource]]
+title = { tr = "Beşeri Tıbbi Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik", en = "Regulation on Clinical Trials of Medicinal Products for Human Use" }
+org = "Resmî Gazete"
+year = 2023
+url = "https://www.resmigazete.gov.tr/eskiler/2023/05/20230527-5.htm"
+cat = "turkiye"
+langs = ["tr"]
+note = { tr = "İlaç klinik araştırmalarının temel yönetmeliği: etik kurul onayı, Kurum izni, bilgilendirilmiş gönüllü oluru, bildirimler ve kayıtların saklanması. Bağlantı, 27 Mayıs 2023 tarihli ve 32203 sayılı Resmî Gazete'deki ilk metne gider; sonraki değişiklikler için TİTCK sayfasına bakın. [Etik kurul](page:ethics) sayfası bu metne dayanır.", en = "The core regulation for clinical trials of medicines in Türkiye: ethics committee approval, agency authorisation, informed consent, notifications and record keeping. The link goes to the original text in the Official Gazette of 27 May 2023 (no. 32203); see the TİTCK page for later amendments. The [Ethics committee](page:ethics) page is based on this text." }
+
+[[resource]]
 title = { tr = "TİTCK Tıbbi Cihazda Klinik Araştırmalar", en = "TİTCK Clinical Investigations of Medical Devices" }
 org = "Türkiye İlaç ve Tıbbi Cihaz Kurumu"
 url = "https://www.titck.gov.tr/faaliyetalanlari/tibbicihaz/tibbi-cihazda-klinik-arastirmalar"

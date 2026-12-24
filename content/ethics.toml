@@ -1,0 +1,483 @@
+# Etik kurul sayfası.
+# Süreler ve kurallar şu metinlere dayanır (son denetim: 24.12.2026):
+#   - Beşeri Tıbbi Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik (RG 27.05.2023, 32203; değişiklik: 29.12.2023 ve 05.06.2025)
+#   - TİTCK, Etik Kurullara Yapılan Klinik Araştırma Başvurularına İlişkin Kılavuz (KAD-KLVZ-03, Rev. 09, 15.05.2026)
+#   - Tıbbi Cihaz Klinik Araştırmaları Yönetmeliği (RG 08.07.2022, 31890)
+#   - TİTCK, Beşeri Tıbbi Ürünlerin Gözlemsel Çalışmalarına İlişkin Kılavuz (KAD-KLVZ-25, 03.08.2023)
+# Mevzuat ya da kılavuz değişirse ilgili satırları ve aşağıdaki "notice" metnindeki tarihi güncelleyin.
+
+notice = { tr = "Bu sayfa genel bilgi verir; hukuki görüş değildir. Sizin için bağlayıcı olan, yürürlükteki mevzuat ile başvuracağınız etik kurulun kendi yönergesi ve formlarıdır. Süreler ilaç klinik araştırmaları içindir ve Aralık 2026'da yürürlükte olan metinlere göre yazılmıştır.", en = "This page gives general information; it is not legal advice. What binds you is the legislation in force in Türkiye together with the directive and forms of the committee you apply to. The time limits are those for clinical trials of medicines and follow the texts in force in December 2026." }
+
+[meta]
+title = { tr = "Etik kurul", en = "Ethics committee" }
+description = { tr = "Etik kurul ne yapar, hangi araştırma nereye başvurur, başvuru dosyasında neler bulunur ve süreç nasıl işler. Türkiye'deki mevzuata göre genel bir rehber.", en = "What an ethics committee does, which study applies where, what goes in the application dossier and how the process runs. A general guide based on the legislation in Türkiye." }
+
+[head]
+eyebrow = { tr = "Etik kurul", en = "Ethics committee" }
+title = { tr = "Etik kurul: ne zaman, nereye, hangi belgelerle", en = "Ethics committees: when, where and with which documents" }
+lead = { tr = "İnsanlar üzerinde yapılan her araştırma, başlamadan önce bağımsız bir kurulun önüne gelir. Bu sayfa kurulun ne yaptığını, hangi araştırmanın nereye başvurduğunu ve sürecin adımlarını özetler.", en = "Every study involving people goes before an independent committee before it starts. This page summarises what the committee does, which study applies where and the steps of the process in Türkiye." }
+
+# Sayılarla süreç. Her sayı yönetmelikteki bir süredir.
+[numbers]
+title = { tr = "Sayılarla süreç", en = "The process in numbers" }
+note = { tr = "İlaç klinik araştırmaları için, Beşeri Tıbbi Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik'e göre (madde 8, 13, 26, 27 ve 44). Biyoyararlanım ve biyoeşdeğerlik çalışmalarında karar süreleri 7 ve 12 iş günüdür.", en = "For clinical trials of medicines, under the Regulation on Clinical Trials of Medicinal Products for Human Use (articles 8, 13, 26, 27 and 44). For bioavailability and bioequivalence studies the decision periods are 7 and 12 working days." }
+
+[[numbers.item]]
+value = "12"
+unit = { tr = "iş günü", en = "working days" }
+text = { tr = "Etik kurulun eksiksiz bir başvuru hakkında karar verme süresi", en = "For the ethics committee to decide on a complete application" }
+
+[[numbers.item]]
+value = "22"
+unit = { tr = "iş günü", en = "working days" }
+text = { tr = "TİTCK'nın izin başvurusunu sonuçlandırma süresi", en = "For TİTCK, the medicines agency, to decide on the authorisation" }
+
+[[numbers.item]]
+value = "30"
+unit = { tr = "iş günü", en = "working days" }
+text = { tr = "İstenen ek bilgi ve belgeleri sunma süresi", en = "For the applicant to supply additional information that is requested" }
+
+[[numbers.item]]
+value = "15"
+unit = { tr = "gün", en = "days" }
+text = { tr = "Araştırmanın başladığını ve tamamlandığını bildirme süresi", en = "To notify the start and the completion of the trial" }
+
+[[numbers.item]]
+value = "14"
+unit = { tr = "yıl", en = "years" }
+text = { tr = "Araştırma kayıtlarının en az saklanma süresi", en = "Minimum period for keeping the trial records" }
+
+[role]
+title = { tr = "Etik kurul ne yapar", en = "What an ethics committee does" }
+
+[role.paragraphs]
+tr = [
+  "[Etik kurul](term:etik-kurul), [gönüllülerin](term:gonullu) haklarını, güvenliğini ve esenliğini korumak için araştırmayı bilimsel ve etik yönden değerlendiren bağımsız bir kuruldur. Yönetmeliğe göre bir klinik araştırmada gönüllünün hakları, güvenliği, onuru ve esenliği diğer bütün çıkarların üstünde tutulur.",
+  "Onay bir formalite değildir. [Helsinki Bildirgesi](term:helsinki-bildirgesi) protokolün araştırma başlamadan önce kurula sunulmasını ister. Dergiler de makalede etik kurul onayının tarihini ve sayısını ister; onayı olmayan bir araştırmayı yayımlamak çok güçtür.",
+  "Uluslararası iyi klinik uygulamaları kılavuzu (ICH E6) kurulda en az beş üye, bilim dışı bir alandan en az bir üye ve kurumdan bağımsız en az bir üye bulunmasını önerir. Türkiye'de ilaç araştırmalarını değerlendiren etik kurullar üniversite, eğitim ve araştırma hastanesi ya da il sağlık müdürlüğü bünyesinde, TİTCK onayıyla kurulur; en az yedi, en çok on beş asil üyeleri vardır (madde 61).",
+]
+en = [
+  "An [ethics committee](term:etik-kurul) is an independent body that reviews a study scientifically and ethically in order to protect the rights, safety and well-being of [participants](term:gonullu). Under the Turkish regulation, the rights, safety, dignity and well-being of the participant come before all other interests in a clinical trial.",
+  "Approval is not a formality. The [Declaration of Helsinki](term:helsinki-bildirgesi) requires the protocol to be submitted to the committee before the research begins. Journals in turn ask for the date and number of the approval in the manuscript; a study without approval is very hard to publish.",
+  "The international good clinical practice guideline (ICH E6) recommends at least five members, at least one member from a non-scientific field and at least one who is independent of the institution. In Türkiye, the committees that review trials of medicines are set up within a university, a training and research hospital or a provincial health directorate, with the approval of TİTCK, the medicines agency; they have at least seven and at most fifteen full members (article 61).",
+]
+
+[[role.point]]
+title = { tr = "Önce onay", en = "Approval first" }
+text = { tr = "Kurullar geriye dönük onay vermez. Veri toplamaya başladıktan sonra yapılan başvuru o veriyi kurtarmaz.", en = "Committees do not approve in retrospect. An application made after data collection has started does not rescue those data." }
+
+[[role.point]]
+title = { tr = "Bağımsızlık", en = "Independence" }
+text = { tr = "Kurul; araştırmacıdan, destekleyiciden ve kurum yönetiminden bağımsız karar verir. Araştırmayla ilişkisi olan üye o dosyanın görüşmesine ve oylamasına katılmaz.", en = "The committee decides independently of the investigator, the sponsor and the management of the institution. A member with a link to the study takes no part in its discussion or in the vote." }
+
+[[role.point]]
+title = { tr = "Sürekli gözetim", en = "Continuing oversight" }
+text = { tr = "Kurulun işi onayla bitmez. Değişiklikler, güvenlilik bildirimleri ve yıllık bildirimler araştırma boyunca kurula gelir.", en = "The committee's work does not end with approval. Amendments, safety reports and annual reports reach it throughout the study." }
+
+[routes]
+title = { tr = "Hangi araştırma nereye başvurur", en = "Which study applies where" }
+intro = { tr = "İlk iş araştırmanın türünü belirlemektir, çünkü başvurulacak kurul ve gereken izinler buna göre değişir. Emin olamadığınız durumda protokol özetinizle kurul sekreterliğine danışın.", en = "The first task is to decide what kind of study it is, because the committee and the permissions depend on it. When in doubt, take your protocol summary to the committee's secretariat." }
+col_type = { tr = "Araştırmanın türü", en = "Type of study" }
+col_where = { tr = "Nereye", en = "Where" }
+col_note = { tr = "Dayanak ve not", en = "Basis and note" }
+caption = { tr = "Araştırma türüne göre başvurulacak kurul", en = "Committee to apply to, by type of study" }
+footnote = { tr = "Geleneksel ve tamamlayıcı tıp uygulamalarıyla yapılan klinik araştırmaların ayrı bir yönetmeliği vardır.", en = "Clinical research on traditional and complementary medicine practices has a separate regulation in Türkiye." }
+
+[[route]]
+type = { tr = "İlaç ya da biyolojik ürünle yapılan klinik araştırma (biyoyararlanım ve biyoeşdeğerlik çalışmaları dahil)", en = "Clinical trial of a medicine or biological product (including bioavailability and bioequivalence studies)" }
+where = { tr = "Klinik araştırmalar etik kurulu ve TİTCK", en = "Clinical research ethics committee and TİTCK" }
+note = { tr = "Etik kurul onayı ve Kurum izni birlikte gerekir; iki başvuru eş zamanlı yapılabilir. Dayanak: Beşeri Tıbbi Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik (2023).", en = "Both the committee's approval and the agency's authorisation are needed; the two applications can be made at the same time. Basis: Regulation on Clinical Trials of Medicinal Products for Human Use (2023)." }
+
+[[route]]
+type = { tr = "Tıbbi cihazla yapılan klinik araştırma", en = "Clinical investigation of a medical device" }
+where = { tr = "Klinik araştırmalar etik kurulu ve TİTCK", en = "Clinical research ethics committee and TİTCK" }
+note = { tr = "Önce etik kurula başvurulur; Kurum izni olmadan araştırma başlatılamaz. Ayrıntılar cihazın durumuna göre değişir. Dayanak: Tıbbi Cihaz Klinik Araştırmaları Yönetmeliği (2022).", en = "The application goes to the ethics committee first; the investigation cannot start without the agency's authorisation. Details depend on the status of the device. Basis: Regulation on Clinical Investigations of Medical Devices (2022)." }
+
+[[route]]
+type = { tr = "Ruhsatlı bir ilaçla yapılan ileriye dönük gözlemsel çalışma", en = "Prospective observational study of an authorised medicine" }
+where = { tr = "Etik kurul", en = "Ethics committee" }
+note = { tr = "Çalışma etik kurul onayıyla başlar. Dayanak: TİTCK, Beşeri Tıbbi Ürünlerin Gözlemsel Çalışmalarına İlişkin Kılavuz (2023).", en = "The study starts with the ethics committee's approval. Basis: TİTCK guideline on observational studies of medicinal products for human use (2023)." }
+
+[[route]]
+type = { tr = "Girişimsel olmayan diğer çalışmalar: anket, dosya ve arşiv taraması, saklanmış örneklerle yapılan çalışmalar", en = "Other non-interventional studies: surveys, reviews of files and archives, studies on stored samples" }
+where = { tr = "Kurumunuzun girişimsel olmayan araştırmalar etik kurulu", en = "Your institution's ethics committee for non-interventional research" }
+note = { tr = "Bu çalışmalar 2023 Yönetmeliği'nin kapsamı dışındadır. Koşulları kurulun kendi yönergesi belirler; kurulun adı ve kapsamı kurumdan kuruma değişir.", en = "These studies fall outside the 2023 Regulation. The committee's own directive sets the conditions; its name and remit differ between institutions." }
+
+[[route]]
+type = { tr = "İlaç ve tıbbi cihaz dışındaki girişimler: cerrahi yöntem, egzersiz, beslenme, psikolojik girişim gibi", en = "Interventions other than medicines and devices, such as a surgical technique, exercise, nutrition or a psychological intervention" }
+where = { tr = "Kurumunuzun etik kurulu", en = "Your institution's ethics committee" }
+note = { tr = "Hangi kurulun yetkili olduğu girişimin türüne ve kurumun yönergesine göre değişir. Başvurudan önce sekreterliğe sorun.", en = "Which committee is competent depends on the intervention and on the institution's directive. Ask the secretariat before you apply." }
+
+[[route]]
+type = { tr = "Hayvan deneyleri", en = "Animal experiments" }
+where = { tr = "Hayvan deneyleri yerel etik kurulu (HADYEK)", en = "Local ethics committee for animal experiments (HADYEK)" }
+note = { tr = "İnsan araştırmalarından ayrı bir kurul ve ayrı bir mevzuattır.", en = "A separate committee and separate legislation from research on humans." }
+
+[review]
+title = { tr = "Kurul neye bakar", en = "What the committee looks at" }
+intro = { tr = "Kurulun soruları önceden bilinebilir. Dosyanızı bu sorulara yanıt verecek biçimde hazırlayın.", en = "The committee's questions are predictable. Prepare your dossier so that it answers them." }
+
+[review.items]
+tr = [
+  "Araştırma sorusu yanıtlanmaya değer mi ve tasarım bu soruyu yanıtlayabilir mi. Bilimsel olarak zayıf bir araştırma, gönüllüleri boş yere riske soktuğu için etik de değildir.",
+  "Beklenen yarar öngörülen riskten fazla mı. Riskler nasıl azaltılacak ve nasıl izlenecek.",
+  "Gönüllüler nasıl seçilecek. [Uygunluk ölçütleri](term:uygunluk-olcutleri) adil mi, [savunmasız gruplar](term:savunmasiz-gruplar) korunuyor mu.",
+  "Bilgilendirme anlaşılır mı, olur gerçekten gönüllü mü.",
+  "Kişisel veriler ve biyolojik örnekler nasıl korunacak, ne kadar süre saklanacak.",
+  "Araştırmacılar ve merkez bu araştırmayı yürütmeye uygun mu.",
+  "Gönüllünün görebileceği zarar nasıl karşılanacak; sigorta ve bütçe yeterli mi.",
+  "[Çıkar çatışması](term:cikar-catismasi) var mı ve açıklanmış mı.",
+]
+en = [
+  "Is the research question worth answering, and can the design answer it. A scientifically weak study is also unethical, because it puts participants at risk for nothing.",
+  "Does the expected benefit outweigh the foreseeable risk. How will risks be reduced and monitored.",
+  "How will participants be selected. Are the [eligibility criteria](term:uygunluk-olcutleri) fair, and are [vulnerable groups](term:savunmasiz-gruplar) protected.",
+  "Is the information understandable, and is consent truly voluntary.",
+  "How will personal data and biological samples be protected, and for how long will they be kept.",
+  "Are the investigators and the site suitable for this study.",
+  "How will any harm to a participant be covered; are the insurance and the budget adequate.",
+  "Is there a [conflict of interest](term:cikar-catismasi), and has it been declared.",
+]
+
+[dossier]
+title = { tr = "Başvuru dosyasında neler bulunur", en = "What goes in the application dossier" }
+intro = { tr = "İlaç klinik araştırmalarında dosyanın içeriğini TİTCK'nın etik kurul başvuru kılavuzu belirler. Aşağıda o kılavuzdaki başlıca belgeler yer alır. Diğer araştırma türlerinde liste daha kısadır; her durumda kurulunuzun güncel formlarını esas alın.", en = "For clinical trials of medicines, the content of the dossier is set by TİTCK's guideline on applications to ethics committees. The main documents in that guideline are listed below. For other kinds of study the list is shorter; in every case follow your committee's current forms." }
+
+[dossier.items]
+tr = [
+  "Başvuru formu",
+  "[Araştırma protokolü](term:arastirma-protokolu) ve protokol imza sayfası",
+  "[Bilgilendirilmiş gönüllü olur formu](term:bilgilendirilmis-gonullu-oluru) ve gönüllüye verilecek diğer belgeler",
+  "[Araştırma broşürü](term:arastirma-brosuru) ve [araştırma ürününe](term:arastirma-urunu) ilişkin belgeler",
+  "[Olgu rapor formu](term:olgu-rapor-formu)",
+  "Yarar ve risk değerlendirmesi",
+  "Sigorta belgesi",
+  "Araştırma bütçesi",
+  "Araştırmacıların özgeçmişleri",
+  "Varsa, aynı araştırma için daha önce verilmiş ret kararı",
+]
+en = [
+  "Application form",
+  "[Study protocol](term:arastirma-protokolu) and protocol signature page",
+  "[Informed consent form](term:bilgilendirilmis-gonullu-oluru) and any other documents given to participants",
+  "[Investigator's brochure](term:arastirma-brosuru) and the documents on the [investigational product](term:arastirma-urunu)",
+  "[Case report form](term:olgu-rapor-formu)",
+  "Benefit and risk assessment",
+  "Insurance certificate",
+  "Study budget",
+  "CVs of the investigators",
+  "Any earlier refusal given for the same study",
+]
+
+[process]
+title = { tr = "Süreç adım adım", en = "The process step by step" }
+intro = { tr = "Her adımda önce ilaç klinik araştırmaları için mevzuatın ne dediği, sonra her araştırmada işe yarayacak notlar yer alır.", en = "Each step lists first what the legislation says for clinical trials of medicines, then notes that help in any study." }
+facts = { tr = "İlaç araştırmalarında kural", en = "The rule for trials of medicines" }
+tips = { tr = "Pratik notlar", en = "Practical notes" }
+
+[[step]]
+id = "hazirlik"
+id_en = "preparation"
+when = { tr = "Başvurudan önce", en = "Before applying" }
+title = { tr = "Hazırlık", en = "Preparation" }
+text = { tr = "Araştırmanın türünü ve başvuracağınız kurulu belirleyin. Kurulun toplantı takvimini ve güncel formlarını kendi sitesinden alın.", en = "Decide what kind of study it is and which committee you will apply to. Take the committee's meeting calendar and current forms from its own site." }
+
+[step.facts]
+tr = [
+  "Araştırma, etik kurul onayı ve Kurum izni alındıktan sonra başlatılabilir.",
+  "Başvuruyu [destekleyici](term:destekleyici) yapar.",
+]
+en = [
+  "A trial may start only after the ethics committee has approved it and the agency has authorised it.",
+  "The application is made by the [sponsor](term:destekleyici).",
+]
+
+[step.tips]
+tr = [
+  "Akademik araştırmalarda destekleyicinin görevleri çoğu zaman [sorumlu araştırmacıya](term:sorumlu-arastirmaci) düşer. Bütçeyi ve sigortayı buna göre planlayın.",
+  "Protokolü göndermeden önce bir biyoistatistikçiye ve araştırmanın dışından bir meslektaşınıza okutun.",
+  "Tez çalışmalarında takvimi geriye doğru kurun; onay beklediğinizden uzun sürebilir.",
+]
+en = [
+  "In academic studies the sponsor's duties usually fall to the [principal investigator](term:sorumlu-arastirmaci). Plan the budget and the insurance accordingly.",
+  "Before you submit, have the protocol read by a biostatistician and by a colleague outside the study.",
+  "For a thesis, build the timeline backwards; approval can take longer than you expect.",
+]
+
+[[step]]
+id = "basvuru"
+id_en = "application"
+when = { tr = "Dosya teslimi", en = "Submission" }
+title = { tr = "Başvuru", en = "Application" }
+text = { tr = "Dosya, kurulun istediği biçimde ve eksiksiz teslim edilir. Karar süresi eksiksiz başvuruyla başlar.", en = "The dossier is submitted complete and in the form the committee asks for. The decision period starts with a complete application." }
+
+[step.facts]
+tr = [
+  "Etik kurula ve Kuruma başvuru eş zamanlı yapılabilir.",
+  "Dosyanın içeriğini Kurumun başvuru kılavuzu belirler.",
+]
+en = [
+  "The applications to the ethics committee and to the agency can be made at the same time.",
+  "The content of the dossier is set by the agency's application guideline.",
+]
+
+[step.tips]
+tr = [
+  "Her belgeye sürüm numarası ve tarih verin. Kurul kararı belgeleri bu sürümleriyle anar.",
+  "Olur formunu, konuyu bilmeyen birinin anlayacağı dille yazın ve tıbbi terimleri açıklayın.",
+  "Dosyayı teslim etmeden önce sayfanın sonundaki denetim listesinden geçirin.",
+]
+en = [
+  "Give every document a version number and a date. The committee's decision cites the documents by these versions.",
+  "Write the consent form in language that someone new to the subject can follow, and explain medical terms.",
+  "Before you submit, run the dossier through the checklist at the end of this page.",
+]
+
+[[step]]
+id = "inceleme"
+id_en = "review"
+when = { tr = "12 iş günü", en = "12 working days" }
+title = { tr = "İnceleme", en = "Review" }
+text = { tr = "Kurul dosyayı toplantıda görüşür. Gerek görürse ek bilgi ya da düzeltme ister.", en = "The committee discusses the dossier at a meeting. If it sees the need, it asks for more information or for changes." }
+
+[step.facts]
+tr = [
+  "Etik kurul eksiksiz başvuru hakkında 12 iş günü içinde karar verir (biyoyararlanım ve biyoeşdeğerlik çalışmalarında 7 iş günü).",
+  "İstenen ek bilgi ve belgeler 30 iş günü içinde sunulur.",
+  "Kurul, üye tam sayısının üçte ikisiyle toplanır ve üye tam sayısının salt çoğunluğuyla karar verir (madde 62).",
+]
+en = [
+  "The ethics committee decides on a complete application within 12 working days (7 working days for bioavailability and bioequivalence studies).",
+  "Additional information that is requested must be supplied within 30 working days.",
+  "The committee meets with two thirds of its full membership and decides by a simple majority of its full membership (article 62).",
+]
+
+[step.tips]
+tr = [
+  "Düzeltme istenirse her maddeye ayrı ayrı yanıt verin ve değişiklikleri belgede işaretleyin.",
+  "Kurul sizi toplantıya çağırırsa araştırmayı beş dakikada anlatacak biçimde hazırlanın.",
+]
+en = [
+  "If changes are requested, answer each point separately and mark the changes in the document.",
+  "If the committee invites you to the meeting, be ready to explain the study in five minutes.",
+]
+
+[[step]]
+id = "karar"
+id_en = "decision"
+when = { tr = "Karar yazısı", en = "Decision letter" }
+title = { tr = "Karar", en = "Decision" }
+text = { tr = "Kurul başvuruyu onaylar ya da reddeder. İlaç ve tıbbi cihaz araştırmalarında Kurum izni de tamamlanmış olmalıdır.", en = "The committee approves or refuses the application. For trials of medicines and devices, the agency's authorisation must be in place as well." }
+
+[step.facts]
+tr = [
+  "Kurum, izin başvurusunu 22 iş günü içinde sonuçlandırır (biyoyararlanım ve biyoeşdeğerlik çalışmalarında 12 iş günü).",
+  "Ret kararından sonra 30 iş günü içinde bir kez yeniden başvurulabilir ya da karara itiraz edilebilir.",
+]
+en = [
+  "The agency decides on the authorisation within 22 working days (12 working days for bioavailability and bioequivalence studies).",
+  "After a refusal, one new application or an appeal is possible within 30 working days.",
+]
+
+[step.tips]
+tr = [
+  "Onay yazısında anılan belge sürümlerini elinizdeki sürümlerle karşılaştırın.",
+  "Onay yazısını [araştırma ana dosyasında](term:arastirma-ana-dosyasi) saklayın. Dergiler onayın tarihini ve sayısını ister.",
+]
+en = [
+  "Compare the document versions cited in the approval letter with the versions you hold.",
+  "Keep the approval letter in the [trial master file](term:arastirma-ana-dosyasi). Journals ask for the date and number of the approval.",
+]
+
+[[step]]
+id = "baslangic"
+id_en = "start"
+when = { tr = "İlk gönüllü", en = "First participant" }
+title = { tr = "Başlangıç", en = "Start" }
+text = { tr = "İlk gönüllü, onay ve gereken izinler tamamlandıktan sonra araştırmaya alınır.", en = "The first participant is enrolled once the approval and the necessary permissions are in place." }
+
+[step.facts]
+tr = [
+  "Araştırmanın başladığı 15 gün içinde bildirilir.",
+  "Gönüllü alımının bittiği de 15 gün içinde bildirilir.",
+]
+en = [
+  "The start of the trial is notified within 15 days.",
+  "The end of recruitment is also notified within 15 days.",
+]
+
+[step.tips]
+tr = [
+  "Araştırmayı ilk gönüllü alınmadan önce herkese açık bir kayıt sistemine kaydedin. Helsinki Bildirgesi bunu ister.",
+  "Çalışmanın yapılacağı kurumun kendi izinlerini de tamamlayın.",
+]
+en = [
+  "Register the study in a public registry before the first participant is enrolled. The Declaration of Helsinki requires it.",
+  "Complete the permissions of the institution where the study will run as well.",
+]
+
+[[step]]
+id = "yurutme"
+id_en = "conduct"
+when = { tr = "Araştırma boyunca", en = "Throughout the study" }
+title = { tr = "Yürütme", en = "Conduct" }
+text = { tr = "Onaydan sonra da kurulla ilişkiniz sürer. Değişiklikler ve güvenlilik bilgileri kurula ulaşır.", en = "Your relationship with the committee continues after approval. Amendments and safety information reach it." }
+
+[step.facts]
+tr = [
+  "Onay gerektiren değişiklikler, etik kurul onayı ve Kurum izni alınmadan uygulanamaz.",
+  "Gönüllüleri korumak için alınan acil güvenlik tedbirleri 7 gün içinde bildirilir.",
+  "Ölümle sonuçlanan ya da yaşamı tehdit eden [şüpheli beklenmeyen ciddi advers reaksiyonlar](term:supheli-beklenmeyen-ciddi-advers-reaksiyon) 7 gün, diğerleri 15 gün içinde bildirilir.",
+  "Yıllık bildirim her yıl 31 Ocak'a kadar yapılır.",
+]
+en = [
+  "Amendments that need approval cannot be implemented without the ethics committee's approval and the agency's authorisation.",
+  "Urgent safety measures taken to protect participants are notified within 7 days.",
+  "[Suspected unexpected serious adverse reactions](term:supheli-beklenmeyen-ciddi-advers-reaksiyon) that are fatal or life-threatening are reported within 7 days, the others within 15 days.",
+  "The annual report is submitted by 31 January each year.",
+]
+
+[step.tips]
+tr = [
+  "[Protokol sapmalarını](term:protokol-sapmasi) kaydedin. Hangilerinin bildirileceğini kurulunuzun yönergesinden öğrenin.",
+  "Olur formu değişirse, devam eden gönüllülerden yeni sürümle yeniden olur alınması gerekip gerekmediğini kurula sorun.",
+]
+en = [
+  "Record [protocol deviations](term:protokol-sapmasi). Check your committee's directive for which ones must be reported.",
+  "If the consent form changes, ask the committee whether participants already in the study must consent again on the new version.",
+]
+
+[[step]]
+id = "kapanis"
+id_en = "close-out"
+when = { tr = "Son ziyaretten sonra", en = "After the last visit" }
+title = { tr = "Kapanış", en = "Close-out" }
+text = { tr = "Araştırma, sonuçları bildirildiğinde ve kayıtları arşivlendiğinde tamamlanır.", en = "A study is complete when its results have been reported and its records archived." }
+
+[step.facts]
+tr = [
+  "Araştırmanın tamamlandığı 15 gün içinde bildirilir.",
+  "Sonuçların özeti, son merkez kapandıktan sonra bir yıl içinde sunulur.",
+  "Araştırma kayıtları en az 14 yıl saklanır.",
+]
+en = [
+  "The completion of the trial is notified within 15 days.",
+  "A summary of the results is submitted within one year after the last site closes.",
+  "The trial records are kept for at least 14 years.",
+]
+
+[step.tips]
+tr = [
+  "Sonuç olumsuz da olsa yayımlayın ve kayıt sistemindeki kaydı güncelleyin.",
+  "Verileri ve temel belgeleri, saklama süresi boyunca erişilebilecek biçimde arşivleyin.",
+]
+en = [
+  "Publish the results even if they are negative, and update the entry in the registry.",
+  "Archive the data and the essential documents so that they stay accessible for the whole retention period.",
+]
+
+[consent]
+title = { tr = "Bilgilendirilmiş gönüllü oluru", en = "Informed consent" }
+intro = { tr = "[Olur](term:bilgilendirilmis-gonullu-oluru) bir imza değil, bir süreçtir. Form bu sürecin belgesidir.", en = "[Consent](term:bilgilendirilmis-gonullu-oluru) is a process, not a signature. The form is the record of that process." }
+elements_title = { tr = "Gönüllüye anlatılacaklar", en = "What the participant is told" }
+rules_title = { tr = "Yönetmelik ne diyor", en = "What the regulation says" }
+
+[consent.elements]
+tr = [
+  "Bunun bir araştırma olduğu, amacı ve ne kadar süreceği",
+  "Yapılacak işlemler ve bunlardan hangilerinin araştırmaya özgü olduğu",
+  "Beklenen yararlar; kişisel bir yarar beklenmiyorsa bunun açıkça söylenmesi",
+  "Öngörülebilir riskler ve rahatsızlıklar",
+  "Araştırmaya katılmak yerine seçilebilecek diğer tedaviler",
+  "Katılımın gönüllü olduğu; istediği an, gerekçe göstermeden ve hiçbir hakkını yitirmeden çekilebileceği",
+  "Kişisel verilerinin nasıl korunacağı ve kayıtlarına kimlerin erişebileceği",
+  "Zarar görürse tedavisinin ve zararının nasıl karşılanacağı",
+  "Soruları için kime ve nasıl ulaşacağı",
+]
+en = [
+  "That this is research, what its purpose is and how long it will last",
+  "The procedures involved and which of them are specific to the study",
+  "The expected benefits, and a clear statement if no personal benefit is expected",
+  "The foreseeable risks and discomforts",
+  "The other treatments available instead of taking part",
+  "That taking part is voluntary and that they can withdraw at any time, without giving a reason and without losing any rights",
+  "How their personal data will be protected and who can see their records",
+  "How treatment and compensation will be covered if they are harmed",
+  "Whom to contact with questions, and how",
+]
+
+[consent.rules]
+tr = [
+  "Olur yazılıdır; form tarih atılarak imzalanır.",
+  "Gönüllüye karar vermesi için yeterli süre tanınır.",
+  "Gönüllü, okuma yazma bilmemesi ya da görme engeli gibi bir nedenle formu imzalayamayacak durumdaysa görüşmenin tamamı, araştırma ekibinden olmayan tarafsız bir tanığın huzurunda yapılır.",
+  "Gönüllüye, masrafları ve gelir kaybı dışında, katılmaya özendirecek bir ödeme yapılmaz.",
+  "Çocuklar, gebeler, lohusalar, emziren kadınlar, kısıtlılar ile yoğun bakımdaki ve bilinci kapalı kişiler için ek koşullar vardır (madde 22-25).",
+]
+en = [
+  "Consent is in writing; the form is dated and signed.",
+  "The participant is given enough time to decide.",
+  "If the participant cannot sign the form, for example because they cannot read or are visually impaired, the whole consent discussion takes place in the presence of an impartial witness from outside the study team.",
+  "Apart from expenses and loss of earnings, no payment is made that would induce someone to take part.",
+  "Additional conditions apply to children, pregnant women, women who have recently given birth or are breastfeeding, persons under legal guardianship, and persons in intensive care or unconscious (articles 22-25).",
+]
+
+[check]
+title = { tr = "Teslimden önce son denetim", en = "A last check before you submit" }
+intro = { tr = "Dosyanızı aşağıdaki sorularla bir kez daha okuyun. Çoğu, bir belgeyle öbürü arasındaki tutarsızlığı yakalamak içindir.", en = "Read your dossier once more against the questions below. Most of them are there to catch inconsistencies between one document and another." }
+
+[check.items]
+tr = [
+  "Olur formu protokolle tutarlı mı. Ziyaret sayısı, alınacak örnekler ve süre iki belgede aynı mı.",
+  "Olur formu sade bir dille mi yazılmış. Kısaltmalar ve tıbbi terimler açıklanmış mı.",
+  "[Örneklem büyüklüğü](term:orneklem-buyuklugu) hesabı gerekçesiyle birlikte verilmiş mi.",
+  "[Birincil sonlanım noktası](term:birincil-sonlanim-noktasi) tek ve açık mı.",
+  "Araştırmaya özgü işlemler olağan bakımdan ayrılmış mı. Bu işlemlerin masrafını kimin karşılayacağı belli mi.",
+  "Verilerin nasıl kimliksizleştirileceği, nerede ve ne kadar süre saklanacağı yazılmış mı.",
+  "Her belgede sürüm numarası ve tarih var mı.",
+  "İmzalar ve özgeçmişler tam mı.",
+]
+en = [
+  "Is the consent form consistent with the protocol. Are the number of visits, the samples taken and the duration the same in both.",
+  "Is the consent form written in plain language. Are abbreviations and medical terms explained.",
+  "Is the [sample size](term:orneklem-buyuklugu) calculation given together with its justification.",
+  "Is there a single, clear [primary endpoint](term:birincil-sonlanim-noktasi).",
+  "Are study-specific procedures separated from usual care. Is it clear who pays for them.",
+  "Does the dossier say how the data will be de-identified, where they will be stored and for how long.",
+  "Does every document carry a version number and a date.",
+  "Are the signatures and the CVs complete.",
+]
+
+[sources]
+title = { tr = "Kaynaklar", en = "Sources" }
+intro = { tr = "Bu sayfa aşağıdaki metinlere dayanır. Karar verirken özetimize değil, metnin kendisine bakın.", en = "This page is based on the texts below. When you make a decision, read the text itself, not our summary." }
+
+[[sources.link]]
+url = "https://www.resmigazete.gov.tr/eskiler/2023/05/20230527-5.htm"
+title = { tr = "Beşeri Tıbbi Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik", en = "Regulation on Clinical Trials of Medicinal Products for Human Use" }
+text = { tr = "Resmî Gazete: 27.05.2023, 32203. Sonraki değişiklikler için Kurumun sayfasına bakın.", en = "Official Gazette: 27 May 2023, no. 32203 (in Turkish). See the agency's page for later amendments." }
+
+[[sources.link]]
+url = "https://www.titck.gov.tr/faaliyetalanlari/ilac/klinik-arastirmalar"
+title = { tr = "TİTCK Klinik Araştırmalar", en = "TİTCK Clinical Trials" }
+text = { tr = "Güncel kılavuzlar ve formlar. Etik kurul başvuru kılavuzu ve gözlemsel çalışmalar kılavuzu buradadır.", en = "Current guidelines and forms (in Turkish), including the guideline on applications to ethics committees and the guideline on observational studies." }
+
+[[sources.link]]
+url = "https://www.titck.gov.tr/faaliyetalanlari/tibbicihaz/tibbi-cihazda-klinik-arastirmalar"
+title = { tr = "TİTCK Tıbbi Cihazda Klinik Araştırmalar", en = "TİTCK Clinical Investigations of Medical Devices" }
+text = { tr = "Tıbbi cihaz araştırmaları için mevzuat ve başvuru belgeleri.", en = "Legislation and application documents for device investigations (in Turkish)." }
+
+[[sources.link]]
+url = "https://www.wma.net/policies-post/wma-declaration-of-helsinki/"
+title = { tr = "Helsinki Bildirgesi", en = "Declaration of Helsinki" }
+text = { tr = "Dünya Tabipler Birliği. İnsanlar üzerindeki tıbbi araştırmaların etik ilkeleri.", en = "World Medical Association. Ethical principles for medical research involving human participants." }
+
+[[sources.link]]
+url = "https://ich.org/guidelines/e6/"
+title = { tr = "ICH E6(R3) İyi Klinik Uygulamaları", en = "ICH E6(R3) Good Clinical Practice" }
+text = { tr = "Etik kurulların yapısı ve sorumlulukları için uluslararası ölçüt.", en = "The international standard for the composition and responsibilities of ethics committees." }
+
+[[sources.link]]
+url = "https://cioms.ch/publications/product/international-ethical-guidelines-for-health-related-research-involving-humans/"
+title = { tr = "CIOMS Uluslararası Etik Kılavuzu", en = "CIOMS International Ethical Guidelines" }
+text = { tr = "İnsanların katıldığı sağlık araştırmaları için ayrıntılı etik kılavuz.", en = "Detailed ethical guidance for health-related research involving humans." }

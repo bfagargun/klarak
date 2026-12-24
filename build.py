@@ -29,9 +29,12 @@ LANGS = ("tr", "en")
 # Sayfa anahtarı -> her dildeki adres (site köküne göre, sonda / ile)
 PAGES = {
     "home": {"tr": "", "en": "en/"},
+    "guide": {"tr": "rehber/", "en": "en/guide/"},
+    "ethics": {"tr": "etik-kurul/", "en": "en/ethics-committee/"},
+    "journey": {"tr": "doktora-yolu/", "en": "en/phd-journey/"},
     "resources": {"tr": "kaynaklar/", "en": "en/resources/"},
     "glossary": {"tr": "sozluk/", "en": "en/glossary/"},
-    "journey": {"tr": "doktora-yolu/", "en": "en/phd-journey/"},
+    "program": {"tr": "program/", "en": "en/programme/"},
     "about": {"tr": "hakkinda/", "en": "en/about/"},
     "contribute": {"tr": "katki/", "en": "en/contribute/"},
 }

@@ -16,7 +16,15 @@ MONTHS = {
     "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 }
-NAV = ("resources", "glossary", "journey", "about", "contribute")
+# Menü: tek başına bir sayfa ya da (grup anahtarı, sayfalar) çifti.
+# Grup adları content/ui.toml içindeki [nav_group], alt menüdeki kısa açıklamalar [nav_desc] bölümündedir.
+NAV = (
+    ("guides", ("guide", "ethics", "journey")),
+    "resources",
+    "glossary",
+    "program",
+    ("site", ("about", "contribute")),
+)
 TR_ALPHA = "abcçdefgğhıijklmnoöpqrsştuüvwxyz"
 FOLD = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u", "é": "e"})
 
@@ -176,6 +184,7 @@ def icon(name: str) -> str:
         "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
         "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
         "close": '<path d="M6 6l12 12M18 6 6 18"/>',
+        "chevron": '<path d="m6 9 6 6 6-6"/>',
         "shuffle": '<path d="M4 7h3.5c3 0 4.5 10 8 10H20M4 17h3.5c1.2 0 2.1-1.4 3-3.2M13.5 10.200c.9-1.8 1.800-3.200 3-3.200H20M17.500 4.500 20 7l-2.500 2.500M17.500 14.500 20 17l-2.500 2.500"/>',
     }
     return (f'<svg class="icon icon-{name}" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
@@ -247,9 +256,21 @@ def head(ctx: Ctx, title: str, desc: str, extra: str = "") -> str:
 def header(ctx: Ctx) -> str:
     ui, t = ctx.ui, ctx.t
     items = []
-    for key in NAV:
-        cur = ' aria-current="page"' if key == ctx.key else ""
-        items.append(f'<li><a href="{ctx.href(key)}"{cur}>{esc(t(ui["nav"][key]))}</a></li>')
+    for entry in NAV:
+        if isinstance(entry, str):
+            cur = ' aria-current="page"' if entry == ctx.key else ""
+            items.append(f'<li><a class="nav-link" href="{ctx.href(entry)}"{cur}>{esc(t(ui["nav"][entry]))}</a></li>')
+            continue
+        group, keys = entry
+        subs = []
+        for key in keys:
+            cur = ' aria-current="page"' if key == ctx.key else ""
+            subs.append(f'<li><a href="{ctx.href(key)}"{cur}><span class="nav-sub-title">{esc(t(ui["nav"][key]))}</span>'
+                        f'<span class="nav-sub-desc">{esc(t(ui["nav_desc"][key]))}</span></a></li>')
+        on = " is-current" if ctx.key in keys else ""
+        items.append(f'<li class="nav-group{on}"><button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav-{group}">'
+                     f'{esc(t(ui["nav_group"][group]))}{icon("chevron")}</button>\n'
+                     f'<ul class="nav-sub" id="nav-{group}">\n{chr(10).join(subs)}\n</ul></li>')
     names = {"tr": "Türkçe", "en": "English"}
     langs = []
     for code in ("tr", "en"):
@@ -262,7 +283,7 @@ def header(ctx: Ctx) -> str:
 <div class="wrap header-row">
 <a class="brand" href="{ctx.href('home')}" aria-label="{esc(ctx.site['name'])}, {esc(t(ui['nav']['home']))}">{logo()}<span class="brand-name">{esc(ctx.site['name'])}</span></a>
 <nav class="site-nav" id="site-nav" aria-label="{esc(t(ui['a11y']['nav']))}">
-<ul>
+<ul class="nav-list">
 {chr(10).join(items)}
 </ul>
 </nav>
@@ -279,8 +300,14 @@ def header(ctx: Ctx) -> str:
 def footer(ctx: Ctx) -> str:
     ui, t, site = ctx.ui, ctx.t, ctx.site
     f = ui["footer"]
-    links = [f'<li><a href="{ctx.href("home")}">{esc(t(ui["nav"]["home"]))}</a></li>']
-    links += [f'<li><a href="{ctx.href(k)}">{esc(t(ui["nav"][k]))}</a></li>' for k in NAV]
+
+    def col(heading: str, keys) -> str:
+        links = "".join(f'<li><a href="{ctx.href(k)}">{esc(t(ui["nav"][k]))}</a></li>' for k in keys)
+        return f'<div class="footer-col">\n<h2>{esc(heading)}</h2>\n<ul>\n{links}\n</ul>\n</div>'
+
+    singles = ["home"] + [e for e in NAV if isinstance(e, str)]
+    cols = [col(t(ui["nav_group"][e[0]]), e[1]) for e in NAV if not isinstance(e, str)]
+    cols.insert(1, col(t(f["site_heading"]), singles))
     names = {"tr": "Türkçe", "en": "English"}
     langs = []
     for code in ("tr", "en"):
@@ -299,18 +326,15 @@ def footer(ctx: Ctx) -> str:
 <p class="footer-exp">{esc(t(site['expansion']))}</p>
 <p class="footer-note">{inline(ctx, t(f['note']))}</p>
 </div>
-<nav class="footer-col" aria-label="{esc(t(f['site_heading']))}">
-<h2>{esc(t(f['site_heading']))}</h2>
-<ul>
-{chr(10).join(links)}
-</ul>
-</nav>
+<nav class="footer-nav" aria-label="{esc(t(f['nav_label']))}">
+{chr(10).join(cols)}
 <div class="footer-col">
 <h2>{esc(t(f['lang_heading']))}</h2>
 <ul>
 {chr(10).join(langs)}{repo}
 </ul>
 </div>
+</nav>
 </div>
 <div class="wrap footer-bottom">
 <p>&copy; {year} {esc(site['name'])}</p>
@@ -423,24 +447,31 @@ def page_home(ctx: Ctx) -> dict:
     stats = [(len(resources), t(c["stats"]["resources"])), (len(terms), t(c["stats"]["terms"])), (2, t(c["stats"]["languages"]))]
     stats_html = "".join(f'<div><dt>{esc(label)}</dt><dd>{num}</dd></div>' for num, label in stats)
 
+    def card_art(card: dict) -> str:
+        """Kartın üstündeki küçük çizim. Türü home.toml içindeki art_kind belirler."""
+        kind, items = card["art_kind"], t(card["art"])
+        if kind == "pair":  # sözlük: bir terimin iki dildeki adı
+            a, b = (items[0], items[1]) if ctx.lang == "tr" else (items[1], items[0])
+            return (f'<p class="art art-pair"><span>{esc(a)}</span><span class="art-swap" aria-hidden="true">\u21c4</span>'
+                    f'<span lang="{ctx.other}">{esc(b)}</span></p>')
+        if kind == "levels":
+            return '<p class="art art-levels">' + "".join(f"<span>{esc(x)}</span>" for x in items) + "</p>"
+        tag = "ol" if kind == "steps" else "ul"
+        return f'<{tag} class="art art-{kind}">' + "".join(f"<li>{esc(x)}</li>" for x in items) + f"</{tag}>"
+
     cards = []
     for card in c["cards"]:
         key = card["key"]
-        if key == "resources":
-            art = '<ul class="art art-list">' + "".join(f"<li>{esc(x)}</li>" for x in card["art"]) + "</ul>"
-        elif key == "glossary":
-            a, b = (card["art"][0], card["art"][1]) if ctx.lang == "tr" else (card["art"][1], card["art"][0])
-            art = (f'<p class="art art-pair"><span>{esc(a)}</span><span class="art-swap" aria-hidden="true">\u21c4</span>'
-                   f'<span lang="{ctx.other}">{esc(b)}</span></p>')
-        else:
-            steps = t(card["art_steps"])
-            art = '<ol class="art art-steps">' + "".join(f"<li>{esc(x)}</li>" for x in steps) + "</ol>"
         cards.append(f"""<li class="card card-{key}">
-<div class="card-art" aria-hidden="true">{art}</div>
+<div class="card-art" aria-hidden="true">{card_art(card)}</div>
 <h3><a href="{ctx.href(key)}">{esc(t(card['title']))}</a></h3>
 <p>{inline(ctx, t(card['text']))}</p>
 <p class="card-cta" aria-hidden="true">{esc(t(card['cta']))} {icon('arrow')}</p>
 </li>""")
+
+    who = c["who"]
+    prog = ctx.content["program"]
+    people = "".join(person_card(ctx, p, prog["people"], compact=True) for p in prog["person"])
 
     # Günün terimi: betik çalışmazsa ilk terim görünür.
     tod = c["term"]
@@ -479,8 +510,8 @@ def page_home(ctx: Ctx) -> dict:
 <p class="eyebrow">{esc(t(site['expansion']))}</p>
 <h1>{esc(t(hero['title_a']))} <em>{esc(t(hero['title_em']))}</em></h1>
 <p class="lead">{inline(ctx, t(hero['lead']))}</p>
-<p class="actions"><a class="btn btn-primary" href="{ctx.href('resources')}">{esc(t(hero['cta_primary']))} {icon('arrow')}</a>
-<a class="btn btn-ghost" href="{ctx.href('glossary')}">{esc(t(hero['cta_secondary']))}</a></p>
+<p class="actions"><a class="btn btn-primary" href="{ctx.href(hero['cta_primary_page'])}">{esc(t(hero['cta_primary']))} {icon('arrow')}</a>
+<a class="btn btn-ghost" href="{ctx.href(hero['cta_secondary_page'])}">{esc(t(hero['cta_secondary']))}</a></p>
 <dl class="stats">{stats_html}</dl>
 </div>
 <figure class="figure hero-figure">
@@ -499,6 +530,20 @@ def page_home(ctx: Ctx) -> dict:
 <ul class="cards">
 {chr(10).join(cards)}
 </ul>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-who">
+<div class="wrap split">
+<div class="section-head">
+<h2 id="h-who">{esc(t(who['heading']))}</h2>
+<p>{inline(ctx, t(who['text']))}</p>
+<p class="actions who-actions"><a class="btn btn-ghost" href="{ctx.href('program')}">{esc(t(who['cta']))} {icon('arrow')}</a></p>
+</div>
+<div>
+<p class="mini-head">{esc(t(prog['people']['title']))}</p>
+<ul class="people people-stack">{people}</ul>
+</div>
 </div>
 </section>
 
@@ -956,6 +1001,367 @@ def page_contribute(ctx: Ctx) -> dict:
     return {"title": t(c["meta"]["title"]), "desc": t(c["meta"]["description"]), "body": body}
 
 
+# ------------------------------------------------------------------ ortak parçalar
+
+def page_links(ctx: Ctx, links: list) -> str:
+    """Sitedeki başka sayfalara giden kısa kartlar."""
+    t = ctx.t
+    return '<ul class="links">' + "".join(
+        f'<li><a href="{ctx.href(x["page"])}"><span class="links-title">{esc(t(x["title"]))}{icon("arrow")}</span>'
+        f'<span class="links-text">{esc(t(x["text"]))}</span></a></li>' for x in links) + "</ul>"
+
+
+def source_cards(ctx: Ctx, links: list, cols: int = 3) -> str:
+    """Dış kaynak kartları: başlık yayımlayan kurumun sayfasına gider."""
+    t = ctx.t
+    return f'<ul class="res-list res-list-{cols}">' + "".join(
+        f'<li class="res"><h3>{external(ctx, x["url"], esc(t(x["title"])) + icon("ext"), "res-link")}</h3>'
+        f'<p class="res-note">{inline(ctx, t(x["text"]))}</p></li>' for x in links) + "</ul>"
+
+
+def lookup_table(ctx: Ctx, caption: str, heads: list, rows: list) -> str:
+    """Üç sütunlu başvuru çizelgesi. Dar ekranda her satır bir kart olur; roller bu yüzden açıkça yazılır."""
+    ths = "".join(f'<th scope="col" role="columnheader">{esc(h)}</th>' for h in heads)
+    trs = []
+    for row in rows:
+        cells = []
+        for i, cell in enumerate(row[1:], start=1):
+            cls = ' class="col-key"' if i == 1 else ""
+            cells.append(f'<td role="cell" data-label="{esc(heads[i])}"{cls}>{inline(ctx, cell)}</td>')
+        trs.append(f'<tr role="row"><th scope="row" role="rowheader">{inline(ctx, row[0])}</th>{"".join(cells)}</tr>')
+    return f"""<div class="table-scroll">
+<table class="lookup" role="table" aria-label="{esc(caption)}">
+<thead role="rowgroup"><tr role="row">{ths}</tr></thead>
+<tbody role="rowgroup">
+{chr(10).join(trs)}
+</tbody>
+</table>
+</div>"""
+
+
+def person_card(ctx: Ctx, p: dict, labels: dict, compact: bool = False) -> str:
+    """Kişi kartı. Fotoğraf yoksa ad ve soyadın baş harfleri gösterilir."""
+    t = ctx.t
+    if p.get("photo"):
+        avatar = f'<img class="person-avatar" src="{ctx.asset(p["photo"])}" alt="" width="160" height="160" loading="lazy" decoding="async">'
+    else:
+        avatar = f'<span class="person-avatar" aria-hidden="true">{esc(p["initials"])}</span>'
+    name, unit = esc(p["name"]), esc(t(p["unit"]))
+    if compact:
+        return (f'<li class="person person-compact">{avatar}<div class="person-body">'
+                f'<p class="person-name">{name}</p><p class="person-unit">{unit}</p></div></li>')
+    areas = (f'<p class="person-areas"><span>{esc(t(labels["areas"]))}</span> {esc(t(p["areas"]))}</p>' if p.get("areas") else "")
+    bio = f'<p class="person-bio">{inline(ctx, t(p["bio"]))}</p>' if p.get("bio") else ""
+    link = (f'<p class="person-link">{external(ctx, p["url"], esc(t(labels["profile"])) + icon("ext"))}</p>' if p.get("url") else "")
+    return f"""<li class="person">
+{avatar}
+<div class="person-body">
+<h3>{name}</h3>
+<p class="person-unit">{unit}</p>
+{areas}{bio}{link}
+</div>
+</li>"""
+
+
+# ------------------------------------------------------------------ araştırmacı rehberi
+
+def page_guide(ctx: Ctx) -> dict:
+    c, t = ctx.content["guide"], ctx.t
+    lab, fig = c["labels"], c["figure"]
+
+    def ident(node: dict) -> str:
+        return node["id"] if ctx.lang == "tr" else node["id_en"]
+
+    flow, sections, n = [], [], 0
+    for pi, ph in enumerate(c["phase"], start=1):
+        first = n + 1
+        links, stages = [], []
+        for st in (x for x in c["step"] if x["phase"] == pi):
+            n += 1
+            links.append(f'<li><a href="#{ident(st)}"><span class="flow-num" aria-hidden="true">{n}</span>{esc(t(st["short"]))}</a></li>')
+            do = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(st["do"]))
+            avoid = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(st["avoid"]))
+            stages.append(f"""<li class="stage" id="{ident(st)}">
+<div class="stage-mark"><span class="stage-num" aria-hidden="true">{n}</span></div>
+<div class="stage-body">
+<h3>{esc(t(st['title']))}</h3>
+<p>{inline(ctx, t(st['text']))}</p>
+<div class="stage-cols">
+<div><h4>{esc(t(lab['do']))}</h4><ul class="ticks">{do}</ul></div>
+<div><h4>{esc(t(lab['avoid']))}</h4><ul class="crosses">{avoid}</ul></div>
+</div>
+</div>
+</li>""")
+        tag = f'{esc(t(lab["phase"]))} {pi}'
+        flow.append(f'<li class="flow-phase flow-{pi}"><p class="flow-name"><span>{tag}</span>{esc(t(ph["name"]))}</p>'
+                    f'<ol start="{first}">{"".join(links)}</ol></li>')
+        sections.append(f"""<section class="section phase" id="{ident(ph)}" aria-labelledby="h-{ident(ph)}">
+<div class="wrap narrow-head">
+<div class="section-head">
+<p class="phase-tag phase-tag-{pi}">{tag}</p>
+<h2 id="h-{ident(ph)}">{esc(t(ph['name']))}</h2>
+<p>{inline(ctx, t(ph['text']))}</p>
+</div>
+<ol class="stages{'' if pi == len(c['phase']) else ' stages-run'}" start="{first}">
+{chr(10).join(stages)}
+</ol>
+</div>
+</section>""")
+
+    tb = c["table"]
+    table = lookup_table(ctx, t(tb["caption"]), [t(tb["col_question"]), t(tb["col_design"]), t(tb["col_report"])],
+                         [[t(r["question"]), t(r["design"]), t(r["report"])] for r in tb["row"]])
+    nxt = c["next"]
+    body = page_head(ctx, c["head"]) + f"""<section class="section section-tight">
+<div class="wrap">
+<div class="callout">
+<p>{inline(ctx, t(c['notice']))}</p>
+</div>
+<figure class="figure figure-wide">
+<div class="figure-frame">
+<nav class="flow" aria-label="{esc(t(fig['nav']))}">
+<ol class="flow-list">
+{chr(10).join(flow)}
+</ol>
+</nav>
+</div>
+<figcaption><span class="fig-label">{esc(t(fig['label']))}.</span> {esc(t(fig['caption']))}</figcaption>
+</figure>
+</div>
+</section>
+
+{chr(10).join(sections)}
+
+<section class="section" id="{ident(tb)}" aria-labelledby="h-table">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-table">{esc(t(tb['title']))}</h2>
+<p>{inline(ctx, t(tb['intro']))}</p>
+</div>
+{table}
+<p class="table-note">{inline(ctx, t(tb['note']))}</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-next">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-next">{esc(t(nxt['title']))}</h2>
+<p>{inline(ctx, t(nxt['intro']))}</p>
+</div>
+{page_links(ctx, nxt['link'])}
+</div>
+</section>
+"""
+    return {"title": t(c["meta"]["title"]), "desc": t(c["meta"]["description"]), "body": body}
+
+
+# ------------------------------------------------------------------ etik kurul
+
+def page_ethics(ctx: Ctx) -> dict:
+    c, t = ctx.content["ethics"], ctx.t
+    nums, role, routes, proc, con, chk, src = (c[k] for k in ("numbers", "role", "routes", "process", "consent", "check", "sources"))
+
+    num_items = "".join(f'<div class="num"><dt>{esc(t(x["text"]))}</dt><dd><span class="num-value">{esc(x["value"])}</span> '
+                        f'<span class="num-unit">{esc(t(x["unit"]))}</span></dd></div>' for x in nums["item"])
+    role_text = "".join(f"<p>{inline(ctx, p)}</p>" for p in t(role["paragraphs"]))
+    points = "".join(f'<div class="principle"><dt>{esc(t(p["title"]))}</dt><dd>{inline(ctx, t(p["text"]))}</dd></div>' for p in role["point"])
+    table = lookup_table(ctx, t(routes["caption"]), [t(routes["col_type"]), t(routes["col_where"]), t(routes["col_note"])],
+                         [[t(r["type"]), t(r["where"]), t(r["note"])] for r in c["route"]])
+    review = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(c["review"]["items"]))
+    dossier = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(c["dossier"]["items"]))
+
+    steps = []
+    for i, st in enumerate(c["step"], start=1):
+        facts = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(st["facts"]))
+        tips = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(st["tips"]))
+        steps.append(f"""<li class="stage" id="{st['id'] if ctx.lang == 'tr' else st['id_en']}">
+<div class="stage-mark"><span class="stage-num" aria-hidden="true">{i}</span></div>
+<div class="stage-body">
+<p class="stage-when">{esc(t(st['when']))}</p>
+<h3>{esc(t(st['title']))}</h3>
+<p>{inline(ctx, t(st['text']))}</p>
+<div class="stage-cols">
+<div><h4>{esc(t(proc['facts']))}</h4><ul class="ticks">{facts}</ul></div>
+<div><h4>{esc(t(proc['tips']))}</h4><ul class="dots">{tips}</ul></div>
+</div>
+</div>
+</li>""")
+
+    elements = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(con["elements"]))
+    rules = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(con["rules"]))
+    checks = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(chk["items"]))
+
+    body = page_head(ctx, c["head"]) + f"""<section class="section section-tight" aria-labelledby="h-nums">
+<div class="wrap">
+<div class="callout">
+<p>{inline(ctx, t(c['notice']))}</p>
+</div>
+<h2 class="mini-head" id="h-nums">{esc(t(nums['title']))}</h2>
+<dl class="nums">{num_items}</dl>
+<p class="table-note">{inline(ctx, t(nums['note']))}</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-role">
+<div class="wrap">
+<div class="prose prose-wide">
+<h2 id="h-role">{esc(t(role['title']))}</h2>
+{role_text}
+</div>
+<dl class="principles principles-3">{points}</dl>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-routes">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-routes">{esc(t(routes['title']))}</h2>
+<p>{inline(ctx, t(routes['intro']))}</p>
+</div>
+{table}
+<p class="table-note">{inline(ctx, t(routes['footnote']))}</p>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-review">
+<div class="wrap split">
+<div class="section-head">
+<h2 id="h-review">{esc(t(c['review']['title']))}</h2>
+<p>{inline(ctx, t(c['review']['intro']))}</p>
+</div>
+<ul class="dots dots-lg">{review}</ul>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-dossier">
+<div class="wrap">
+<div class="panel">
+<div class="section-head">
+<h2 id="h-dossier">{esc(t(c['dossier']['title']))}</h2>
+<p>{inline(ctx, t(c['dossier']['intro']))}</p>
+</div>
+<ol class="checklist">{dossier}</ol>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-process">
+<div class="wrap narrow-head">
+<div class="section-head">
+<h2 id="h-process">{esc(t(proc['title']))}</h2>
+<p>{inline(ctx, t(proc['intro']))}</p>
+</div>
+<ol class="stages">
+{chr(10).join(steps)}
+</ol>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-consent">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-consent">{esc(t(con['title']))}</h2>
+<p>{inline(ctx, t(con['intro']))}</p>
+</div>
+<div class="boxes">
+<div class="box"><h3>{esc(t(con['elements_title']))}</h3><ul class="ticks">{elements}</ul></div>
+<div class="box"><h3>{esc(t(con['rules_title']))}</h3><ul class="dots">{rules}</ul></div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-check">
+<div class="wrap">
+<div class="panel">
+<div class="section-head">
+<h2 id="h-check">{esc(t(chk['title']))}</h2>
+<p>{inline(ctx, t(chk['intro']))}</p>
+</div>
+<ol class="checklist">{checks}</ol>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-sources">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-sources">{esc(t(src['title']))}</h2>
+<p>{inline(ctx, t(src['intro']))}</p>
+</div>
+{source_cards(ctx, src['link'])}
+</div>
+</section>
+"""
+    return {"title": t(c["meta"]["title"]), "desc": t(c["meta"]["description"]), "body": body}
+
+
+# ------------------------------------------------------------------ program
+
+def page_program(ctx: Ctx) -> dict:
+    c, t = ctx.content["program"], ctx.t
+    pr, pe, rel, off = c["programs"], c["people"], c["relation"], c["official"]
+    progs = []
+    for p in c["program"]:
+        facts = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(p["facts"]))
+        progs.append(f"""<li class="prog">
+<p class="prog-level">{esc(t(p['level']))}</p>
+<h3>{esc(t(p['name']))}</h3>
+<p>{inline(ctx, t(p['text']))}</p>
+<h4>{esc(t(pr['facts_label']))}</h4>
+<ul class="ticks">{facts}</ul>
+</li>""")
+    people = "".join(person_card(ctx, p, pe) for p in c["person"])
+    rel_text = "".join(f"<p>{inline(ctx, x)}</p>" for x in t(rel["text"]))
+    body = page_head(ctx, c["head"]) + f"""<section class="section section-tight" aria-labelledby="h-programs">
+<div class="wrap">
+<div class="callout">
+<p>{inline(ctx, t(c['notice']))}</p>
+</div>
+<div class="section-head">
+<h2 id="h-programs">{esc(t(pr['title']))}</h2>
+<p>{inline(ctx, t(pr['intro']))}</p>
+</div>
+<ul class="progs">
+{chr(10).join(progs)}
+</ul>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-people">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-people">{esc(t(pe['title']))}</h2>
+<p>{inline(ctx, t(pe['intro']))}</p>
+</div>
+<ul class="people">
+{people}
+</ul>
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-relation">
+<div class="wrap">
+<div class="prose prose-wide">
+<h2 id="h-relation">{esc(t(rel['title']))}</h2>
+{rel_text}
+</div>
+{page_links(ctx, rel['link'])}
+</div>
+</section>
+
+<section class="section" aria-labelledby="h-official">
+<div class="wrap">
+<div class="section-head">
+<h2 id="h-official">{esc(t(off['title']))}</h2>
+</div>
+{source_cards(ctx, off['link'], cols=2)}
+</div>
+</section>
+"""
+    return {"title": t(c["meta"]["title"]), "desc": t(c["meta"]["description"]), "body": body}
+
+
 def og_text(site: dict, content: dict) -> dict:
     """Paylaşım görsellerine (og-tr.png, og-en.png) yazılan metinler."""
     hero = content["home"]["hero"]
@@ -965,9 +1371,12 @@ def og_text(site: dict, content: dict) -> dict:
 
 PAGE_FUNCS = {
     "home": page_home,
+    "guide": page_guide,
+    "ethics": page_ethics,
+    "journey": page_journey,
     "resources": page_resources,
     "glossary": page_glossary,
-    "journey": page_journey,
+    "program": page_program,
     "about": page_about,
     "contribute": page_contribute,
 }
@@ -1014,9 +1423,17 @@ def sitemap(site: dict, pages: dict, langs) -> str:
 
 
 def robots(site: dict) -> str:
+    """robots.txt. Yalnızca alan adının kökünde okunur; site bir alt klasördeyken etkisi yoktur.
+
+    Site aramaya kapalıyken tarama engellenmez: sayfalar "noindex" etiketi taşır ve arama
+    motorları bu etiketi ancak sayfayı tarayabilirse görür. Tarama engellenirse adres, başka
+    bir yerden bağlantı verildiğinde içeriği okunmadan dizine girebilir.
+    """
     if site.get("indexable"):
         return f"User-agent: *\nAllow: /\n\nSitemap: {site['url'].rstrip('/')}/sitemap.xml\n"
-    return "User-agent: *\nDisallow: /\n"
+    return ("# Bu site arama motorlarina kapalidir: her sayfa noindex etiketi tasir.\n"
+            "# Tarama engellenmez, cunku engellenirse arama motorlari bu etiketi goremez.\n"
+            "User-agent: *\nDisallow:\n")
 
 
 def manifest(site: dict) -> dict:

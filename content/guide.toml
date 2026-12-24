@@ -1,0 +1,537 @@
+# Araştırmacı rehberi: fikirden yayına on iki adım.
+# Her adımın "phase" değeri (1-4) hangi evreye ait olduğunu gösterir; adımlar dosyadaki sırayla numaralanır.
+# Metin içinde sözlüğe [terim](term:kimlik), başka sayfaya [metin](page:anahtar) ile bağlantı verilir.
+
+notice = { tr = "Rehber genel bir yol haritasıdır; her araştırmanın kendi koşulları vardır. Kararlarınızı danışmanınızla, bir biyoistatistikçiyle ve kurumunuzun etik kuruluyla birlikte verin.", en = "This guide is a general road map; every study has its own circumstances. Make your decisions together with your supervisor, a biostatistician and your institution's ethics committee." }
+
+[meta]
+title = { tr = "Araştırmacı rehberi", en = "Researcher's guide" }
+description = { tr = "Fikirden yayına bir klinik araştırmanın on iki adımı: soru, tasarım, protokol, etik kurul, kayıt, veri, analiz ve raporlama. Her adımda yapılacaklar ve sık yapılan hatalar.", en = "The twelve steps of a clinical study from idea to publication: question, design, protocol, ethics committee, registration, data, analysis and reporting. What to do at each step, and the common mistakes." }
+
+[head]
+eyebrow = { tr = "Araştırmacı rehberi", en = "Researcher's guide" }
+title = { tr = "Fikirden yayına on iki adım", en = "Twelve steps from idea to publication" }
+lead = { tr = "Bir klinik araştırma iyi sorulmuş bir soruyla başlar ve herkesin okuyabileceği bir raporla biter. Bu rehber aradaki yolu dört evrede ve on iki adımda anlatır.", en = "A clinical study begins with a well-asked question and ends with a report that anyone can read. This guide describes the road between the two in four phases and twelve steps." }
+
+# Şekil 3: evreler ve adımlar. Adım adları aşağıdaki [[step]] kayıtlarından gelir.
+[figure]
+label = { tr = "Şekil 3", en = "Figure 3" }
+caption = { tr = "Bir klinik araştırmanın dört evresi ve on iki adımı. Her adımın adı ilgili bölüme götürür.", en = "The four phases and twelve steps of a clinical study. Each step name leads to its section." }
+nav = { tr = "Rehberin adımları", en = "Steps of the guide" }
+
+[labels]
+phase = { tr = "Evre", en = "Phase" }
+do = { tr = "Yapılacaklar", en = "What to do" }
+avoid = { tr = "Sık yapılan hatalar", en = "Common mistakes" }
+
+[[phase]]
+id = "planlama"
+id_en = "planning"
+name = { tr = "Planlama", en = "Planning" }
+text = { tr = "Soru, tasarım ve ölçüm kararları bu evrede verilir. Sonradan düzeltilmesi en zor hatalar da burada yapılır.", en = "The decisions on the question, the design and the measurements are made in this phase. So are the mistakes that are hardest to fix later." }
+
+[[phase]]
+id = "hazirlik"
+id_en = "preparation"
+name = { tr = "Hazırlık", en = "Preparation" }
+text = { tr = "Plan yazıya dökülür, bağımsız bir kurulun önüne konur ve herkese açık biçimde kaydedilir.", en = "The plan is written down, put before an independent committee and registered in public." }
+
+[[phase]]
+id = "yurutme"
+id_en = "conduct"
+name = { tr = "Yürütme", en = "Conduct" }
+text = { tr = "Gönüllüler araştırmaya alınır, veri toplanır ve güvenlilik izlenir.", en = "Participants are enrolled, data are collected and safety is monitored." }
+
+[[phase]]
+id = "raporlama"
+id_en = "reporting"
+name = { tr = "Raporlama", en = "Reporting" }
+text = { tr = "Veri çözümlenir; sonuç eksiksiz ve dürüst biçimde paylaşılır.", en = "The data are analysed, and the result is shared completely and honestly." }
+
+# ---------------------------------------------------------------- Evre 1: Planlama
+
+[[step]]
+phase = 1
+id = "soru"
+id_en = "question"
+short = { tr = "Soru", en = "Question" }
+title = { tr = "Soruyu kurun", en = "Frame the question" }
+text = { tr = "Her şey sorudan başlar. İyi bir soru tek cümleyle yazılabilir ve yanıtı bir kararı değiştirir. Soruyu PICO kalıbıyla yazın: hasta grubu (P), girişim ya da maruziyet (I), karşılaştırma (C) ve sonuç (O).", en = "Everything starts with the question. A good question fits in one sentence, and its answer changes a decision. Write it in the PICO format: population (P), intervention or exposure (I), comparison (C) and outcome (O)." }
+
+[step.do]
+tr = [
+  "Soruyu tek cümleyle yazın ve PICO ögelerini ayrı ayrı belirtin.",
+  "FINER ölçütleriyle sınayın: yapılabilir, ilgi çekici, yeni, etik ve önemli mi.",
+  "Yanıtın hangi kararı değiştireceğini bir cümleyle yazın.",
+]
+en = [
+  "Write the question in one sentence and state each PICO element separately.",
+  "Test it against the FINER criteria: is it feasible, interesting, novel, ethical and relevant.",
+  "Write in one sentence which decision the answer will change.",
+]
+
+[step.avoid]
+tr = [
+  "Elde hazır veri olduğu için soru uydurmak.",
+  "Tek araştırmada birden çok ana soru sormak.",
+  "Yanıtı kimsenin kararını değiştirmeyecek bir soru seçmek.",
+]
+en = [
+  "Inventing a question because the data happen to be at hand.",
+  "Asking more than one main question in a single study.",
+  "Choosing a question whose answer will change nobody's decision.",
+]
+
+[[step]]
+phase = 1
+id = "literatur"
+id_en = "literature"
+short = { tr = "Literatür", en = "Literature" }
+title = { tr = "Literatürü ve kayıtları tarayın", en = "Search the literature and the registries" }
+text = { tr = "Sorunuz daha önce yanıtlanmış ya da şu anda başka bir ekip tarafından yanıtlanıyor olabilir. Yayımlanmış çalışmalarla birlikte süren çalışmaları da tarayın.", en = "Your question may already have been answered, or another team may be answering it right now. Search ongoing studies as well as published ones." }
+
+[step.do]
+tr = [
+  "Önce [sistematik derlemelere](term:sistematik-derleme) bakın: [Cochrane Library](https://www.cochranelibrary.com/) ve [PROSPERO](https://www.crd.york.ac.uk/prospero/).",
+  "Süren ve tamamlanmış araştırmalar için [ClinicalTrials.gov](https://clinicaltrials.gov/) ve [WHO ICTRP](https://www.who.int/tools/clinical-trials-registry-platform) kayıtlarını tarayın.",
+  "Türkiye'de yapılmış tezleri [YÖK Ulusal Tez Merkezi](https://tez.yok.gov.tr/UlusalTezMerkezi/) üzerinden tarayın.",
+  "Arama stratejinizi (veri tabanı, anahtar sözcükler, tarih) kaydedin; tezde ve makalede gerekecek.",
+]
+en = [
+  "Look at [systematic reviews](term:sistematik-derleme) first: the [Cochrane Library](https://www.cochranelibrary.com/) and [PROSPERO](https://www.crd.york.ac.uk/prospero/).",
+  "For ongoing and completed studies, search [ClinicalTrials.gov](https://clinicaltrials.gov/) and the [WHO ICTRP](https://www.who.int/tools/clinical-trials-registry-platform).",
+  "For theses written in Türkiye, search the [YÖK National Thesis Center](https://tez.yok.gov.tr/UlusalTezMerkezi/).",
+  "Record your search strategy (database, keywords, date); you will need it in the thesis and in the paper.",
+]
+
+[step.avoid]
+tr = [
+  "Yalnızca tek bir veri tabanına ya da yalnızca son birkaç yıla bakmak.",
+  "Süren ve yayımlanmamış araştırmaları hesaba katmamak.",
+  "Önceki çalışmaların zayıf yanlarını okumadan aynı tasarımı yinelemek.",
+]
+en = [
+  "Looking at only one database, or only at the last few years.",
+  "Leaving ongoing and unpublished studies out of the picture.",
+  "Repeating an earlier design without reading about its weaknesses.",
+]
+
+[[step]]
+phase = 1
+id = "tasarim"
+id_en = "design"
+short = { tr = "Tasarım", en = "Design" }
+title = { tr = "Tasarımı seçin", en = "Choose the design" }
+text = { tr = "Tasarımı soru belirler. Bir tedavinin etkisi sorulduğunda en güçlü yanıtı [randomize kontrollü çalışma](term:randomize-kontrollu-calisma) verir. Randomizasyonun mümkün ya da etik olmadığı durumlarda [gözlemsel tasarımlar](term:gozlemsel-calisma) kullanılır.", en = "The question determines the design. When the question is about the effect of a treatment, a [randomized controlled trial](term:randomize-kontrollu-calisma) gives the strongest answer. Where randomization is not possible or not ethical, [observational designs](term:gozlemsel-calisma) are used." }
+
+[step.do]
+tr = [
+  "Sorunuza uyan tasarımı [hangi soru, hangi tasarım](page:guide#tasarim-secimi) çizelgesinden bulun.",
+  "[Yanlılık](term:yanlilik) kaynaklarını tasarım aşamasında düşünün: [randomizasyon](term:randomizasyon), [tahsisin gizlenmesi](term:tahsisin-gizlenmesi) ve [körleme](term:korleme).",
+  "Karşılaştırma grubunu gerekçesiyle seçin: [plasebo](term:plasebo), olağan bakım ya da etkin bir tedavi.",
+  "Büyük bir çalışmadan önce uygulanabilirliği bir [pilot çalışmayla](term:pilot-calisma) sınayın.",
+]
+en = [
+  "Find the design that fits your question in the table [which question, which design](page:guide#design-choice).",
+  "Think about sources of [bias](term:yanlilik) at the design stage: [randomization](term:randomizasyon), [allocation concealment](term:tahsisin-gizlenmesi) and [blinding](term:korleme).",
+  "Choose the comparison group and justify it: [placebo](term:plasebo), usual care or an active treatment.",
+  "Before a large study, test feasibility in a [pilot study](term:pilot-calisma).",
+]
+
+[step.avoid]
+tr = [
+  "Tasarımı soruya göre değil, alışkanlığa ya da eldeki olanaklara göre seçmek.",
+  "Gözlemsel veriden nedensellik sonucu çıkarmak ve [karıştırıcı etkenleri](term:karistirici-etken) planlamamak.",
+  "Körlemenin mümkün olduğu yerde körlemeden vazgeçmek.",
+]
+en = [
+  "Choosing the design by habit or by what is available, not by the question.",
+  "Drawing causal conclusions from observational data without planning for [confounders](term:karistirici-etken).",
+  "Giving up blinding where blinding is possible.",
+]
+
+[[step]]
+phase = 1
+id = "sonlanim-ve-orneklem"
+id_en = "endpoints-and-sample-size"
+short = { tr = "Sonlanım ve örneklem", en = "Endpoints and sample" }
+title = { tr = "Sonlanım noktalarını ve örneklem büyüklüğünü belirleyin", en = "Set the endpoints and the sample size" }
+text = { tr = "[Birincil sonlanım noktası](term:birincil-sonlanim-noktasi), araştırmanın ana sorusunu yanıtlayan tek ölçümdür. [Örneklem büyüklüğü](term:orneklem-buyuklugu) bu ölçüme göre hesaplanır.", en = "The [primary endpoint](term:birincil-sonlanim-noktasi) is the single measurement that answers the main question of the study. The [sample size](term:orneklem-buyuklugu) is calculated from it." }
+
+[step.do]
+tr = [
+  "Tek bir birincil sonlanım noktası seçin; nasıl ve ne zaman ölçüleceğini yazın.",
+  "Hastalar için anlamlı sonuçları tercih edin. [Vekil sonlanım noktası](term:vekil-sonlanim-noktasi) kullanıyorsanız gerekçesini yazın.",
+  "Hesapta [klinik olarak önemli en küçük farkı](term:klinik-olarak-onemli-en-kucuk-fark), [tip 1 hata](term:tip-1-hata) düzeyini, [gücü](term:istatistiksel-guc) ve beklenen [kayıp](term:takipten-cikma) oranını belirtin.",
+  "Hesabı bir biyoistatistikçiyle yapın ve yinelenebilir biçimde kaydedin (ör. [G*Power](https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower) çıktısı).",
+]
+en = [
+  "Choose a single primary endpoint; write down how and when it will be measured.",
+  "Prefer outcomes that matter to patients. If you use a [surrogate endpoint](term:vekil-sonlanim-noktasi), justify it.",
+  "In the calculation, state the [minimal clinically important difference](term:klinik-olarak-onemli-en-kucuk-fark), the [type I error](term:tip-1-hata) level, the [power](term:istatistiksel-guc) and the expected [loss to follow-up](term:takipten-cikma).",
+  "Do the calculation with a biostatistician and record it so that it can be reproduced (for example the [G*Power](https://www.psychologie.hhu.de/arbeitsgruppen/allgemeine-psychologie-und-arbeitspsychologie/gpower) output).",
+]
+
+[step.avoid]
+tr = [
+  "Örneklem büyüklüğünü eldeki hasta sayısına göre belirleyip gerekçeyi sonradan yazmak.",
+  "Etki büyüklüğünü önceki küçük çalışmaların iyimser sonuçlarından almak.",
+  "Çok sayıda sonlanım noktası tanımlayıp hangisinin birincil olduğunu belirtmemek.",
+]
+en = [
+  "Setting the sample size by the number of patients available and writing the justification afterwards.",
+  "Taking the effect size from the optimistic results of earlier small studies.",
+  "Defining many endpoints without saying which one is primary.",
+]
+
+# ---------------------------------------------------------------- Evre 2: Hazırlık
+
+[[step]]
+phase = 2
+id = "protokol"
+id_en = "protocol"
+short = { tr = "Protokol", en = "Protocol" }
+title = { tr = "Protokolü ve analiz planını yazın", en = "Write the protocol and the analysis plan" }
+text = { tr = "[Protokol](term:arastirma-protokolu), araştırmanın nasıl yapılacağını önceden ve ayrıntısıyla anlatan belgedir. İyi bir protokol, araştırmayı sizin yerinize başka birinin yürütebileceği kadar açıktır.", en = "The [protocol](term:arastirma-protokolu) is the document that describes in advance and in detail how the study will be done. A good protocol is clear enough for someone else to run the study in your place." }
+
+[step.do]
+tr = [
+  "Protokolü [SPIRIT](term:spirit) maddelerine göre yazın ve her maddeyi karşıladığınızı denetleyin.",
+  "Analizi veri gelmeden önce planlayın: analiz kümesi, [kayıp veriye](term:kayip-veri) yaklaşım, [alt grup](term:alt-grup-analizi) ve [ara analizler](term:ara-analiz).",
+  "Ana soruyu [estimand](term:estimand) çerçevesiyle netleştirin (ICH E9(R1)).",
+  "Protokole sürüm numarası ve tarih verin; her değişikliği kayda geçirin.",
+]
+en = [
+  "Write the protocol following the [SPIRIT](term:spirit) items and check that you have covered each one.",
+  "Plan the analysis before the data arrive: the analysis set, the approach to [missing data](term:kayip-veri), [subgroup](term:alt-grup-analizi) and [interim analyses](term:ara-analiz).",
+  "Sharpen the main question with the [estimand](term:estimand) framework (ICH E9(R1)).",
+  "Give the protocol a version number and a date; record every change.",
+]
+
+[step.avoid]
+tr = [
+  "Analiz yöntemini sonuçları gördükten sonra seçmek.",
+  "[Uygunluk ölçütlerini](term:uygunluk-olcutleri) gereğinden dar tutup sonuçların genellenebilirliğini azaltmak.",
+  "Protokolde yazanla olur formunda yazanın birbirini tutmaması.",
+]
+en = [
+  "Choosing the method of analysis after seeing the results.",
+  "Making the [eligibility criteria](term:uygunluk-olcutleri) narrower than necessary, which limits how far the results generalise.",
+  "A protocol and a consent form that say different things.",
+]
+
+[[step]]
+phase = 2
+id = "etik-kurul"
+id_en = "ethics-committee"
+short = { tr = "Etik kurul", en = "Ethics committee" }
+title = { tr = "Etik kurul onayını ve gereken izinleri alın", en = "Obtain ethics approval and the necessary permissions" }
+text = { tr = "İnsanlar üzerinde yapılan hiçbir araştırma etik kurul onayı olmadan başlamaz. İlaç ve tıbbi cihaz araştırmalarında ayrıca [TİTCK](term:titck) izni gerekir. Ayrıntılar [Etik kurul](page:ethics) sayfasındadır.", en = "No study involving people starts without ethics committee approval. In Türkiye, trials of medicines and medical devices also need authorisation from [TİTCK](term:titck). The details are on the [Ethics committee](page:ethics) page." }
+
+[step.do]
+tr = [
+  "Araştırmanın türüne göre başvuracağınız kurulu belirleyin.",
+  "Kurulun toplantı takvimini öğrenin ve kendi takviminizi buna göre kurun.",
+  "[Bilgilendirilmiş gönüllü olur](term:bilgilendirilmis-gonullu-oluru) formunu sade bir dille yazın.",
+  "Çalışmanın yapılacağı kurumun kendi izinlerini de alın.",
+]
+en = [
+  "Work out which committee to apply to from the kind of study.",
+  "Find out the committee's meeting calendar and build your own timeline around it.",
+  "Write the [informed consent](term:bilgilendirilmis-gonullu-oluru) form in plain language.",
+  "Obtain the permissions of the institution where the study will run as well.",
+]
+
+[step.avoid]
+tr = [
+  "Onay gelmeden veri toplamaya başlamak. Kurullar geriye dönük onay vermez.",
+  "Onaylanan protokolü kurula bildirmeden değiştirmek.",
+  "Dosya taraması ya da anket olduğu için onay gerekmediğini varsaymak.",
+]
+en = [
+  "Starting data collection before approval arrives. Committees do not approve in retrospect.",
+  "Changing the approved protocol without telling the committee.",
+  "Assuming that a chart review or a survey needs no approval.",
+]
+
+[[step]]
+phase = 2
+id = "kayit"
+id_en = "registration"
+short = { tr = "Kayıt", en = "Registration" }
+title = { tr = "Araştırmayı kaydedin", en = "Register the study" }
+text = { tr = "Klinik araştırmalar, ilk gönüllü alınmadan önce herkese açık bir [kayıt sistemine](term:arastirma-kaydi) kaydedilir. Kayıt, planlananla raporlananın karşılaştırılabilmesini sağlar. Helsinki Bildirgesi bunu ister; dergilerin çoğu da yayın koşulu sayar.", en = "Clinical studies are entered in a public [registry](term:arastirma-kaydi) before the first participant is enrolled. Registration makes it possible to compare what was planned with what is reported. The Declaration of Helsinki requires it, and most journals make it a condition of publication." }
+
+[step.do]
+tr = [
+  "Uygun bir sisteme kaydolun: [ClinicalTrials.gov](https://clinicaltrials.gov/), [ISRCTN](https://www.isrctn.com/) ya da Dünya Sağlık Örgütü ağındaki başka bir birincil kayıt sistemi.",
+  "Sistematik derleme protokollerini [PROSPERO](https://www.crd.york.ac.uk/prospero/) üzerinde kaydedin.",
+  "Kayıt numarasını protokole, olur formuna ve makaleye yazın.",
+  "Protokol değiştikçe kaydı güncelleyin.",
+]
+en = [
+  "Register in a suitable system: [ClinicalTrials.gov](https://clinicaltrials.gov/), [ISRCTN](https://www.isrctn.com/) or another primary registry in the World Health Organization network.",
+  "Register systematic review protocols in [PROSPERO](https://www.crd.york.ac.uk/prospero/).",
+  "Put the registration number in the protocol, the consent form and the paper.",
+  "Update the entry whenever the protocol changes.",
+]
+
+[step.avoid]
+tr = [
+  "Kaydı ilk gönüllüden sonra yapmak. Geriye dönük kayıt birçok dergide ret gerekçesidir.",
+  "Kayıttaki birincil sonlanım noktasını sonradan sessizce değiştirmek.",
+  "Araştırma bitince kaydı güncellememek.",
+]
+en = [
+  "Registering after the first participant. Retrospective registration is a reason for rejection at many journals.",
+  "Quietly changing the registered primary endpoint later.",
+  "Not updating the entry when the study ends.",
+]
+
+# ---------------------------------------------------------------- Evre 3: Yürütme
+
+[[step]]
+phase = 3
+id = "olur-ve-alim"
+id_en = "consent-and-recruitment"
+short = { tr = "Olur ve alım", en = "Consent and recruitment" }
+title = { tr = "Oluru alın ve gönüllüleri araştırmaya dahil edin", en = "Take consent and enrol participants" }
+text = { tr = "Olur bir imza değil, bir süreçtir. Gönüllü araştırmayı anlamış ve sorularını sorabilmiş olmalıdır. Araştırmaya özgü hiçbir işlem olurdan önce yapılmaz.", en = "Consent is a process, not a signature. The participant must have understood the study and been able to ask questions. No study-specific procedure is done before consent." }
+
+[step.do]
+tr = [
+  "Bilgilendirmeyi sakin bir ortamda yapın ve karar için süre tanıyın.",
+  "İmzalı formun bir örneğini gönüllüye verin.",
+  "Taranan, dahil edilen ve dışlanan herkesi nedenleriyle kaydedin. [CONSORT](term:consort) akış şeması bu kayıttan çıkar.",
+  "[Randomizasyon](term:randomizasyon) sırasını, gönüllüyü araştırmaya alan kişinin önceden göremeyeceği biçimde saklayın.",
+]
+en = [
+  "Give the information in a quiet setting and allow time for the decision.",
+  "Give the participant a copy of the signed form.",
+  "Record everyone who is screened, included and excluded, with the reasons. The [CONSORT](term:consort) flow diagram is drawn from this record.",
+  "Keep the [randomization](term:randomizasyon) sequence where the person enrolling participants cannot see it in advance.",
+]
+
+[step.avoid]
+tr = [
+  "Oluru, gönüllünün kendini baskı altında hissedeceği bir ortamda almak.",
+  "Hedef sayıya ulaşmak için uygunluk ölçütlerini esnetmek.",
+  "Olurdan önce araştırmaya özgü tetkik yapmak.",
+]
+en = [
+  "Taking consent in a setting where the participant feels under pressure.",
+  "Bending the eligibility criteria to reach the target number.",
+  "Doing study-specific tests before consent.",
+]
+
+[[step]]
+phase = 3
+id = "veri"
+id_en = "data"
+short = { tr = "Veri", en = "Data" }
+title = { tr = "Veriyi toplayın ve yönetin", en = "Collect and manage the data" }
+text = { tr = "Verinin kalitesi toplanırken belirlenir; sonradan düzeltilemez. Her veri [kaynak belgesine](term:kaynak-belge) kadar izlenebilmelidir. Sağlık verisi özel nitelikli kişisel veridir; toplanması ve saklanması Kişisel Verilerin Korunması Kanunu'na uygun olmalıdır.", en = "Data quality is decided while the data are being collected; it cannot be repaired afterwards. Every item must be traceable to its [source document](term:kaynak-belge). In Türkiye, health data are a special category of personal data, and collecting and storing them must comply with the Personal Data Protection Law." }
+
+[step.do]
+tr = [
+  "[Olgu rapor formunu](term:olgu-rapor-formu) protokoldeki değişkenlerle sınırlı tutun ve ilk gönüllüden önce deneyin.",
+  "Bir [veri yönetim planı](term:veri-yonetim-plani) yazın: veriyi kim girer, kim denetler, nerede saklanır, kim erişir.",
+  "Veri dosyasında ad ve kimlik numarası yerine kod kullanın; kod anahtarını ayrı ve güvenli bir yerde tutun.",
+  "Veri tabanını analizden önce kilitleyin ve kilitlenme tarihini kaydedin.",
+]
+en = [
+  "Limit the [case report form](term:olgu-rapor-formu) to the variables in the protocol and test it before the first participant.",
+  "Write a [data management plan](term:veri-yonetim-plani): who enters the data, who checks them, where they are stored and who has access.",
+  "Use codes in the data file in place of names and identity numbers; keep the key separately and securely.",
+  "Lock the database before the analysis and record the date of the lock.",
+]
+
+[step.avoid]
+tr = [
+  "Veriyi korumasız tablolarda ya da kimlik bilgileriyle birlikte tutmak.",
+  "Gerekmeyen veriyi, bir gün işe yarar diye toplamak.",
+  "Düzeltmeleri iz bırakmadan yapmak.",
+]
+en = [
+  "Keeping the data in unprotected spreadsheets or together with identifying details.",
+  "Collecting data you do not need in case they come in useful one day.",
+  "Making corrections that leave no trace.",
+]
+
+[[step]]
+phase = 3
+id = "guvenlilik"
+id_en = "safety"
+short = { tr = "Güvenlilik", en = "Safety" }
+title = { tr = "Güvenliliği izleyin, sapmaları kaydedin", en = "Monitor safety and record deviations" }
+text = { tr = "Gönüllünün güvenliği her şeyden önce gelir. [Advers olaylar](term:advers-olay), araştırmayla ilişkili görünmese de kaydedilir. Protokolden her ayrılma da kayda geçer.", en = "The safety of the participant comes before everything else. [Adverse events](term:advers-olay) are recorded even when they do not seem related to the study. Every departure from the protocol is recorded as well." }
+
+[step.do]
+tr = [
+  "Advers olayları her ziyarette sorun ve kaydedin; [ciddi advers olayları](term:ciddi-advers-olay) süresi içinde bildirin.",
+  "[Protokol sapmalarını](term:protokol-sapmasi) nedenleriyle birlikte kaydedin.",
+  "Riskli ya da uzun araştırmalarda [bağımsız veri izleme komitesi](term:bagimsiz-veri-izleme-komitesi) kurmayı düşünün.",
+  "Protokolde yapacağınız önemli değişiklikler için önceden onay alın.",
+]
+en = [
+  "Ask about adverse events at every visit and record them; report [serious adverse events](term:ciddi-advers-olay) within the time limit.",
+  "Record [protocol deviations](term:protokol-sapmasi) together with their reasons.",
+  "In risky or long studies, consider setting up an [independent data monitoring committee](term:bagimsiz-veri-izleme-komitesi).",
+  "Obtain approval in advance for substantial changes to the protocol.",
+]
+
+[step.avoid]
+tr = [
+  "İlişkisiz olduğu düşünülen olayları kaydetmemek.",
+  "Sapmaları gizlemek ya da analizde sessizce dışlamak.",
+  "[İzleme](term:izleme) yapılmayan bir araştırmada veri kalitesine güvenmek.",
+]
+en = [
+  "Not recording events that are thought to be unrelated.",
+  "Hiding deviations or quietly excluding them from the analysis.",
+  "Trusting the quality of the data in a study that is not [monitored](term:izleme).",
+]
+
+# ---------------------------------------------------------------- Evre 4: Raporlama
+
+[[step]]
+phase = 4
+id = "analiz"
+id_en = "analysis"
+short = { tr = "Analiz", en = "Analysis" }
+title = { tr = "Analiz edin", en = "Analyse" }
+text = { tr = "Analiz, önceden yazılmış [plana](term:istatistiksel-analiz-plani) göre yapılır. Plandan ayrılmanız gerekirse bunu ve nedenini raporda belirtin.", en = "The analysis follows the [plan](term:istatistiksel-analiz-plani) written in advance. If you have to depart from the plan, say so in the report and give the reason." }
+
+[step.do]
+tr = [
+  "Randomize çalışmalarda ana analizi [tedavi amacına göre](term:tedavi-amacina-gore-analiz) yapın; diğerlerini duyarlılık analizi olarak verin.",
+  "Sonuçları [etki büyüklüğü](term:etki-buyuklugu) ve [güven aralığı](term:guven-araligi) ile verin; yalnızca [p değeriyle](term:p-degeri) yetinmeyin.",
+  "Planda olmayan analizleri keşif amaçlı olarak adlandırın.",
+  "Analiz kodunu ve yazılım sürümünü saklayın. Ücretsiz araçlar: [R](https://www.r-project.org/), [jamovi](https://www.jamovi.org/) ve [JASP](https://jasp-stats.org/).",
+]
+en = [
+  "In randomized trials, run the main analysis by [intention to treat](term:tedavi-amacina-gore-analiz); present the others as sensitivity analyses.",
+  "Report results with an [effect size](term:etki-buyuklugu) and a [confidence interval](term:guven-araligi); do not stop at the [p-value](term:p-degeri).",
+  "Label analyses that were not in the plan as exploratory.",
+  "Keep the analysis code and the software version. Free tools: [R](https://www.r-project.org/), [jamovi](https://www.jamovi.org/) and [JASP](https://jasp-stats.org/).",
+]
+
+[step.avoid]
+tr = [
+  "Anlamlı bir sonuç çıkana kadar farklı testleri ve alt grupları denemek.",
+  "[Çoklu karşılaştırmaları](term:coklu-karsilastirma) hesaba katmadan yorum yapmak.",
+  "İstatistiksel anlamlılığı klinik önemle karıştırmak.",
+]
+en = [
+  "Trying different tests and subgroups until a significant result appears.",
+  "Interpreting results without accounting for [multiple comparisons](term:coklu-karsilastirma).",
+  "Confusing statistical significance with clinical importance.",
+]
+
+[[step]]
+phase = 4
+id = "yayin"
+id_en = "publication"
+short = { tr = "Rapor ve yayın", en = "Report and publication" }
+title = { tr = "Raporlayın ve yayımlayın", en = "Report and publish" }
+text = { tr = "Bir araştırma, sonuçları paylaşıldığında tamamlanır. Sonuç beklediğiniz gibi çıkmasa da yayımlayın; gönüllülere ve sizden sonraki araştırmacılara borcunuz budur.", en = "A study is complete when its results are shared. Publish even if the result is not what you expected; you owe it to the participants and to the researchers who come after you." }
+
+[step.do]
+tr = [
+  "Tasarımınıza uyan raporlama kılavuzunu kullanın ve denetim listesini makaleyle birlikte gönderin.",
+  "Yazarlığı [ICMJE ölçütlerine](term:yazarlik-olcutleri) göre belirleyin; katkıları ve [çıkar çatışmalarını](term:cikar-catismasi) açıklayın.",
+  "Dergiyi [Think. Check. Submit.](https://thinkchecksubmit.org/) sorularıyla sınayın ve [yağmacı dergilerden](term:yagmaci-dergi) uzak durun.",
+  "Kayıt sistemindeki kaydı sonuçlarla güncelleyin.",
+]
+en = [
+  "Use the reporting guideline that fits your design and submit its checklist with the paper.",
+  "Decide authorship by the [ICMJE criteria](term:yazarlik-olcutleri); declare contributions and [conflicts of interest](term:cikar-catismasi).",
+  "Test the journal against the [Think. Check. Submit.](https://thinkchecksubmit.org/) questions and stay away from [predatory journals](term:yagmaci-dergi).",
+  "Update the registry entry with the results.",
+]
+
+[step.avoid]
+tr = [
+  "Olumsuz ya da anlamlı çıkmayan sonuçları yayımlamamak.",
+  "Öne çıkan bir ikincil sonucu ana bulgu gibi sunmak.",
+  "Tek bir araştırmayı gereksiz yere birden çok makaleye bölmek.",
+]
+en = [
+  "Not publishing negative or non-significant results.",
+  "Presenting a striking secondary result as if it were the main finding.",
+  "Splitting one study into several papers without good reason.",
+]
+
+# ---------------------------------------------------------------- çizelge
+
+[table]
+id = "tasarim-secimi"
+id_en = "design-choice"
+title = { tr = "Hangi soru, hangi tasarım", en = "Which question, which design" }
+intro = { tr = "Sorunun türü tasarımı, tasarım da raporu yazarken izleyeceğiniz kılavuzu belirler.", en = "The kind of question determines the design, and the design determines the guideline you follow when writing the report." }
+caption = { tr = "Soru türüne göre tasarım ve raporlama kılavuzu", en = "Design and reporting guideline by type of question" }
+col_question = { tr = "Sorunuz", en = "Your question" }
+col_design = { tr = "Uygun tasarım", en = "Suitable design" }
+col_report = { tr = "Raporlama kılavuzu", en = "Reporting guideline" }
+note = { tr = "Bütün raporlama kılavuzları [EQUATOR Network](https://www.equator-network.org/) kitaplığında toplanmıştır. Randomize çalışmaların protokolü için [SPIRIT](https://www.consort-spirit.org/) kullanılır.", en = "All reporting guidelines are collected in the [EQUATOR Network](https://www.equator-network.org/) library. For the protocol of a randomized trial, use [SPIRIT](https://www.consort-spirit.org/)." }
+
+[[table.row]]
+question = { tr = "Bu tedavi işe yarıyor mu?", en = "Does this treatment work?" }
+design = { tr = "[Randomize kontrollü çalışma](term:randomize-kontrollu-calisma)", en = "[Randomized controlled trial](term:randomize-kontrollu-calisma)" }
+report = { tr = "[CONSORT](https://www.consort-spirit.org/)", en = "[CONSORT](https://www.consort-spirit.org/)" }
+
+[[table.row]]
+question = { tr = "Bu etken hastalık riskini artırıyor mu?", en = "Does this exposure raise the risk of disease?" }
+design = { tr = "[Kohort](term:kohort-calismasi) ya da [olgu-kontrol](term:olgu-kontrol-calismasi) çalışması", en = "[Cohort](term:kohort-calismasi) or [case-control](term:olgu-kontrol-calismasi) study" }
+report = { tr = "[STROBE](https://www.strobe-statement.org/)", en = "[STROBE](https://www.strobe-statement.org/)" }
+
+[[table.row]]
+question = { tr = "Bu durum ne kadar yaygın?", en = "How common is this condition?" }
+design = { tr = "[Kesitsel çalışma](term:kesitsel-calisma)", en = "[Cross-sectional study](term:kesitsel-calisma)" }
+report = { tr = "[STROBE](https://www.strobe-statement.org/)", en = "[STROBE](https://www.strobe-statement.org/)" }
+
+[[table.row]]
+question = { tr = "Bu test hastalığı ne kadar doğru tanıyor?", en = "How accurately does this test detect the disease?" }
+design = { tr = "Tanısal doğruluk çalışması", en = "Diagnostic accuracy study" }
+report = { tr = "[STARD](https://www.equator-network.org/reporting-guidelines/stard/)", en = "[STARD](https://www.equator-network.org/reporting-guidelines/stard/)" }
+
+[[table.row]]
+question = { tr = "Bu hastanın seyri öngörülebilir mi?", en = "Can this patient's course be predicted?" }
+design = { tr = "Öngörü modeli geliştirme ya da doğrulama çalışması", en = "Prediction model development or validation study" }
+report = { tr = "[TRIPOD+AI](https://www.tripod-statement.org/)", en = "[TRIPOD+AI](https://www.tripod-statement.org/)" }
+
+[[table.row]]
+question = { tr = "Eldeki kanıtın tümü ne söylüyor?", en = "What does all the available evidence say?" }
+design = { tr = "[Sistematik derleme](term:sistematik-derleme) ve [meta-analiz](term:meta-analiz)", en = "[Systematic review](term:sistematik-derleme) and [meta-analysis](term:meta-analiz)" }
+report = { tr = "[PRISMA](https://www.prisma-statement.org/)", en = "[PRISMA](https://www.prisma-statement.org/)" }
+
+[[table.row]]
+question = { tr = "Bu olgu ne öğretiyor?", en = "What does this case teach?" }
+design = { tr = "Olgu sunumu", en = "Case report" }
+report = { tr = "[CARE](https://www.care-statement.org/)", en = "[CARE](https://www.care-statement.org/)" }
+
+# ---------------------------------------------------------------- sonraki adımlar
+
+[next]
+title = { tr = "Buradan nereye", en = "Where to go from here" }
+intro = { tr = "Rehberdeki her adımın ayrıntısı sitenin başka bir bölümündedir.", en = "The detail behind each step of the guide is in another section of the site." }
+
+[[next.link]]
+page = "ethics"
+title = { tr = "Etik kurul", en = "Ethics committee" }
+text = { tr = "Başvurulacak kurul, dosyadaki belgeler ve süreler.", en = "The committee to apply to, the documents in the dossier and the time limits." }
+
+[[next.link]]
+page = "resources"
+title = { tr = "Kaynak rehberi", en = "Resource guide" }
+text = { tr = "Kılavuzların, kayıt sistemlerinin ve araçların birincil kaynakları.", en = "Primary sources for the guidelines, registries and tools." }
+
+[[next.link]]
+page = "glossary"
+title = { tr = "Terimler sözlüğü", en = "Glossary" }
+text = { tr = "Rehberde geçen terimlerin iki dilde tanımları.", en = "Definitions in two languages for the terms used in the guide." }
+
+[[next.link]]
+page = "journey"
+title = { tr = "Doktora yolu", en = "PhD journey" }
+text = { tr = "Araştırmanız bir tez ise takvimi doktora aşamalarıyla birlikte kurun.", en = "If your study is a thesis, plan its timeline alongside the stages of the doctorate." }

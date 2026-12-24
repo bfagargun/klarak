@@ -1,12 +1,29 @@
 # Her sayfada görünen kısa metinler: menü, alt bilgi, erişilebilirlik etiketleri.
 
+# Menüdeki sayfa adları. Menünün sırası ve grupları src/templates.py içindeki NAV listesindedir.
 [nav]
 home = { tr = "Ana sayfa", en = "Home" }
+guide = { tr = "Araştırmacı rehberi", en = "Researcher's guide" }
+ethics = { tr = "Etik kurul", en = "Ethics committee" }
+journey = { tr = "Doktora yolu", en = "PhD journey" }
 resources = { tr = "Kaynaklar", en = "Resources" }
 glossary = { tr = "Sözlük", en = "Glossary" }
-journey = { tr = "Doktora yolu", en = "PhD journey" }
+program = { tr = "Program", en = "Programme" }
 about = { tr = "Hakkında", en = "About" }
 contribute = { tr = "Katkı", en = "Contribute" }
+
+# Açılır menülerin adları.
+[nav_group]
+guides = { tr = "Rehberler", en = "Guides" }
+site = { tr = "Hakkında", en = "About" }
+
+# Açılır menüde sayfa adının altında görünen kısa açıklamalar.
+[nav_desc]
+guide = { tr = "Fikirden yayına on iki adım", en = "Twelve steps from idea to publication" }
+ethics = { tr = "Nereye, hangi belgelerle, ne kadar sürede", en = "Where to apply, with what, and how long it takes" }
+journey = { tr = "Ders döneminden tez savunmasına", en = "From coursework to the thesis defence" }
+about = { tr = "Site neden var, nasıl hazırlanıyor", en = "Why the site exists and how it is made" }
+contribute = { tr = "Kaynak, terim ya da düzeltme önerin", en = "Suggest a resource, a term or a correction" }
 
 [a11y]
 skip = { tr = "İçeriğe geç", en = "Skip to content" }
@@ -21,6 +38,7 @@ external = { tr = "yeni sekmede açılır", en = "opens in a new tab" }
 [footer]
 note = { tr = "Bağımsız bir öğrenci girişimidir. Bir derneğin, üniversitenin ya da şirketin resmî sitesi değildir. Buradaki bilgiler tıbbi ya da hukuki tavsiye yerine geçmez.", en = "An independent student initiative. Not the official site of any association, university or company. Nothing here replaces medical or legal advice." }
 site_heading = { tr = "Site", en = "Site" }
+nav_label = { tr = "Site haritası", en = "Site map" }
 lang_heading = { tr = "Dil", en = "Language" }
 privacy = { tr = "Çerez yok, izleme yok.", en = "No cookies, no tracking." }
 reviewed_label = { tr = "Son gözden geçirme:", en = "Last reviewed:" }

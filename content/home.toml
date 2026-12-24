@@ -4,8 +4,11 @@
 title_a = { tr = "İyi soru, sağlam yöntem,", en = "Good questions, sound methods," }
 title_em = { tr = "güvenilir kanıt.", en = "trustworthy evidence." }
 lead = { tr = "{name}, klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesidir. Her bağlantı birincil kaynağına gider, her terimin iki dilde karşılığı vardır.", en = "{name} is a reference site in Turkish and English for people who learn and do clinical research. Every link goes to the primary source, and every term comes with its counterpart in the other language." }
-cta_primary = { tr = "Kaynak rehberine git", en = "Browse the resource guide" }
-cta_secondary = { tr = "Sözlüğü aç", en = "Open the glossary" }
+# Düğmelerin gittiği sayfalar (build.py içindeki sayfa anahtarları).
+cta_primary = { tr = "Araştırmacı rehberini aç", en = "Open the researcher's guide" }
+cta_primary_page = "guide"
+cta_secondary = { tr = "Kaynaklara göz at", en = "Browse the resources" }
+cta_secondary_page = "resources"
 
 # Sayılar kaynak ve terim listelerinden kendiliğinden hesaplanır.
 [stats]
@@ -34,13 +37,33 @@ rows = [
 
 [sections]
 heading = { tr = "Şimdi sitede", en = "On the site now" }
-intro = { tr = "Üç bölüm yayında. Hepsi iki dilde ve herkese açık.", en = "Three sections are live. All are bilingual and open to everyone." }
+intro = { tr = "Altı bölüm yayında. Hepsi iki dilde ve herkese açık.", en = "Six sections are live. All are bilingual and open to everyone." }
+
+# Kartlar. art_kind kartın üstündeki küçük çizimin türüdür:
+#   steps  : sıralı adımlar        check  : işaretli liste      list : düz liste
+#   pair   : bir terimin Türkçesi ve İngilizcesi                levels : alt alta iki etiket
+[[cards]]
+key = "guide"
+title = { tr = "Araştırmacı rehberi", en = "Researcher's guide" }
+text = { tr = "Fikirden yayına bir klinik araştırmanın on iki adımı. Her adımda yapılacaklar ve sık yapılan hatalar.", en = "The twelve steps of a clinical study from idea to publication, with what to do at each step and the common mistakes." }
+cta = { tr = "Rehberi aç", en = "Open the guide" }
+art_kind = "steps"
+art = { tr = ["Planlama", "Hazırlık", "Yürütme", "Raporlama"], en = ["Planning", "Preparation", "Conduct", "Reporting"] }
+
+[[cards]]
+key = "ethics"
+title = { tr = "Etik kurul", en = "Ethics committee" }
+text = { tr = "Hangi araştırma nereye başvurur, dosyada neler bulunur, süreler nedir. Türkiye'deki mevzuata göre adım adım.", en = "Which study applies where, what goes in the dossier and what the time limits are, step by step under the legislation in Türkiye." }
+cta = { tr = "Süreci gör", en = "See the process" }
+art_kind = "check"
+art = { tr = ["Protokol", "Olur formu", "Sigorta", "Bütçe"], en = ["Protocol", "Consent form", "Insurance", "Budget"] }
 
 [[cards]]
 key = "resources"
 title = { tr = "Kaynak rehberi", en = "Resource guide" }
 text = { tr = "Kılavuzlar, mevzuat, raporlama standartları, ücretsiz eğitimler ve araçlar. Her kaynağın yanında ne işe yaradığı kısaca yazar.", en = "Guidelines, regulations, reporting standards, free courses and tools. Each entry says briefly what it is good for." }
 cta = { tr = "Rehbere git", en = "Go to the guide" }
+art_kind = "list"
 art = ["ICH E6(R3)", "Helsinki 2024", "CONSORT 2025", "SPIRIT 2025"]
 
 [[cards]]
@@ -48,6 +71,7 @@ key = "glossary"
 title = { tr = "Terimler sözlüğü", en = "Glossary" }
 text = { tr = "Klinik araştırma terimlerinin Türkçe ve İngilizce karşılıkları, kısa ve sade tanımlarla. Arayabilir, konuya göre süzebilirsiniz.", en = "Clinical research terms in Turkish and English with short, plain definitions. Search them or filter by topic." }
 cta = { tr = "Sözlüğü aç", en = "Open the glossary" }
+art_kind = "pair"
 # Sırasıyla Türkçe ve İngilizce örnek terim.
 art = ["Körleme", "Blinding"]
 
@@ -56,8 +80,22 @@ key = "journey"
 title = { tr = "Doktora yolu", en = "PhD journey" }
 text = { tr = "Ders döneminden tez savunmasına kadar doktoranın aşamaları, süreleri ve her aşama için pratik notlar.", en = "The stages of a doctorate in Türkiye from coursework to the thesis defence, with time limits and practical notes for each stage." }
 cta = { tr = "Yolu gör", en = "See the journey" }
-art = []
-art_steps = { tr = ["Ders", "Yeterlik", "Öneri", "Tez", "Savunma"], en = ["Courses", "Qualifying", "Proposal", "Thesis", "Defence"] }
+art_kind = "steps"
+art = { tr = ["Ders", "Yeterlik", "Öneri", "Tez", "Savunma"], en = ["Courses", "Qualifying", "Proposal", "Thesis", "Defence"] }
+
+[[cards]]
+key = "program"
+title = { tr = "Program ve hocalarımız", en = "Programme and professors" }
+text = { tr = "İstanbul Üniversitesi'ndeki Klinik Araştırmalar doktora ve yüksek lisans programları ile programın hocaları.", en = "The doctoral and master's programmes in clinical research at Istanbul University, and the professors of the programme." }
+cta = { tr = "Programı tanıyın", en = "Meet the programme" }
+art_kind = "levels"
+art = { tr = ["Doktora", "Yüksek lisans"], en = ["Doctorate", "Master's"] }
+
+# Ana sayfadaki "Biz kimiz" bölümü. Hocaların adları content/program.toml içinden gelir.
+[who]
+heading = { tr = "Biz kimiz", en = "Who we are" }
+text = { tr = "{name}, İstanbul Üniversitesi Sağlık Bilimleri Enstitüsü'ndeki Klinik Araştırmalar doktora ve yüksek lisans programlarının çevresinde doğdu. Programda öğrenilenleri herkesin yararlanabileceği bir yerde toplamayı amaçlar.", en = "{name} grew out of the doctoral and master's programmes in clinical research at Istanbul University's Institute of Graduate Studies in Health Sciences. It aims to gather what is learned in the programme in one place that anyone can use." }
+cta = { tr = "Programı ve hocalarımızı tanıyın", en = "Meet the programme and our professors" }
 
 [term]
 heading = { tr = "Günün terimi", en = "Term of the day" }
@@ -120,7 +158,26 @@ phase = 1
 page = "journey"
 
 [[roadmap.row]]
+label = { tr = "Araştırmacı rehberi", en = "Researcher's guide" }
+phase = 1
+page = "guide"
+
+[[roadmap.row]]
+label = { tr = "Etik kurul rehberi", en = "Ethics committee guide" }
+phase = 1
+page = "ethics"
+
+[[roadmap.row]]
+label = { tr = "Program ve hocalarımız", en = "Programme and professors" }
+phase = 1
+page = "program"
+
+[[roadmap.row]]
 label = { tr = "Öneri formu", en = "Suggestion form" }
+phase = 2
+
+[[roadmap.row]]
+label = { tr = "Yöntem notları", en = "Method notes" }
 phase = 2
 
 [[roadmap.row]]

@@ -41,24 +41,65 @@
   }
   syncTheme(root.getAttribute("data-theme"));
 
-  // ---------------------------------------------------------------- menü (dar ekran)
+  // ---------------------------------------------------------------- menü
+  // Geniş ekranda gruplar (ör. Rehberler) düğmeyle açılan küçük menülerdir ve aynı anda yalnızca biri açık kalır.
+  // Dar ekranda bütün menü tek düğmeyle açılır; gruplar açık gelir.
   var header = doc.querySelector(".site-header");
   var navBtn = doc.querySelector(".nav-toggle");
+  var groups = Array.prototype.slice.call(doc.querySelectorAll(".nav-group"));
+  var wide = window.matchMedia("(min-width: 62rem)");
+
+  function setGroup(group, open) {
+    group.classList.toggle("is-open", open);
+    group.querySelector(".nav-btn").setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function setGroups(open, except) {
+    groups.forEach(function (group) {
+      if (group !== except) { setGroup(group, open); }
+    });
+  }
 
   function setNav(open) {
     header.classList.toggle("nav-open", open);
     navBtn.setAttribute("aria-expanded", open ? "true" : "false");
     navBtn.setAttribute("aria-label", navBtn.getAttribute(open ? "data-label-close" : "data-label-open"));
+    setGroups(open && !wide.matches);
   }
+
+  groups.forEach(function (group) {
+    group.querySelector(".nav-btn").addEventListener("click", function () {
+      var open = !group.classList.contains("is-open");
+      if (wide.matches) { setGroups(false, group); }
+      setGroup(group, open);
+    });
+    group.addEventListener("focusout", function (event) {
+      if (wide.matches && event.relatedTarget && !group.contains(event.relatedTarget)) { setGroup(group, false); }
+    });
+  });
+
+  doc.addEventListener("click", function (event) {
+    if (!wide.matches) { return; }
+    groups.forEach(function (group) {
+      if (!group.contains(event.target)) { setGroup(group, false); }
+    });
+  });
 
   if (header && navBtn) {
     navBtn.addEventListener("click", function () { setNav(!header.classList.contains("nav-open")); });
     doc.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && header.classList.contains("nav-open")) {
+      if (event.key !== "Escape") { return; }
+      var openGroup = wide.matches ? doc.querySelector(".nav-group.is-open") : null;
+      if (openGroup) {
+        setGroup(openGroup, false);
+        openGroup.querySelector(".nav-btn").focus();
+      } else if (header.classList.contains("nav-open")) {
         setNav(false);
         navBtn.focus();
       }
     });
+    var onWidth = function () { setNav(false); };
+    if (wide.addEventListener) { wide.addEventListener("change", onWidth); } else if (wide.addListener) { wide.addListener(onWidth); }
   }
 
   // ---------------------------------------------------------------- dil şeridi
@@ -129,7 +170,7 @@
       }
     }
 
-    function setGroup(value) {
+    function setFilter(value) {
       group = value;
       chips.forEach(function (chip) {
         var on = chip.getAttribute("data-filter") === value;
@@ -140,7 +181,7 @@
 
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
-        setGroup(chip.getAttribute("data-filter"));
+        setFilter(chip.getAttribute("data-filter"));
         apply();
       });
     });
@@ -152,7 +193,7 @@
       var target = id ? doc.getElementById(id) : null;
       if (target && list.contains(target) && (target.hidden || target.closest("[hidden]"))) {
         input.value = "";
-        setGroup("all");
+        setFilter("all");
         apply();
         target.scrollIntoView();
       }
