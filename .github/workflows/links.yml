@@ -21,7 +21,7 @@ jobs:
     name: Dış bağlantılar
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Siteyi üret
         run: python3 build.py
       - name: Dış bağlantıları denetle

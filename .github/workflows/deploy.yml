@@ -20,7 +20,7 @@ jobs:
     name: Üret ve denetle
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       # Kurulum gerekmez: ubuntu-latest üzerindeki Python (3.12+) yeterlidir.
       - name: Siteyi üret (içerik ve iç bağlantı denetimi dahil)
         run: |
@@ -29,7 +29,7 @@ jobs:
       - if: ${{ !github.event.repository.private }}
         uses: actions/configure-pages@v5
       - if: ${{ !github.event.repository.private }}
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
