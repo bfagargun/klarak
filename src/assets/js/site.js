@@ -1,4 +1,4 @@
-/* Sitenin küçük etkileşimleri: tema, menü, dil şeridi, arama ve süzgeç, günün terimi, öneri formu.
+/* Sitenin küçük etkileşimleri: tema, menü, dil şeridi, arama ve süzgeç, açılır yanıtlar, günün terimi, öneri formu.
    Betik çalışmasa da bütün içerik okunur. Çerez kullanılmaz; yalnızca tema ve dil şeridi tercihi
    tarayıcının kendi belleğinde (localStorage) saklanır. */
 (function () {
@@ -43,7 +43,7 @@
 
   // ---------------------------------------------------------------- menü
   // Geniş ekranda gruplar (ör. Rehberler) düğmeyle açılan küçük menülerdir ve aynı anda yalnızca biri açık kalır.
-  // Dar ekranda bütün menü tek düğmeyle açılır; gruplar açık gelir.
+  // Dar ekranda bütün menü tek düğmeyle açılır; yalnızca bulunulan sayfanın grubu açık gelir.
   var header = doc.querySelector(".site-header");
   var navBtn = doc.querySelector(".nav-toggle");
   var groups = Array.prototype.slice.call(doc.querySelectorAll(".nav-group"));
@@ -64,7 +64,9 @@
     header.classList.toggle("nav-open", open);
     navBtn.setAttribute("aria-expanded", open ? "true" : "false");
     navBtn.setAttribute("aria-label", navBtn.getAttribute(open ? "data-label-close" : "data-label-open"));
-    setGroups(open && !wide.matches);
+    groups.forEach(function (group) {
+      setGroup(group, open && !wide.matches && group.classList.contains("is-current"));
+    });
   }
 
   groups.forEach(function (group) {
@@ -204,6 +206,27 @@
     try { query = new URLSearchParams(window.location.search).get("q"); } catch (e) { /* eski tarayıcı */ }
     if (query) { input.value = query; }
     apply();
+  });
+
+  // ---------------------------------------------------------------- açılır yanıtlar
+  // Adres bir soruyu gösteriyorsa (ör. .../sss/#kayit) o sorunun yanıtı açık gelir.
+  function openTarget() {
+    var target = null;
+    try { target = doc.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch (e) { target = null; }
+    if (target && target.tagName === "DETAILS") { target.open = true; }
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
+
+  // Kâğıtta kapalı yanıt görünmez: yazdırırken hepsi açılır, sonra eski haline döner.
+  var opened = [];
+  window.addEventListener("beforeprint", function () {
+    opened = Array.prototype.slice.call(doc.querySelectorAll("details:not([open])"));
+    opened.forEach(function (item) { item.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    opened.forEach(function (item) { item.open = false; });
+    opened = [];
   });
 
   // ---------------------------------------------------------------- günün terimi

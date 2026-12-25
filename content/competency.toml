@@ -1,0 +1,130 @@
+# Yeterlilik haritası: klinik araştırma yeterliliklerinin sekiz alanında öz değerlendirme.
+#
+# Sekiz alan ve üç düzey, MRCT Center'ın yayımladığı JTF çerçevesinden uyarlanmıştır (sürüm 3.1, 2020;
+# lisans CC BY-NC-SA 4.0). Çerçevedeki 47 yeterlilik ifadesi buraya çevrilmemiştir: çeviri için MRCT Center
+# ile iletişim kurulması istenir (mrct@bwh.harvard.edu). Alan adlarının İngilizcesi özgün metindeki gibidir,
+# değiştirmeyin; Türkçeleri resmî olmayan çeviridir, özetler yeniden yazılmıştır.
+# Değerlendirme yalnızca tarayıcıda saklanır; site hiçbir yanıtı toplamaz. Bu sözü bozacak bir değişiklik yapmayın.
+
+notice = { tr = "Bu sayfa bir deneme sürümüdür. Değerlendirmeniz yalnızca bu tarayıcıda saklanır; site kişisel veri toplamaz ve yanıtlarınızı görmez. Sonuç bir sınav notu değildir; danışmanınızla yapacağınız görüşmenin başlangıç noktasıdır.", en = "This page is a trial version. Your assessment is kept only in this browser; the site collects no personal data and never sees your answers. The result is not a grade; it is a starting point for a conversation with your supervisor." }
+
+[meta]
+title = { tr = "Yeterlilik haritası", en = "Competency map" }
+description = { tr = "Klinik araştırma yeterliliklerinin sekiz alanında öz değerlendirme: bugünkü düzeyinizi işaretleyin, hedef koyun, gelişim planınızı yazdırın. JTF çerçevesinden uyarlanmıştır.", en = "A self-assessment in the eight domains of clinical research competency: mark where you are, set targets and print your development plan. Adapted from the JTF framework." }
+
+[head]
+eyebrow = { tr = "Yeterlilik haritası", en = "Competency map" }
+title = { tr = "Neredesiniz, nereye gitmek istiyorsunuz", en = "Where you are and where you want to be" }
+lead = { tr = "Klinik araştırmacıdan beklenen yeterlilikler sekiz alanda toplanır. Her alanda bugünkü düzeyinizi ve bir yıl sonrası için hedefinizi işaretleyin; harita ve gelişim planı kendiliğinden oluşur.", en = "The competencies expected of a clinical researcher fall into eight domains. Mark your level today and your target for a year from now in each; the map and the development plan build themselves." }
+
+[labels]
+how_title = { tr = "Nasıl kullanılır", en = "How to use it" }
+how = { tr = ["Her alanın özetini okuyun ve bugünkü düzeyinizi dürüstçe işaretleyin.", "Bir yıl içinde ulaşmak istediğiniz düzeyi seçin. Her alanda ilerlemek zorunda değilsiniz; iki ya da üç alan yeter.", "Hedef koyduğunuz alanlar için bu dönem atacağınız somut adımı yazın.", "Planı yazdırın ve danışmanınızla görüşün. Altı ay sonra yeniden değerlendirin."], en = ["Read each domain summary and mark your level today, honestly.", "Choose the level you want to reach within a year. You need not advance in every domain; two or three are enough.", "For the domains with a target, write the concrete step you will take this term.", "Print the plan and discuss it with your supervisor. Assess yourself again in six months."] }
+levels_title = { tr = "Düzeyler", en = "Levels" }
+domains_title = { tr = "Sekiz alan", en = "The eight domains" }
+domains_intro = { tr = "Alan adlarının İngilizcesi çerçevenin özgün metnindeki gibidir.", en = "The Turkish page gives an unofficial translation of the domain names next to the originals." }
+now = { tr = "Bugünkü düzeyim", en = "My level today" }
+target = { tr = "Bir yıl içinde hedefim", en = "My target within a year" }
+target_none = { tr = "Hedef koymuyorum", en = "No target" }
+step = { tr = "Bu dönem atacağım adım", en = "The step I will take this term" }
+step_hint = { tr = "Ör. bir ders, bir kılavuz, bir araştırmada üstleneceğiniz görev", en = "E.g. a course, a guideline, a task you will take on in a study" }
+on_site = { tr = "Bu alan için sitede", en = "On this site for this domain" }
+profile_title = { tr = "Haritanız", en = "Your map" }
+profile_empty = { tr = "Alanları değerlendirdikçe haritanız burada oluşur.", en = "Your map appears here as you assess the domains." }
+profile_none = { tr = "Değerlendirilmedi", en = "Not assessed" }
+profile_legend_now = { tr = "Bugün", en = "Today" }
+profile_legend_target = { tr = "Hedef", en = "Target" }
+summary = { tr = "{done} / {all} alan değerlendirildi. Hedef koyduğunuz alan sayısı: {goals}.", en = "{done} of {all} domains assessed. Domains with a target: {goals}." }
+privacy = { tr = "Yanıtlarınız yalnızca bu tarayıcıda saklanır.", en = "Your answers are kept only in this browser." }
+print = { tr = "Gelişim planını yazdır", en = "Print the development plan" }
+# Yalnızca yazdırılan sayfada görünen çizelgenin başlıkları.
+print_title = { tr = "Bireysel gelişim planı", en = "Individual development plan" }
+print_domain = { tr = "Alan", en = "Domain" }
+print_note = { tr = "Bu plan öğrencinin öz değerlendirmesine dayanır; bir sınav sonucu değildir.", en = "This plan rests on the student's self-assessment; it is not an exam result." }
+reset = { tr = "Değerlendirmeyi sil", en = "Delete the assessment" }
+confirm = { tr = "Değerlendirmenizin tümü silinsin mi?", en = "Delete your whole assessment?" }
+noscript = { tr = "Harita JavaScript ile çalışır. Kapalıysa alanları ve düzeyleri okuyabilir, değerlendirmeyi kâğıt üzerinde yapabilirsiniz.", en = "The map needs JavaScript. With it switched off you can still read the domains and levels and do the assessment on paper." }
+
+[[level]]
+value = 0
+name = { tr = "Henüz başlamadım", en = "Not started" }
+text = { tr = "Bu alanda henüz deneyimim yok.", en = "I have no experience in this domain yet." }
+
+[[level]]
+value = 1
+name = { tr = "Temel", en = "Fundamental" }
+text = { tr = "İşi temel düzeyde yapabilirim; rehberliğe ya da gözetime ihtiyaç duyabilirim.", en = "I can do the work at an essential level and may need coaching or supervision." }
+
+[[level]]
+value = 2
+name = { tr = "Yetkin", en = "Skilled" }
+text = { tr = "İşi bağımsız ve tutarlı biçimde yapabilirim; kaynakları yerinde kullanırım.", en = "I can do the work independently and consistently, and I use resources well." }
+
+[[level]]
+value = 3
+name = { tr = "İleri", en = "Advanced" }
+text = { tr = "Başkalarına öğretebilir, rehberlik ve gözetim yapabilirim; karmaşık sorunları çözebilirim.", en = "I can teach, coach and supervise others, and solve complex problems." }
+
+[[domain]]
+id = 1
+en = "Scientific Concepts and Research Design"
+tr = "Bilimsel kavramlar ve araştırma tasarımı"
+text = { tr = "Klinik araştırmaların tasarımı ve analiziyle ilgili bilimsel kavramlar: araştırma sorusu, tasarım seçimi, yanlılık, örneklem büyüklüğü ve istatistiksel yorum.", en = "The scientific concepts behind the design and analysis of clinical studies: the research question, choice of design, bias, sample size and statistical interpretation." }
+links = ["guide", "samplesize", "stattest", "glossary"]
+
+[[domain]]
+id = 2
+en = "Ethical and Participant Safety Considerations"
+tr = "Etik ve katılımcı güvenliği"
+text = { tr = "Katılımcıların korunması: etik ilkeler, bilgilendirilmiş gönüllü oluru, etik kurul süreci ve araştırma boyunca güvenliliğin izlenmesi.", en = "Protecting participants: ethical principles, informed consent, the ethics committee process and safety monitoring throughout a study." }
+links = ["ethics", "route", "checklist"]
+
+[[domain]]
+id = 3
+en = "Investigational Products Development and Regulation"
+tr = "Araştırma ürünlerinin geliştirilmesi ve düzenlenmesi"
+text = { tr = "İlaç, biyolojik ürün ve tıbbi cihazların nasıl geliştirildiği ve nasıl düzenlendiği: geliştirme evreleri, ruhsatlandırma ve düzenleyici kurumlar.", en = "How medicines, biological products and devices are developed and regulated: development phases, authorisation and regulatory agencies." }
+links = ["ethics", "resources", "glossary"]
+
+[[domain]]
+id = 4
+en = "Clinical Study Operations (Good Clinical Practice)"
+tr = "Klinik araştırma operasyonları (İyi Klinik Uygulamaları)"
+text = { tr = "Araştırmanın İyi Klinik Uygulamalarına göre yürütülmesi: araştırma yönetimi, advers olayların bildirimi, araştırma ürününün yönetimi ve pazarlama sonrası güvenlilik izlemi.", en = "Running a study to Good Clinical Practice: study management, adverse event reporting, handling of the investigational product and post-marketing safety surveillance." }
+links = ["guide", "ethics", "resources"]
+
+[[domain]]
+id = 5
+en = "Study and Site Management"
+tr = "Araştırma ve merkez yönetimi"
+text = { tr = "Bir araştırmayı merkez düzeyinde yürütmek için gerekenler: bütçe, sözleşme, ekip, takvim ve kaynak planlaması.", en = "What it takes to run a study at site level: budget, contracts, staff, timelines and resource planning." }
+links = ["guide", "plan"]
+
+[[domain]]
+id = 6
+en = "Data Management and Informatics"
+tr = "Veri yönetimi ve bilişim"
+text = { tr = "Araştırma verisinin toplanması, yönetimi ve kalite güvencesi: kaynak belgeler, veri girişi, sorgular ve veri tabanının kilitlenmesi; bu işlerde kullanılan elektronik sistemler.", en = "Collecting, managing and quality-assuring study data: source documents, data entry, queries and database lock, and the electronic systems used for them." }
+links = ["guide", "resources", "glossary"]
+
+[[domain]]
+id = 7
+en = "Leadership and Professionalism"
+tr = "Liderlik ve profesyonellik"
+text = { tr = "Klinik araştırmada liderlik ve mesleki sorumluluk: etik davranış, hesap verebilirlik, ekibe yön verme ve kendini geliştirmeyi sürdürme.", en = "Leadership and professional responsibility in clinical research: ethical conduct, accountability, guiding a team and continuing to develop." }
+links = ["journey", "masters", "program"]
+
+[[domain]]
+id = 8
+en = "Communication and Teamwork"
+tr = "İletişim ve ekip çalışması"
+text = { tr = "Merkez içinde ve merkez, destekleyici ve düzenleyici kurumlar arasındaki iletişim; bilimsel yazım ve sunum; ekip çalışması.", en = "Communication within the site and between site, sponsor and regulators; scientific writing and presentation; teamwork." }
+links = ["reporting", "guide", "contribute"]
+
+[source]
+title = { tr = "Kaynak ve lisans", en = "Source and licence" }
+text = { tr = "Sekiz alan ve üç düzey, MRCT Center'ın yayımladığı JTF çerçevesinden uyarlanmıştır. Alan adlarının Türkçesi resmî olmayan bir çeviridir; alan özetleri ve düzey açıklamaları kısaltılarak yeniden yazılmış, \"Henüz başlamadım\" seçeneği eklenmiştir. Çerçevedeki 47 yeterlilik ifadesi burada yer almaz; ayrıntı için özgün metne bakın. MRCT Center'ın çeviri sayfasında Aralık 2026 itibarıyla Türkçe bir çeviri bulunmuyor.", en = "The eight domains and three levels are adapted from the JTF framework published by the MRCT Center. The domain summaries and level descriptions have been shortened and rewritten, and a \"Not started\" option has been added; the Turkish domain names are an unofficial translation. The framework's 47 competency statements are not reproduced here; see the original for the detail." }
+cite = "Modified from: Multi-Regional Clinical Trials Center of Brigham and Women's Hospital and Harvard (MRCT Center). Joint Task Force for Clinical Trial Competency. Leveled Core Competency Framework for the Clinical Research Professional, Version 3.1 [Internet]. Boston, MA: MRCT Center; 2020 [cited 2026 Dec 24]."
+url = "https://mrctcenter.org/clinical-trial-competency/framework/domains/"
+url_label = { tr = "Çerçevenin özgün metni (MRCT Center)", en = "The original framework (MRCT Center)" }
+licence = { tr = "Çerçeve [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) lisansıyla yayımlanmıştır: kaynak gösterilerek, ticari olmayan amaçla ve aynı lisansla paylaşılabilir. Bu sayfanın çerçeveden uyarlanan bölümleri de aynı lisansla paylaşılır.", en = "The framework is published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): it may be shared with attribution, for non-commercial purposes and under the same licence. The parts of this page adapted from the framework are shared under that licence too." }

@@ -19,10 +19,11 @@ MONTHS = {
 # Menü: tek başına bir sayfa ya da (grup anahtarı, sayfalar) çifti.
 # Grup adları content/ui.toml içindeki [nav_group], alt menüdeki kısa açıklamalar [nav_desc] bölümündedir.
 NAV = (
-    ("guides", ("guide", "ethics", "journey")),
+    ("guides", ("guide", "ethics", "faq")),
+    ("toolbox", ("tools", "samplesize", "route", "reporting", "stattest", "plan", "checklist", "competency")),
     "resources",
     "glossary",
-    "program",
+    ("programme", ("program", "journey", "masters")),
     ("site", ("about", "contribute")),
 )
 TR_ALPHA = "abcçdefgğhıijklmnoöpqrsştuüvwxyz"
@@ -268,9 +269,10 @@ def header(ctx: Ctx) -> str:
             subs.append(f'<li><a href="{ctx.href(key)}"{cur}><span class="nav-sub-title">{esc(t(ui["nav"][key]))}</span>'
                         f'<span class="nav-sub-desc">{esc(t(ui["nav_desc"][key]))}</span></a></li>')
         on = " is-current" if ctx.key in keys else ""
+        wide = " nav-sub-wide" if len(keys) > 4 else ""
         items.append(f'<li class="nav-group{on}"><button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav-{group}">'
                      f'{esc(t(ui["nav_group"][group]))}{icon("chevron")}</button>\n'
-                     f'<ul class="nav-sub" id="nav-{group}">\n{chr(10).join(subs)}\n</ul></li>')
+                     f'<ul class="nav-sub{wide}" id="nav-{group}">\n{chr(10).join(subs)}\n</ul></li>')
     names = {"tr": "Türkçe", "en": "English"}
     langs = []
     for code in ("tr", "en"):
@@ -288,6 +290,7 @@ def header(ctx: Ctx) -> str:
 </ul>
 </nav>
 <div class="header-tools">
+<a class="tool-btn search-link" href="{ctx.href('search')}" aria-label="{esc(t(ui['nav']['search']))}"{' aria-current="page"' if ctx.key == 'search' else ''}>{icon('search')}</a>
 <div class="lang" role="group" aria-label="{esc(t(ui['a11y']['lang']))}">{''.join(langs)}</div>
 <button class="tool-btn theme-toggle" type="button" data-label-dark="{esc(t(ui['a11y']['theme_dark']))}" data-label-light="{esc(t(ui['a11y']['theme_light']))}" aria-label="{esc(t(ui['a11y']['theme_dark']))}">{icon('moon')}{icon('sun')}</button>
 <button class="tool-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-label-open="{esc(t(ui['a11y']['menu_open']))}" data-label-close="{esc(t(ui['a11y']['menu_close']))}" aria-label="{esc(t(ui['a11y']['menu_open']))}">{icon('menu')}{icon('close')}</button>
@@ -337,7 +340,7 @@ def footer(ctx: Ctx) -> str:
 </nav>
 </div>
 <div class="wrap footer-bottom">
-<p>&copy; {year} {esc(site['name'])}</p>
+<p>&copy; {year} {esc(site['name'])}<span class="print-only print-url"> · {esc(site['url'].split('//', 1)[-1])}</span></p>
 <p>{esc(t(f['privacy']))}</p>
 <p>{esc(t(f['reviewed_label']))} <time datetime="{site['reviewed']}">{fmt_date(site['reviewed'], ctx.lang)}</time></p>
 </div>
@@ -383,7 +386,8 @@ def render_page(ctx: Ctx) -> str:
             + header(ctx)
             + f'<main id="main">\n{page["body"]}</main>\n'
             + footer(ctx)
-            + f'<script src="{ctx.asset("js/site.js")}" defer></script>\n</body>\n</html>\n')
+            + "".join(f'<script src="{ctx.asset(path)}" defer></script>\n' for path in ["js/site.js"] + page.get("scripts", []))
+            + "</body>\n</html>\n")
 
 
 # ------------------------------------------------------------------ ana sayfa
@@ -444,7 +448,9 @@ def page_home(ctx: Ctx) -> dict:
     resources = ctx.content["resources"]["resource"]
     hero, fig = c["hero"], c["figure"]
 
-    stats = [(len(resources), t(c["stats"]["resources"])), (len(terms), t(c["stats"]["terms"])), (2, t(c["stats"]["languages"]))]
+    tool_count = len(ctx.content["tools"]["hub"]["tool"])
+    stats = [(len(resources), t(c["stats"]["resources"])), (len(terms), t(c["stats"]["terms"])),
+             (tool_count, t(c["stats"]["tools"])), (2, t(c["stats"]["languages"]))]
     stats_html = "".join(f'<div><dt>{esc(label)}</dt><dd>{num}</dd></div>' for num, label in stats)
 
     def card_art(card: dict) -> str:
@@ -468,6 +474,14 @@ def page_home(ctx: Ctx) -> dict:
 <p>{inline(ctx, t(card['text']))}</p>
 <p class="card-cta" aria-hidden="true">{esc(t(card['cta']))} {icon('arrow')}</p>
 </li>""")
+
+    # Yeterlilik haritası bölümü: sekiz alanın adı content/competency.toml içinden gelir.
+    comp = c["competency"]
+    anchor_prefix = "alan-" if ctx.lang == "tr" else "domain-"
+    domain_items = "".join(
+        f'<li><a href="{ctx.href("competency", anchor=anchor_prefix + str(d["id"]))}">'
+        f'<span class="domain-no" aria-hidden="true">{d["id"]}</span><span>{esc(d[ctx.lang])}</span></a></li>'
+        for d in ctx.content["competency"]["domain"])
 
     who = c["who"]
     prog = ctx.content["program"]
@@ -530,6 +544,22 @@ def page_home(ctx: Ctx) -> dict:
 <ul class="cards">
 {chr(10).join(cards)}
 </ul>
+</div>
+</section>
+
+<section class="section section-comp" aria-labelledby="h-comp">
+<div class="wrap split">
+<div class="section-head">
+<p class="section-tag"><span class="tag tag-soft">{esc(t(comp['tag']))}</span></p>
+<h2 id="h-comp">{esc(t(comp['heading']))}</h2>
+<p>{inline(ctx, t(comp['text']))}</p>
+<p class="actions who-actions"><a class="btn btn-ghost" href="{ctx.href('competency')}">{esc(t(comp['cta']))} {icon('arrow')}</a></p>
+</div>
+<div>
+<p class="mini-head">{esc(t(comp['list_title']))}</p>
+<ol class="domain-list">{domain_items}</ol>
+<p class="domain-source">{inline(ctx, t(comp['source']))}</p>
+</div>
 </div>
 </section>
 
@@ -753,7 +783,7 @@ def gantt_svg(ctx: Ctx, fig: dict, compact: bool = False) -> str:
     """
     t = ctx.t
     bars = fig["bars"]
-    n_sem = 12
+    n_sem = fig.get("semesters", 12)
     if compact:
         w, left, right, top, row_h, half, dia, sfx = 360, 10, 10, 66, 50, 7, 8, "-c"
     else:
@@ -804,8 +834,9 @@ def gantt_svg(ctx: Ctx, fig: dict, compact: bool = False) -> str:
     return "".join(out)
 
 
-def page_journey(ctx: Ctx) -> dict:
-    c, t = ctx.content["journey"], ctx.t
+def page_journey(ctx: Ctx, source: str = "journey") -> dict:
+    """Doktora yolu ve aynı kalıbı kullanan yüksek lisans yolu (source = içerik dosyasının adı)."""
+    c, t = ctx.content[source], ctx.t
     fig = c["figure"]
     legend = "".join(f'<li class="lg lg-{k}"><span class="lg-swatch" aria-hidden="true"></span>{esc(t(v))}</li>' for k, v in fig["legend"].items())
     stages = []
@@ -1374,6 +1405,7 @@ PAGE_FUNCS = {
     "guide": page_guide,
     "ethics": page_ethics,
     "journey": page_journey,
+    "masters": lambda ctx: page_journey(ctx, "masters"),
     "resources": page_resources,
     "glossary": page_glossary,
     "program": page_program,

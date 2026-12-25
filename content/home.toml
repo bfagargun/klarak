@@ -3,17 +3,18 @@
 [hero]
 title_a = { tr = "İyi soru, sağlam yöntem,", en = "Good questions, sound methods," }
 title_em = { tr = "güvenilir kanıt.", en = "trustworthy evidence." }
-lead = { tr = "{name}, klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesidir. Her bağlantı birincil kaynağına gider, her terimin iki dilde karşılığı vardır.", en = "{name} is a reference site in Turkish and English for people who learn and do clinical research. Every link goes to the primary source, and every term comes with its counterpart in the other language." }
+lead = { tr = "{name}, klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesidir. Rehberler, araçlar, kaynaklar ve sözlük tek yerdedir; her bağlantı birincil kaynağına gider.", en = "{name} is a reference site in Turkish and English for people who learn and do clinical research. Guides, tools, resources and a glossary sit in one place, and every link goes to the primary source." }
 # Düğmelerin gittiği sayfalar (build.py içindeki sayfa anahtarları).
 cta_primary = { tr = "Araştırmacı rehberini aç", en = "Open the researcher's guide" }
 cta_primary_page = "guide"
-cta_secondary = { tr = "Kaynaklara göz at", en = "Browse the resources" }
-cta_secondary_page = "resources"
+cta_secondary = { tr = "Araçlara göz at", en = "Browse the tools" }
+cta_secondary_page = "tools"
 
-# Sayılar kaynak ve terim listelerinden kendiliğinden hesaplanır.
+# Sayılar kaynak, terim ve araç listelerinden kendiliğinden hesaplanır.
 [stats]
 resources = { tr = "Seçilmiş kaynak", en = "Curated resources" }
 terms = { tr = "Sözlük terimi", en = "Glossary terms" }
+tools = { tr = "Araç", en = "Tools" }
 languages = { tr = "Dil", en = "Languages" }
 
 # Şekil 1: orman grafiği. Gösterim amaçlıdır, gerçek veri içermez.
@@ -37,7 +38,7 @@ rows = [
 
 [sections]
 heading = { tr = "Şimdi sitede", en = "On the site now" }
-intro = { tr = "Altı bölüm yayında. Hepsi iki dilde ve herkese açık.", en = "Six sections are live. All are bilingual and open to everyone." }
+intro = { tr = "Aşağıdaki bölümlerin hepsi yayında, iki dilde ve herkese açık.", en = "Every section below is live, bilingual and open to everyone." }
 
 # Kartlar. art_kind kartın üstündeki küçük çizimin türüdür:
 #   steps  : sıralı adımlar        check  : işaretli liste      list : düz liste
@@ -59,6 +60,14 @@ art_kind = "check"
 art = { tr = ["Protokol", "Olur formu", "Sigorta", "Bütçe"], en = ["Protocol", "Consent form", "Insurance", "Budget"] }
 
 [[cards]]
+key = "tools"
+title = { tr = "Araştırmacı araçları", en = "Researcher tools" }
+text = { tr = "Örneklem büyüklüğü hesabı, başvuru yolu bulucu, test seçici ve diğer araçlar. Hepsi tarayıcınızda çalışır; girdiğiniz bilgi hiçbir yere gönderilmez.", en = "A sample size calculator, an application route finder, a test chooser and more. All run in your browser; nothing you enter is sent anywhere." }
+cta = { tr = "Araçları aç", en = "Open the tools" }
+art_kind = "list"
+art = { tr = ["Örneklem büyüklüğü", "Başvuru yolu", "Test seçici", "Araştırma planı"], en = ["Sample size", "Application route", "Test chooser", "Research plan"] }
+
+[[cards]]
 key = "resources"
 title = { tr = "Kaynak rehberi", en = "Resource guide" }
 text = { tr = "Kılavuzlar, mevzuat, raporlama standartları, ücretsiz eğitimler ve araçlar. Her kaynağın yanında ne işe yaradığı kısaca yazar.", en = "Guidelines, regulations, reporting standards, free courses and tools. Each entry says briefly what it is good for." }
@@ -76,6 +85,14 @@ art_kind = "pair"
 art = ["Körleme", "Blinding"]
 
 [[cards]]
+key = "faq"
+title = { tr = "Sık sorulan sorular", en = "Frequently asked questions" }
+text = { tr = "Etik onay, katılımcı sayısı, test seçimi, yazarlık ve lisansüstü süreler üzerine kısa yanıtlar. Yanıtlar ilgili rehbere ya da araca bağlanır.", en = "Short answers on ethics approval, participant numbers, choosing a test, authorship and the length of graduate study. The answers link to the relevant guide or tool." }
+cta = { tr = "Soruları gör", en = "See the questions" }
+art_kind = "list"
+art = { tr = ["Etik onay gerekir mi?", "Kaç katılımcı?", "Hangi test?", "Kimler yazar olur?"], en = ["Is approval needed?", "How many participants?", "Which test?", "Who is an author?"] }
+
+[[cards]]
 key = "journey"
 title = { tr = "Doktora yolu", en = "PhD journey" }
 text = { tr = "Ders döneminden tez savunmasına kadar doktoranın aşamaları, süreleri ve her aşama için pratik notlar.", en = "The stages of a doctorate in Türkiye from coursework to the thesis defence, with time limits and practical notes for each stage." }
@@ -84,12 +101,29 @@ art_kind = "steps"
 art = { tr = ["Ders", "Yeterlik", "Öneri", "Tez", "Savunma"], en = ["Courses", "Qualifying", "Proposal", "Thesis", "Defence"] }
 
 [[cards]]
+key = "masters"
+title = { tr = "Yüksek lisans yolu", en = "Master's journey" }
+text = { tr = "Tezli yüksek lisansın kabulden savunmaya altı aşaması. Süre kısa olduğu için tez konusu ve etik kurul takvimi baştan planlanır.", en = "The six stages of a master's with thesis in Türkiye, from admission to the defence. Time is short, so the thesis topic and the ethics committee timetable are planned from the start." }
+cta = { tr = "Yolu gör", en = "See the journey" }
+art_kind = "steps"
+art = { tr = ["Ders", "Danışman", "Konu", "Tez", "Savunma"], en = ["Courses", "Supervisor", "Topic", "Thesis", "Defence"] }
+
+[[cards]]
 key = "program"
 title = { tr = "Program ve hocalarımız", en = "Programme and professors" }
 text = { tr = "İstanbul Üniversitesi'ndeki Klinik Araştırmalar doktora ve yüksek lisans programları ile programın hocaları.", en = "The doctoral and master's programmes in clinical research at Istanbul University, and the professors of the programme." }
 cta = { tr = "Programı tanıyın", en = "Meet the programme" }
 art_kind = "levels"
 art = { tr = ["Doktora", "Yüksek lisans"], en = ["Doctorate", "Master's"] }
+
+# Ana sayfadaki "Yeterlilik haritası" bölümü. Alan adları content/competency.toml içinden gelir.
+[competency]
+tag = { tr = "Deneme sürümü", en = "Trial version" }
+heading = { tr = "Yeterlilik haritası", en = "Competency map" }
+text = { tr = "Klinik araştırmacıdan beklenen yeterlilikler sekiz alanda toplanır. Her alanda bugünkü düzeyinizi işaretleyin, bir yıl sonrası için hedef koyun ve gelişim planınızı danışmanınızla görüşün. Yanıtlarınız yalnızca tarayıcınızda kalır.", en = "The competencies expected of a clinical researcher fall into eight domains. Mark your level today in each, set a target for a year from now and discuss your development plan with your supervisor. Your answers stay in your browser." }
+cta = { tr = "Haritayı aç", en = "Open the map" }
+list_title = { tr = "Sekiz alan", en = "The eight domains" }
+source = { tr = "Alanlar JTF çekirdek yeterlilik çerçevesinden uyarlanmıştır (sürüm 3.1). [Kaynak ve lisans](page:competency#h-source)", en = "The domains are adapted from the JTF Core Competency Framework (version 3.1). [Source and licence](page:competency#h-source)" }
 
 # Ana sayfadaki "Biz kimiz" bölümü. Hocaların adları content/program.toml içinden gelir.
 [who]
@@ -126,7 +160,7 @@ text = { tr = "Reklam, sponsor ve izleme yoktur. Bir kaynağın burada yer almas
 # Yol haritası. Her satırın "phase" değeri (1, 2 ya da 3) işaretin hangi sütuna konacağını belirler.
 [roadmap]
 heading = { tr = "Yol haritası", en = "Roadmap" }
-intro = { tr = "Site aşama aşama büyüyecek. Aşağıdaki çizelge, bir araştırma protokolündeki değerlendirme çizelgesi gibi okunur.", en = "The site will grow in phases. Read the table below like the schedule of assessments in a study protocol." }
+intro = { tr = "Site aşama aşama büyüyecek. Aşağıdaki çizelge, bir araştırma protokolündeki değerlendirme çizelgesi gibi okunur. Hazırlanan ve planlanan bölümler öneridir; kapsamları değişebilir.", en = "The site will grow in phases. Read the table below like the schedule of assessments in a study protocol. The sections in preparation and planned are proposals; their scope may change." }
 caption = { tr = "Bölümlerin fazlara göre durumu", en = "Status of sections by phase" }
 col_section = { tr = "Bölüm", en = "Section" }
 
@@ -141,6 +175,26 @@ status = { tr = "Hazırlanıyor", en = "In preparation" }
 [[roadmap.phases]]
 name = { tr = "Faz III", en = "Phase III" }
 status = { tr = "Planlanıyor", en = "Planned" }
+
+[[roadmap.row]]
+label = { tr = "Araştırmacı rehberi", en = "Researcher's guide" }
+phase = 1
+page = "guide"
+
+[[roadmap.row]]
+label = { tr = "Etik kurul rehberi", en = "Ethics committee guide" }
+phase = 1
+page = "ethics"
+
+[[roadmap.row]]
+label = { tr = "Araştırmacı araçları", en = "Researcher tools" }
+phase = 1
+page = "tools"
+
+[[roadmap.row]]
+label = { tr = "Sık sorulan sorular", en = "Frequently asked questions" }
+phase = 1
+page = "faq"
 
 [[roadmap.row]]
 label = { tr = "Kaynak rehberi", en = "Resource guide" }
@@ -158,19 +212,19 @@ phase = 1
 page = "journey"
 
 [[roadmap.row]]
-label = { tr = "Araştırmacı rehberi", en = "Researcher's guide" }
+label = { tr = "Yüksek lisans yolu", en = "Master's journey" }
 phase = 1
-page = "guide"
-
-[[roadmap.row]]
-label = { tr = "Etik kurul rehberi", en = "Ethics committee guide" }
-phase = 1
-page = "ethics"
+page = "masters"
 
 [[roadmap.row]]
 label = { tr = "Program ve hocalarımız", en = "Programme and professors" }
 phase = 1
 page = "program"
+
+[[roadmap.row]]
+label = { tr = "Yeterlilik haritası (deneme sürümü)", en = "Competency map (trial version)" }
+phase = 1
+page = "competency"
 
 [[roadmap.row]]
 label = { tr = "Öneri formu", en = "Suggestion form" }
@@ -181,15 +235,19 @@ label = { tr = "Yöntem notları", en = "Method notes" }
 phase = 2
 
 [[roadmap.row]]
-label = { tr = "Etkinlik ve seminer duyuruları", en = "Event and seminar announcements" }
+label = { tr = "İçeriğe yeterlilik etiketleri (alan ve düzey)", en = "Competency tags on the content (domain and level)" }
 phase = 2
 
 [[roadmap.row]]
-label = { tr = "Makale kulübü notları", en = "Journal club notes" }
+label = { tr = "Uygulama dosyası: kurgusal bir araştırmanın yürütülmesi", en = "Practice dossier: running a fictional study" }
 phase = 3
 
 [[roadmap.row]]
-label = { tr = "Tez ve yayın arşivi", en = "Thesis and publication archive" }
+label = { tr = "Seminer duyuruları ve fırsat takvimi", en = "Seminar announcements and a calendar of opportunities" }
+phase = 3
+
+[[roadmap.row]]
+label = { tr = "Araştırma günü sunum özetleri", en = "Research day abstracts" }
 phase = 3
 
 [cta]

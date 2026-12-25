@@ -19,7 +19,7 @@ repo = "bfagargun/klarak"
 show_repo = false
 
 # İçeriğin son gözden geçirildiği tarih (YYYY-AA-GG).
-reviewed = "2026-12-24"
+reviewed = "2026-12-25"
 
 # Adın açılımı. Metinlerde {expansion} yazan yere gelir.
 [expansion]
@@ -27,8 +27,8 @@ tr = "Klinik Araştırma Akademisi"
 en = "Clinical Research Academy"
 
 [description]
-tr = "{name}, klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesidir: seçilmiş kaynaklar, iki dilli terimler sözlüğü ve doktora yol haritası."
-en = "{name} is a Turkish and English reference site for people who learn and do clinical research: curated resources, a bilingual glossary and a roadmap of the doctoral journey."
+tr = "{name}, klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesidir: rehberler, araştırmacı araçları, seçilmiş kaynaklar ve iki dilli terimler sözlüğü."
+en = "{name} is a Turkish and English reference site for people who learn and do clinical research: guides, researcher tools, curated resources and a bilingual glossary."
 
 [contact]
 # İletişim kanalı. İkisi de boşsa Katkı sayfasında "form hazırlanıyor" notu görünür.

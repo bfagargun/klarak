@@ -1,0 +1,277 @@
+# Yüksek lisans yolu sayfası (tezli yüksek lisans). Doktora yolu sayfasıyla aynı kalıbı kullanır.
+# Süre ve sayılar YÖK Lisansüstü Eğitim ve Öğretim Yönetmeliği'nin (RG 20.04.2016, 29690) 5-10. maddelerine dayanır.
+# Yönetmelik değişirse bu dosyadaki ilgili satırları güncelleyin.
+
+notice = { tr = "Bu sayfa, Yükseköğretim Kurulunun Lisansüstü Eğitim ve Öğretim Yönetmeliği'ndeki tezli yüksek lisans çerçevesini özetler. Sizin için bağlayıcı olan, kayıtlı olduğunuz üniversitenin ve enstitünün kendi yönetmeliğidir; süreler ve koşullar orada farklı olabilir.", en = "This page summarises the framework for a master's degree with thesis in the Council of Higher Education's Regulation on Graduate Education. What binds you is the regulation of your own university and institute, where time limits and conditions may differ." }
+
+[meta]
+title = { tr = "Yüksek lisans yolu", en = "Master's journey" }
+description = { tr = "Türkiye'de tezli yüksek lisansın aşamaları: kabul, dersler ve seminer, danışman ve tez konusu, tez çalışması, yazım ve savunma. Süreler, kurallar ve pratik notlar.", en = "The stages of a master's degree with thesis in Türkiye: admission, courses and seminar, supervisor and topic, thesis work, writing and defence. Time limits, rules and practical notes." }
+
+[head]
+eyebrow = { tr = "Yüksek lisans yolu", en = "Master's journey" }
+title = { tr = "Kabulden savunmaya tezli yüksek lisans", en = "The master's degree, from admission to defence" }
+lead = { tr = "Tezli yüksek lisansın altı aşaması, çerçeve yönetmelikteki süreler ve her aşama için pratik notlar. Süre kısadır: dört yarıyıl. Bu yüzden tez konusu ve etik kurul takvimi baştan planlanır.", en = "The six stages of a master's degree with thesis, the time limits in the framework regulation and practical notes for each. Time is short, four semesters, so the topic and the ethics timetable are planned from the start." }
+
+[figure]
+label = { tr = "Şekil", en = "Figure" }
+caption = { tr = "Çerçeve yönetmelikteki süreler. Çizelge, derslerin ilk iki yarıyılda alındığı olağan bir planı gösterir; yönetmelik kredili derslerin ve seminerin en geç dördüncü yarıyıl sonunda tamamlanmasını ister. Elmaslar bir aşamanın en geç tamamlanacağı yarıyıl sonunu gösterir.", en = "Time limits in the framework regulation. The chart shows a usual plan in which courses are taken in the first two semesters; the regulation requires credited courses and the seminar to be completed by the end of the fourth. Diamonds mark the end of the semester by which a stage must be completed." }
+axis = { tr = "Yarıyıl", en = "Semester" }
+semesters = 6
+
+[figure.legend]
+bar = { tr = "Olağan dönem", en = "Usual period" }
+point = { tr = "En geç", en = "Latest date" }
+max = { tr = "Azami süreye kadar", en = "Up to the maximum period" }
+
+[[figure.bars]]
+label = { tr = "Dersler ve seminer", en = "Courses and seminar" }
+start = 1
+end = 2
+max = 4
+
+[[figure.bars]]
+label = { tr = "Danışman önerisi", en = "Supervisor proposed" }
+start = 1
+end = 1
+point = true
+
+[[figure.bars]]
+label = { tr = "Tez konusu önerisi", en = "Thesis topic proposed" }
+start = 2
+end = 2
+point = true
+
+[[figure.bars]]
+label = { tr = "Tez çalışması", en = "Thesis work" }
+start = 3
+end = 4
+max = 6
+accent = true
+
+[[figure.bars]]
+label = { tr = "Tez savunması", en = "Thesis defence" }
+start = 4
+end = 4
+max = 6
+point = true
+
+[labels]
+stages = { tr = "Altı aşama", en = "Six stages" }
+stages_intro = { tr = "Her aşamada önce yönetmeliğin ne dediği, sonra işinizi kolaylaştıracak notlar yer alır.", en = "Each stage lists first what the regulation says, then notes that make the work easier." }
+facts = { tr = "Yönetmelik ne diyor", en = "What the regulation says" }
+tips = { tr = "Pratik notlar", en = "Practical notes" }
+
+[[stage]]
+id = "kabul"
+id_en = "admission"
+when = { tr = "Başlamadan önce", en = "Before you start" }
+title = { tr = "Başvuru ve kabul", en = "Application and admission" }
+text = { tr = "Tezli yüksek lisansa lisans diploması ve ALES puanıyla başvurulur. Diğer koşulları üniversitenin senatosu ve enstitü belirler.", en = "Applicants to a master's with thesis need a bachelor's degree and an ALES score. The university senate and the institute set the remaining conditions." }
+
+[stage.facts]
+tr = [
+  "Lisans diploması ve başvurulan programın puan türünde ALES'ten en az 55 puan gerekir.",
+  "ALES puanının değerlendirmedeki ağırlığı yüzde 50'den az olamaz; diğer ölçütleri ve ağırlıklarını senato belirler.",
+]
+en = [
+  "A bachelor's degree and at least 55 points on ALES in the score type of the programme are required.",
+  "ALES counts for no less than 50 per cent of the assessment; the senate sets the other criteria and their weights.",
+]
+
+[stage.tips]
+tr = [
+  "Kontenjanlar, yabancı dil koşulu ve mülakat her dönem enstitünün duyurusunda yer alır.",
+  "Başvurmadan önce programın derslerine ve öğretim üyelerinin çalışma alanlarına bakın.",
+]
+en = [
+  "Places, language requirements and interviews are set out in the institute's call each term.",
+  "Before you apply, look at the programme's courses and at what the faculty work on.",
+]
+
+[[stage]]
+id = "dersler"
+id_en = "courses"
+when = { tr = "1.-2. yarıyıl", en = "Semesters 1-2" }
+title = { tr = "Dersler ve seminer", en = "Courses and seminar" }
+text = { tr = "Program derslerle başlar. Çerçeve yönetmelik en az yedi ders ve 21 kredi, buna ek olarak bir seminer dersi ister.", en = "The programme starts with courses. The framework regulation requires at least seven courses and 21 credits, plus a seminar." }
+
+[stage.facts]
+tr = [
+  "Toplam 21 krediden az olmamak koşuluyla en az 7 ders, bir seminer dersi ve tez çalışması.",
+  "Programın toplamı en az 120 AKTS'dir; bir eğitim-öğretim dönemi 60 AKTS'den az olamaz.",
+  "Seminer ve tez çalışması kredisizdir; başarılı ya da başarısız olarak değerlendirilir.",
+  "Derslerin en çok ikisi, lisans öğrenimi sırasında alınmamış olması koşuluyla lisans derslerinden seçilebilir.",
+  "Kredili dersleri ve semineri dört yarıyıl sonunda başarıyla tamamlayamayan öğrencinin ilişiği kesilir.",
+]
+en = [
+  "At least 7 courses totalling no fewer than 21 credits, a seminar and the thesis.",
+  "The programme totals at least 120 ECTS; one academic period is no less than 60 ECTS.",
+  "The seminar and the thesis carry no credit and are graded pass or fail.",
+  "At most two of the courses may be undergraduate courses, provided they were not taken during the bachelor's degree.",
+  "A student who has not passed the credited courses and the seminar by the end of four semesters is dismissed.",
+]
+
+[stage.tips]
+tr = [
+  "Araştırma yöntemleri ve biyoistatistik derslerini ilk yarıyılda almaya çalışın; tez konusunu seçerken işe yarar.",
+  "Seminer konusunu tez fikrinize yakın seçin. İyi bir seminer, tezin giriş bölümünün taslağıdır.",
+  "Okuduğunuz makaleleri baştan bir kaynak yöneticisinde toplayın.",
+]
+en = [
+  "Try to take research methods and biostatistics in the first semester; they help when you choose a topic.",
+  "Pick a seminar subject close to your thesis idea. A good seminar is a draft of the thesis introduction.",
+  "Keep the papers you read in a reference manager from the beginning.",
+]
+
+[[stage]]
+id = "danisman-ve-konu"
+id_en = "supervisor-and-topic"
+when = { tr = "1. ve 2. yarıyıl sonu", en = "End of semesters 1 and 2" }
+title = { tr = "Danışman ve tez konusu", en = "Supervisor and thesis topic" }
+text = { tr = "Danışman ilk yarıyılın, tez konusu ikinci yarıyılın sonuna kadar belirlenir. İkisi de enstitü yönetim kurulunun onayıyla kesinleşir.", en = "The supervisor is settled by the end of the first semester and the topic by the end of the second. Both become final with the approval of the institute's board." }
+
+[stage.facts]
+tr = [
+  "Anabilim dalı, her öğrenci için bir tez danışmanını en geç birinci yarıyılın sonuna kadar enstitüye önerir.",
+  "Öğrencinin danışmanıyla birlikte belirlediği tez konusu en geç ikinci yarıyılın sonuna kadar önerilir.",
+  "Tezin niteliği gerektirirse ikinci bir danışman atanabilir; ikinci danışman üniversite dışından, en az doktora derecesine sahip biri olabilir.",
+]
+en = [
+  "The department proposes a thesis supervisor for each student to the institute by the end of the first semester.",
+  "The topic, chosen by the student together with the supervisor, is proposed by the end of the second semester.",
+  "A second supervisor may be appointed when the thesis calls for it; this may be someone from outside the university who holds at least a doctorate.",
+]
+
+[stage.tips]
+tr = [
+  "Danışmanla ilk görüşmeye [bir sayfalık araştırma planıyla](page:plan) gidin.",
+  "Konuyu dört yarıyılda bitecek büyüklükte tutun: tek bir soru, tek bir birincil sonlanım.",
+  "Veriye nasıl ulaşacağınızı konuyu önermeden önce netleştirin. Ulaşılamayan veri, yüksek lisans tezlerinin en sık tıkandığı yerdir.",
+]
+en = [
+  "Take a [one-page research plan](page:plan) to your first meeting with the supervisor.",
+  "Keep the topic to a size that fits four semesters: one question, one primary endpoint.",
+  "Settle how you will get the data before you propose the topic. Data that cannot be reached is where master's theses most often stall.",
+]
+
+[[stage]]
+id = "tez-calismasi"
+id_en = "thesis-work"
+when = { tr = "3.-4. yarıyıl", en = "Semesters 3-4" }
+title = { tr = "Tez çalışması", en = "Thesis work" }
+text = { tr = "Dersler bittikten sonra kalan süre tezindir. Programın süresi dört yarıyıldır ve en çok altı yarıyılda tamamlanır.", en = "Once the courses are done, the remaining time belongs to the thesis. The programme lasts four semesters and must be completed within six." }
+
+[stage.facts]
+tr = [
+  "Programın süresi, bilimsel hazırlıkta geçen süre hariç dört yarıyıldır; program en çok altı yarıyılda tamamlanır.",
+  "Azami süre içinde tez çalışmasında başarısız olan ya da tez savunmasına girmeyen öğrencinin ilişiği kesilir.",
+]
+en = [
+  "The programme lasts four semesters, not counting any preparatory period, and must be completed within six.",
+  "A student who fails the thesis or does not take the defence within the maximum period is dismissed.",
+]
+
+[stage.tips]
+tr = [
+  "Etik kurul başvurusunu konu kesinleşir kesinleşmez yapın; onay gelmeden veri toplanamaz. Yol için [başvuru yolu bulucuya](page:route) bakın.",
+  "Örneklem büyüklüğünü ve analiz planını veri toplamadan önce yazın.",
+  "Danışmanınızla düzenli görüşün ve her görüşmeden sonra kararları yazıya dökün.",
+]
+en = [
+  "Apply to the ethics committee as soon as the topic is final; no data can be collected before approval. See the [application route finder](page:route).",
+  "Write down the sample size and the analysis plan before you collect data.",
+  "Meet your supervisor regularly and put the decisions in writing after each meeting.",
+]
+
+[[stage]]
+id = "yazim"
+id_en = "writing"
+when = { tr = "4. yarıyıl", en = "Semester 4" }
+title = { tr = "Tezin yazımı ve teslimi", en = "Writing and submitting the thesis" }
+text = { tr = "Tez, senatonun belirlediği yazım kurallarına göre yazılır ve danışmanın savunulabilir olduğu görüşüyle enstitüye teslim edilir.", en = "The thesis is written to the rules set by the senate and submitted to the institute with the supervisor's opinion that it can be defended." }
+
+[stage.facts]
+tr = [
+  "Öğrenci, sonuçlarını senatonun belirlediği yazım kurallarına uygun biçimde yazmak ve tezini jüri önünde sözlü olarak savunmak zorundadır.",
+  "Savunmadan önce enstitü, tez için intihal yazılım programı raporu alır ve raporu danışmana ve jüri üyelerine gönderir.",
+]
+en = [
+  "The student must write up the results in line with the rules set by the senate and defend the thesis orally before a jury.",
+  "Before the defence the institute obtains a plagiarism software report on the thesis and sends it to the supervisor and the jury.",
+]
+
+[stage.tips]
+tr = [
+  "Enstitünün tez yazım kılavuzunu ve şablonunu yazmaya başlamadan indirin.",
+  "Yöntem bölümünü çalışma sürerken yazın; en kolay o zaman yazılır.",
+  "Çalışma türünüze uyan [raporlama kılavuzunu](page:reporting) denetim listesi olarak kullanın.",
+]
+en = [
+  "Download the institute's thesis guide and template before you start writing.",
+  "Write the methods section while the study is running; that is when it is easiest.",
+  "Use the [reporting guideline](page:reporting) for your study type as a checklist.",
+]
+
+[[stage]]
+id = "savunma"
+id_en = "defence"
+when = { tr = "4. yarıyıl, en geç 6.", en = "Semester 4, no later than 6" }
+title = { tr = "Savunma ve mezuniyet", en = "Defence and graduation" }
+text = { tr = "Tez, üç ya da beş kişilik bir jüri önünde savunulur. Jüri kabul, ret ya da düzeltme kararı verir.", en = "The thesis is defended before a jury of three or five. The jury accepts it, rejects it or asks for corrections." }
+
+[stage.facts]
+tr = [
+  "Jüri, biri danışman ve en az biri başka bir yükseköğretim kurumundan olmak üzere üç ya da beş öğretim üyesinden oluşur. Jüri üç kişiyse ikinci danışman üye olamaz.",
+  "Jüri, tezin kendisine teslim edildiği tarihten sonra en geç bir ay içinde toplanır. Savunma, sunum ve soru-yanıt bölümünden oluşur ve dinleyicilere açıktır.",
+  "Karar salt çoğunlukla verilir ve üç gün içinde enstitüye bildirilir.",
+  "Düzeltme kararında öğrenci en geç üç ay içinde tezini aynı jüri önünde yeniden savunur.",
+  "Tezi reddedilen ya da düzeltmeden sonra başarısız bulunan öğrencinin ilişiği kesilir. Koşullarını sağlayan öğrenciye, isterse tezsiz yüksek lisans diploması verilir.",
+  "Başarılı olan öğrenci, tezin ciltlenmiş en az üç kopyasını savunmadan sonraki bir ay içinde teslim eder; bu süre en çok bir ay uzatılabilir.",
+]
+en = [
+  "The jury has three or five faculty members, one of them the supervisor and at least one from another institution. A second supervisor cannot sit on a jury of three.",
+  "The jury meets within one month of receiving the thesis. The defence is a presentation followed by questions and is open to listeners.",
+  "The decision is taken by simple majority and reported to the institute within three days.",
+  "When corrections are required, the student defends the thesis again before the same jury within three months.",
+  "A student whose thesis is rejected, or who fails after corrections, is dismissed. A non-thesis master's diploma is awarded on request to a student who meets its requirements.",
+  "A successful student hands in at least three bound copies within one month of the defence; this period may be extended by one month at most.",
+]
+
+[stage.tips]
+tr = [
+  "Savunma tarihini jüri üyelerinin takvimine göre erkenden planlayın; azami süreye yaslanmayın.",
+  "Sunumu soruya, yönteme ve ana bulguya ayırın. Jürinin en çok sorduğu konu yöntemdir.",
+  "Tezden çıkacak makaleyi savunmadan önce taslak haline getirin.",
+]
+en = [
+  "Plan the defence date early around the jury members' calendars; do not lean on the maximum period.",
+  "Give the presentation to the question, the method and the main finding. Juries ask most about the method.",
+  "Draft the paper from the thesis before the defence.",
+]
+
+[clinical]
+title = { tr = "Teziniz bir klinik araştırma ise", en = "If your thesis is a clinical study" }
+intro = { tr = "Dört yarıyıl kısa bir süredir. Aşağıdaki adımları takvime baştan yerleştirin.", en = "Four semesters is a short time. Put these steps on the timeline from the start." }
+
+[clinical.items]
+tr = [
+  "Araştırmanın türünü ve başvurulacak kurulu belirleyin: [başvuru yolu bulucu](page:route).",
+  "Örneklem büyüklüğünü hesaplayın ve gerekçesini yazın: [hesaplayıcı](page:samplesize).",
+  "Etik kurul dosyasını hazırlayın ve başvurun; kurulun toplantı takvimini öğrenin: [etik kurul rehberi](page:ethics).",
+  "Onay geldikten sonra veri toplamaya başlayın; onaydan önce araştırma verisi toplanmaz.",
+  "Analizi, veri toplanmadan önce yazdığınız plana göre yapın: [test seçici](page:stattest).",
+  "Tezi ve makaleyi çalışma türüne uyan raporlama kılavuzuna göre yazın: [raporlama kılavuzu bulucu](page:reporting).",
+]
+en = [
+  "Settle the type of study and the committee to apply to: [application route finder](page:route).",
+  "Calculate the sample size and write down its justification: [calculator](page:samplesize).",
+  "Prepare the ethics dossier and apply; find out the committee's meeting dates: [ethics committee guide](page:ethics).",
+  "Start collecting data once approval has arrived; no study data are collected before it.",
+  "Run the analysis according to the plan you wrote before data collection: [test chooser](page:stattest).",
+  "Write the thesis and the paper to the reporting guideline for your study type: [reporting guideline finder](page:reporting).",
+]
+
+[source]
+title = { tr = "Dayanak", en = "Sources" }
+text = { tr = "Bu sayfadaki süre ve sayılar, 20 Nisan 2016 tarihli ve 29690 sayılı Resmî Gazete'de yayımlanan Lisansüstü Eğitim ve Öğretim Yönetmeliği'nin tezli yüksek lisans programına ilişkin hükümlerine (5-10. maddeler) dayanır. Güncel metin için [Mevzuat Bilgi Sistemi](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5) sayfasına, kendi kurallarınız için enstitünüzün yönetmeliğine bakın. Yönetmelikler değişebilir; bu sayfa hukuki dayanak olarak kullanılmamalıdır. Doktora için [doktora yolu](page:journey) sayfasına bakın.", en = "The time limits and figures on this page rest on the provisions on the master's degree with thesis (articles 5-10) of the Regulation on Graduate Education published in the Official Gazette of 20 April 2016, no. 29690. For the current text see the [Legislation Information System](https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=21510&MevzuatTur=7&MevzuatTertip=5); for your own rules see your institute's regulation. Regulations change; this page should not be used as a legal basis. For the doctorate see the [PhD journey](page:journey)." }

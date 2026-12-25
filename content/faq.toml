@@ -1,0 +1,161 @@
+# Sık sorulan sorular. Her yanıt kısa tutulur ve ayrıntının bulunduğu sayfaya bağlanır.
+# Yeni soru eklemek için bir [[item]] bloğu kopyalayın. "id" ve "id_en" sorunun adresidir (…/sss/#kayit);
+# yayımlandıktan sonra değiştirmeyin, başka sayfalardaki bağlantılar bozulur.
+
+[meta]
+title = { tr = "Sık sorulan sorular", en = "Frequently asked questions" }
+description = { tr = "Klinik araştırmaya başlayanların en sık sorduğu sorular: etik kurul, örneklem büyüklüğü, raporlama, yazarlık, lisansüstü süreler. Kısa yanıtlar ve ilgili sayfalar.", en = "The questions people new to clinical research ask most: ethics committees, sample size, reporting, authorship, graduate timelines. Short answers and where to read more." }
+
+[head]
+eyebrow = { tr = "Sık sorulan sorular", en = "Frequently asked questions" }
+title = { tr = "Kısa yanıtlar", en = "Short answers" }
+lead = { tr = "Her yanıt birkaç cümledir ve ayrıntının bulunduğu sayfaya bağlanır. Aradığınızı bulamazsanız sorunuzu Katkı sayfasından iletin.", en = "Each answer is a few sentences and links to the page with the detail. If you cannot find what you need, send your question through the Contribute page." }
+
+[labels]
+meta = { tr = "{n} soru · {k} başlık", en = "{n} questions · {k} topics" }
+search = { tr = "Sorularda ara", en = "Search the questions" }
+filter = { tr = "Başlığa göre süz", en = "Filter by topic" }
+all = { tr = "Tümü", en = "All" }
+count = { tr = "{n} soru", en = "{n} questions" }
+count_one = { tr = "1 soru", en = "1 question" }
+empty = { tr = "Aramanıza uyan soru yok.", en = "No question matches your search." }
+footnote = { tr = "Buradaki yanıtlar genel bilgidir; tıbbi ya da hukuki tavsiye yerine geçmez. Eksik ya da yanlış bir şey görürseniz [bildirin](page:contribute).", en = "The answers here are general information and replace neither medical nor legal advice. If something is missing or wrong, [tell us](page:contribute)." }
+
+[groups.ethics]
+short = { tr = "Etik kurul", en = "Ethics committee" }
+title = { tr = "Etik kurul ve izinler", en = "Ethics committee and permissions" }
+
+[groups.methods]
+short = { tr = "Yöntem", en = "Methods" }
+title = { tr = "Tasarım ve yöntem", en = "Design and methods" }
+
+[groups.publishing]
+short = { tr = "Yayın", en = "Publishing" }
+title = { tr = "Yazım ve yayın", en = "Writing and publishing" }
+
+[groups.study]
+short = { tr = "Lisansüstü", en = "Graduate study" }
+title = { tr = "Lisansüstü eğitim", en = "Graduate study" }
+
+[groups.site]
+short = { tr = "Site", en = "This site" }
+title = { tr = "Site hakkında", en = "About this site" }
+
+[[item]]
+id = "etik-onay-gerekir-mi"
+id_en = "ethics-approval-needed"
+group = "ethics"
+q = { tr = "Her araştırma için etik kurul onayı gerekir mi?", en = "Does every study need ethics committee approval?" }
+a = { tr = "İnsanlarla ya da insanlara ait veri ve örneklerle yapılan araştırmalar için evet. Hangi kurula başvurulacağı araştırmanın türüne göre değişir; [başvuru yolu bulucu](page:route) birkaç soruyla yolunuzu gösterir.", en = "For research on people, or on data and samples from people, yes. Which committee depends on the type of study; the [application route finder](page:route) shows your route in a few questions." }
+
+[[item]]
+id = "dosya-taramasi"
+id_en = "records-review"
+group = "ethics"
+q = { tr = "Geriye dönük dosya taraması için de onay gerekir mi?", en = "Is approval needed for a retrospective review of records too?" }
+a = { tr = "Evet. Dosya ve arşiv taramaları girişimsel olmayan araştırma sayılır ve kurumunuzun bu araştırmalara bakan etik kuruluna başvurulur. Koşulları kurulun kendi yönergesi belirler; ayrıntı için [etik kurul rehberine](page:ethics) bakın.", en = "Yes. Reviews of files and archives count as non-interventional research and go to your institution's ethics committee for such studies. The committee's own directive sets the conditions; see the [ethics committee guide](page:ethics)." }
+
+[[item]]
+id = "onay-sonradan"
+id_en = "approval-afterwards"
+group = "ethics"
+q = { tr = "Onay, çalışma başladıktan sonra alınabilir mi?", en = "Can approval be obtained after the study has started?" }
+a = { tr = "Onay, araştırma başlamadan önce alınır. Kurullar başlamış ya da bitmiş bir çalışmaya genellikle geriye dönük onay vermez; dergiler de onayın tarihini ve sayısını ister. Veri toplamaya başlamadan başvurun.", en = "Approval comes before the study starts. Committees do not usually approve a study that has already begun or finished, and journals ask for the date and number of the approval. Apply before you collect data." }
+
+[[item]]
+id = "titck-izni"
+id_en = "agency-authorisation"
+group = "ethics"
+q = { tr = "Etik kurul onayı ile TİTCK izni aynı şey mi?", en = "Are ethics approval and TİTCK authorisation the same thing?" }
+a = { tr = "Hayır. İlaç, biyolojik ürün ve tıbbi cihazla yapılan klinik araştırmalarda etik kurul onayına ek olarak Türkiye İlaç ve Tıbbi Cihaz Kurumunun izni de gerekir. Hangi çalışmaların bu kapsama girdiği [etik kurul rehberindeki](page:ethics) çizelgede yer alır.", en = "No. Clinical trials of medicines, biological products and medical devices need the authorisation of the Turkish Medicines and Medical Devices Agency in addition to ethics approval. The table in the [ethics committee guide](page:ethics) shows which studies fall under this." }
+
+[[item]]
+id = "kac-katilimci"
+id_en = "how-many-participants"
+group = "methods"
+q = { tr = "Çalışmama kaç katılımcı almalıyım?", en = "How many participants should my study include?" }
+a = { tr = "Sayı; saptamak istediğiniz farka, ölçümün değişkenliğine, alfa ve güç değerlerine bağlıdır. En sık dört durum için [örneklem büyüklüğü hesaplayıcıyı](page:samplesize) kullanabilirsiniz. Protokole girecek hesabı bir biyoistatistik uzmanıyla doğrulayın.", en = "The number depends on the difference you want to detect, the variability of the measurement, and on alpha and power. For the four most common situations you can use the [sample size calculator](page:samplesize). Check the calculation that goes into the protocol with a biostatistician." }
+
+[[item]]
+id = "hangi-test"
+id_en = "which-test"
+group = "methods"
+q = { tr = "Verim için hangi istatistiksel testi kullanmalıyım?", en = "Which statistical test should I use for my data?" }
+a = { tr = "Test, sonuç değişkeninin türüne ve karşılaştırmanın yapısına göre seçilir ve veri toplanmadan önce analiz planına yazılır. [Test seçici](page:stattest) en sık kullanılan testi gösterir.", en = "The test follows from the type of outcome and the structure of the comparison, and is written into the analysis plan before data are collected. The [test chooser](page:stattest) shows the test most often used." }
+
+[[item]]
+id = "kayit"
+id_en = "registration"
+group = "methods"
+q = { tr = "Klinik araştırmamı bir kayıt sistemine kaydettirmem gerekir mi?", en = "Do I have to register my clinical trial?" }
+a = { tr = "Uluslararası Tıp Dergisi Editörleri Komitesi (ICMJE) önerilerini izleyen dergiler, girişimsel klinik araştırmaların ilk katılımcı alınmadan önce herkese açık bir kayıt sistemine kaydedilmesini yayın koşulu sayar. Kayıt sistemleri [Kaynaklar](page:resources) sayfasındadır.", en = "Journals that follow the recommendations of the International Committee of Medical Journal Editors (ICMJE) make registration in a public registry, before the first participant is enrolled, a condition of publication for interventional clinical trials. The registries are on the [Resources](page:resources) page." }
+
+[[item]]
+id = "nereden-baslamali"
+id_en = "where-to-start"
+group = "methods"
+q = { tr = "Bir araştırma fikrim var. Nereden başlamalıyım?", en = "I have a research idea. Where do I start?" }
+a = { tr = "Fikri tek cümlelik bir soruya çevirin ve [bir sayfalık araştırma planını](page:plan) doldurun. Ardından [araştırmacı rehberindeki](page:guide) on iki adımı izleyin.", en = "Turn the idea into a one-sentence question and fill in the [one-page research plan](page:plan). Then follow the twelve steps in the [researcher's guide](page:guide)." }
+
+[[item]]
+id = "raporlama-kilavuzu"
+id_en = "reporting-guideline"
+group = "publishing"
+q = { tr = "Makalemi hangi raporlama kılavuzuna göre yazmalıyım?", en = "Which reporting guideline should I write my paper to?" }
+a = { tr = "Kılavuz çalışmanın türüne göre seçilir: randomize deneme için CONSORT, gözlemsel çalışma için STROBE, sistematik derleme için PRISMA. Diğerleri için [raporlama kılavuzu bulucuya](page:reporting) bakın.", en = "The guideline follows from the type of study: CONSORT for a randomised trial, STROBE for an observational study, PRISMA for a systematic review. For the others see the [reporting guideline finder](page:reporting)." }
+
+[[item]]
+id = "yazarlik"
+id_en = "authorship"
+group = "publishing"
+q = { tr = "Makalede kimler yazar olur?", en = "Who qualifies as an author of a paper?" }
+a = { tr = "ICMJE önerilerine göre yazarlık için dört ölçütün hepsi gerekir: çalışmanın tasarımına ya da verinin toplanmasına, analizine veya yorumuna önemli katkı; metnin yazımına ya da eleştirel gözden geçirilmesine katkı; son halin onaylanması; çalışmanın bütününden sorumlu olmayı kabul etmek. Bu ölçütleri karşılamayan katkılar teşekkür bölümünde anılır.", en = "The ICMJE recommendations require all four criteria: a substantial contribution to the design of the work or to the acquisition, analysis or interpretation of data; drafting the text or revising it critically; approval of the final version; and agreement to be accountable for the whole work. Contributions that do not meet these are acknowledged instead." }
+
+[[item]]
+id = "yagmaci-dergi"
+id_en = "predatory-journals"
+group = "publishing"
+q = { tr = "Bir derginin güvenilir olup olmadığını nasıl anlarım?", en = "How can I tell whether a journal is trustworthy?" }
+a = { tr = "Makale göndermeden önce derginin yayıncısına, yayın kuruluna, hakem sürecine, ücretlerine ve tarandığı dizinlere bakın. Think. Check. Submit. denetim listesi bu soruları sırayla sorar; bağlantısı [Kaynaklar](page:resources) sayfasındadır. Yazardan ücret alıp gerçek bir hakem değerlendirmesi yapmayan dergilere [yağmacı dergi](term:yagmaci-dergi) denir.", en = "Before you submit, look at the journal's publisher, editorial board, peer review, fees and the indexes that list it. The Think. Check. Submit. checklist asks these questions in order; the link is on the [Resources](page:resources) page. Journals that charge authors but run no real peer review are called [predatory journals](term:yagmaci-dergi)." }
+
+[[item]]
+id = "doktora-suresi"
+id_en = "doctorate-length"
+group = "study"
+q = { tr = "Doktora ne kadar sürer?", en = "How long does a doctorate take?" }
+a = { tr = "Çerçeve yönetmeliğe göre tezli yüksek lisans derecesiyle başlayanlar için süre sekiz yarıyıl, azami süre on iki yarıyıldır. Aşamalar ve süreler [doktora yolu](page:journey) sayfasındadır; bağlayıcı olan enstitünüzün yönetmeliğidir.", en = "Under the framework regulation, students who start with a master's degree with thesis have eight semesters, and twelve at most. The stages and time limits are on the [PhD journey](page:journey) page; what binds you is your institute's regulation." }
+
+[[item]]
+id = "yuksek-lisans-suresi"
+id_en = "masters-length"
+group = "study"
+q = { tr = "Tezli yüksek lisans ne kadar sürer?", en = "How long does a master's with thesis take?" }
+a = { tr = "Çerçeve yönetmeliğe göre süre dört yarıyıldır ve program en çok altı yarıyılda tamamlanır. Ayrıntı için [yüksek lisans yolu](page:masters) sayfasına bakın.", en = "Under the framework regulation the programme lasts four semesters and must be completed within six. See the [master's journey](page:masters) page for the detail." }
+
+[[item]]
+id = "yeterlilik"
+id_en = "competencies"
+group = "study"
+q = { tr = "Klinik araştırmada hangi alanlarda kendimi geliştirmeliyim?", en = "In which areas of clinical research should I develop myself?" }
+a = { tr = "Klinik araştırmacıdan beklenen yeterlilikler uluslararası bir çerçevede sekiz alanda toplanır. [Yeterlilik haritasında](page:competency) her alandaki düzeyinizi işaretleyip gelişim planınızı çıkarabilirsiniz.", en = "An international framework groups the competencies expected of a clinical researcher into eight domains. On the [competency map](page:competency) you can mark your level in each and draw up a development plan." }
+
+[[item]]
+id = "site-nedir"
+id_en = "what-is-this-site"
+group = "site"
+q = { tr = "{name} nedir, kimin sitesidir?", en = "What is {name}, and whose site is it?" }
+a = { tr = "{name}, klinik araştırma öğrenen ve yapan herkes için hazırlanan bağımsız bir öğrenci girişimidir. Bir derneğin, üniversitenin ya da şirketin resmî sitesi değildir. Ayrıntı [Hakkında](page:about) sayfasındadır.", en = "{name} is an independent student initiative for everyone learning and doing clinical research. It is not the official site of any association, university or company. See [About](page:about) for more." }
+
+[[item]]
+id = "kisisel-veri"
+id_en = "personal-data"
+group = "site"
+q = { tr = "Site benimle ilgili veri topluyor mu?", en = "Does the site collect data about me?" }
+a = { tr = "Hayır. Sitede çerez ve izleme yoktur. Araçlara ve yeterlilik haritasına yazdıklarınız yalnızca kendi tarayıcınızda saklanır; sunucuya gönderilmez.", en = "No. The site has no cookies and no tracking. What you enter in the tools and the competency map is kept only in your own browser and is not sent to a server." }
+
+[[item]]
+id = "hata-bildirimi"
+id_en = "reporting-a-mistake"
+group = "site"
+q = { tr = "Bir hata buldum ya da bir kaynak önermek istiyorum. Ne yapmalıyım?", en = "I found a mistake, or want to suggest a resource. What should I do?" }
+a = { tr = "[Katkı](page:contribute) sayfasında nasıl bildireceğiniz yazılıdır. Düzeltmeler ve öneriler sitenin en değerli girdisidir.", en = "The [Contribute](page:contribute) page explains how. Corrections and suggestions are the site's most valuable input." }

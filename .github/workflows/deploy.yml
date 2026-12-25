@@ -21,7 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      # Kurulum gerekmez: ubuntu-latest üzerindeki Python (3.12+) yeterlidir.
+      # Kurulum gerekmez: ubuntu-latest üzerindeki Python (3.12+) ve Node yeterlidir.
+      # Hesap çekirdeği başvuru değerleriyle karşılaştırılır; biri tutmazsa site yayımlanmaz.
+      - name: Örneklem büyüklüğü hesabını sına
+        run: |
+          node --version
+          node tools/test_calc.mjs
       - name: Siteyi üret (içerik ve iç bağlantı denetimi dahil)
         run: |
           python3 --version

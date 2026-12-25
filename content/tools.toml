@@ -1,0 +1,829 @@
+# Araçlar bölümü: araçların ortak sayfası ve her aracın metinleri.
+# Araçlar tarayıcıda çalışır; hesaplar src/assets/js/calc.js, arayüz src/assets/js/tools.js içindedir.
+# Bir aracın adını ya da açıklamasını buradan değiştirebilirsiniz; hesap yöntemini değiştirirseniz
+# tools/test_calc.mjs sınamasını da çalıştırın.
+
+notice = { tr = "Araçlar tarayıcınızda çalışır; girdiğiniz hiçbir bilgi bir sunucuya gönderilmez. Sonuçlar yol göstericidir. Protokole girecek her hesabı bir biyoistatistik uzmanıyla, her başvuru kararını kurul sekreterliğiyle doğrulayın.", en = "The tools run in your browser; nothing you enter is sent to a server. The results are a guide. Check every calculation that goes into a protocol with a biostatistician, and every decision about an application with the committee's secretariat." }
+
+[meta]
+title = { tr = "Araştırmacı araçları", en = "Researcher tools" }
+description = { tr = "Araştırma planlarken kullanılacak araçlar: örneklem büyüklüğü hesaplayıcı, başvuru yolu bulucu, raporlama kılavuzu bulucu, istatistiksel test seçici, araştırma planı ve başvuru denetim listesi.", en = "Tools for planning a study: sample size calculator, application route finder, reporting guideline finder, statistical test chooser, research plan and application checklist." }
+
+[head]
+eyebrow = { tr = "Araçlar", en = "Tools" }
+title = { tr = "Planlarken elinizin altında", en = "At hand while you plan" }
+lead = { tr = "Bir araştırmayı tasarlarken en sık sorulan sorulara hızlı ve kaynağı belli yanıtlar: kaç katılımcı gerekir, hangi kurula başvurulur, hangi test ve hangi raporlama kılavuzu seçilir.", en = "Quick, sourced answers to the questions that come up most often when designing a study: how many participants, which committee, which test and which reporting guideline." }
+
+[hub]
+open = { tr = "Aracı aç", en = "Open the tool" }
+related_title = { tr = "Araçların dayandığı sayfalar", en = "The pages behind the tools" }
+related_intro = { tr = "Her araç, sitedeki bir rehberin kısa yoludur. Ayrıntı için rehberlere bakın.", en = "Each tool is a shortcut into one of the guides on this site. See the guides for the detail." }
+
+[[hub.tool]]
+page = "samplesize"
+kind = { tr = "Hesaplayıcı", en = "Calculator" }
+title = { tr = "Örneklem büyüklüğü", en = "Sample size" }
+text = { tr = "İki ortalama, eşleştirilmiş ölçüm, iki oran ya da tek bir oranın kestirimi için gereken katılımcı sayısı. Protokole yazılacak cümleyi de hazırlar.", en = "Participants needed to compare two means, paired measurements or two proportions, or to estimate a single proportion. It also drafts the sentence for the protocol." }
+
+[[hub.tool]]
+page = "route"
+kind = { tr = "Yol bulucu", en = "Route finder" }
+title = { tr = "Başvuru yolu bulucu", en = "Application route finder" }
+text = { tr = "Birkaç soruyla araştırmanızın türünü belirler; hangi kurula başvurulacağını ve dayanağını gösterir.", en = "A few questions settle what kind of study you have, then show which committee to apply to and on what basis." }
+
+[[hub.tool]]
+page = "reporting"
+kind = { tr = "Bulucu", en = "Finder" }
+title = { tr = "Raporlama kılavuzu bulucu", en = "Reporting guideline finder" }
+text = { tr = "Çalışma türünüze uyan raporlama kılavuzu: CONSORT, STROBE, PRISMA ve EQUATOR ağının en çok kullanılan diğer kılavuzları.", en = "The reporting guideline that fits your study type: CONSORT, STROBE, PRISMA and the other guidelines most used in the EQUATOR network." }
+
+[[hub.tool]]
+page = "stattest"
+kind = { tr = "Seçici", en = "Chooser" }
+title = { tr = "İstatistiksel test seçici", en = "Statistical test chooser" }
+text = { tr = "Sonuç değişkeninin türüne ve karşılaştırmanın yapısına göre en sık kullanılan testi gösterir.", en = "Shows the test most often used for your type of outcome and the structure of your comparison." }
+
+[[hub.tool]]
+page = "plan"
+kind = { tr = "Şablon", en = "Template" }
+title = { tr = "Bir sayfalık araştırma planı", en = "One-page research plan" }
+text = { tr = "Araştırma sorusundan takvime on dört başlık. Doldurun, yazdırın, danışmanınızla görüşmeye götürün.", en = "Fourteen headings from the research question to the timeline. Fill it in, print it and take it to your supervisor." }
+
+[[hub.tool]]
+page = "checklist"
+kind = { tr = "Liste", en = "Checklist" }
+title = { tr = "Başvuru denetim listesi", en = "Application checklist" }
+text = { tr = "Etik kurul dosyasında bulunması gerekenler ve göndermeden önceki son denetim. İşaretledikleriniz tarayıcınızda saklanır.", en = "What an ethics committee dossier should contain and the final check before you send it. Your ticks are kept in your browser." }
+
+[[hub.tool]]
+page = "competency"
+kind = { tr = "Öz değerlendirme", en = "Self-assessment" }
+title = { tr = "Yeterlilik haritası", en = "Competency map" }
+text = { tr = "Klinik araştırma yeterliliklerinin sekiz alanında kendinizi değerlendirin, hedef koyun ve gelişim planınızı yazdırın.", en = "Rate yourself in the eight domains of clinical research competency, set targets and print your development plan." }
+
+[[hub.related]]
+page = "guide"
+title = { tr = "Araştırmacı rehberi", en = "Researcher's guide" }
+text = { tr = "Sorudan yayına on iki adım.", en = "Twelve steps from question to publication." }
+
+[[hub.related]]
+page = "ethics"
+title = { tr = "Etik kurul", en = "Ethics committee" }
+text = { tr = "Başvuru yolları, dosya ve süreç.", en = "Routes, dossier and process." }
+
+[[hub.related]]
+page = "glossary"
+title = { tr = "Sözlük", en = "Glossary" }
+text = { tr = "Araçlarda geçen terimler.", en = "The terms used in the tools." }
+
+# ---------------------------------------------------------------- örneklem büyüklüğü
+
+[samplesize.meta]
+title = { tr = "Örneklem büyüklüğü hesaplayıcı", en = "Sample size calculator" }
+description = { tr = "İki ortalama, eşleştirilmiş ölçüm, iki oran ve tek oran kestirimi için örneklem büyüklüğü. Hesap tarayıcınızda yapılır, yöntem ve kaynaklar sayfadadır.", en = "Sample size for two means, paired measurements, two proportions and estimating one proportion. The calculation runs in your browser; the method and sources are on the page." }
+
+[samplesize.head]
+eyebrow = { tr = "Araçlar · Hesaplayıcı", en = "Tools · Calculator" }
+title = { tr = "Kaç katılımcı gerekir", en = "How many participants do you need" }
+lead = { tr = "En sık karşılaşılan dört durum için gereken en küçük örneklem büyüklüğü. Sonuçla birlikte hesabın nasıl yapıldığını ve protokole yazılabilecek cümleyi de verir.", en = "The smallest sample size for the four most common situations. Along with the result it shows how the figure was reached and a sentence you can put in the protocol." }
+
+[samplesize.form]
+legend = { tr = "Ne yapmak istiyorsunuz", en = "What do you want to do" }
+inputs = { tr = "Girdiler", en = "Inputs" }
+result = { tr = "Sonuç", en = "Result" }
+noscript = { tr = "Hesaplayıcı JavaScript ile çalışır. Tarayıcınızda kapalıysa hesap yapılamaz; yöntem ve formüller aşağıdadır.", en = "The calculator needs JavaScript. With it switched off no calculation can be made; the method and formulas are below." }
+alpha = { tr = "Anlamlılık düzeyi (alfa)", en = "Significance level (alpha)" }
+alpha_hint = { tr = "Çoğu çalışmada 0,05", en = "0.05 in most studies" }
+power = { tr = "Güç (1 - beta)", en = "Power (1 - beta)" }
+power_hint = { tr = "Çoğu çalışmada 0,80 ya da 0,90", en = "0.80 or 0.90 in most studies" }
+sides = { tr = "Sınamanın yönü", en = "Direction of the test" }
+two_sided = { tr = "İki yönlü", en = "Two-sided" }
+one_sided = { tr = "Tek yönlü", en = "One-sided" }
+ratio = { tr = "Grupların oranı (n2 / n1)", en = "Allocation ratio (n2 / n1)" }
+ratio_hint = { tr = "Eşit gruplar için 1", en = "1 for equal groups" }
+loss = { tr = "Beklenen kayıp (%)", en = "Expected loss (%)" }
+loss_hint = { tr = "Çalışmayı tamamlayamayacağını öngördüğünüz katılımcı yüzdesi", en = "Percentage of participants you expect not to complete the study" }
+delta = { tr = "Saptamak istediğiniz fark", en = "Difference you want to detect" }
+delta_hint = { tr = "Klinik açıdan önemli en küçük fark, ölçümün kendi biriminde", en = "The smallest clinically important difference, in the units of the measurement" }
+sd = { tr = "Standart sapma", en = "Standard deviation" }
+sd_hint = { tr = "Önceki çalışmalardan ya da pilot veriden", en = "From earlier studies or pilot data" }
+delta_paired = { tr = "Saptamak istediğiniz ortalama değişim", en = "Mean change you want to detect" }
+sd_paired = { tr = "Farkların standart sapması", en = "Standard deviation of the differences" }
+sd_paired_hint = { tr = "Tek tek ölçümlerin değil, kişi içi farkların standart sapması", en = "Of the within-person differences, not of the individual measurements" }
+p1 = { tr = "Birinci grupta beklenen oran (%)", en = "Expected proportion in group 1 (%)" }
+p2 = { tr = "İkinci grupta beklenen oran (%)", en = "Expected proportion in group 2 (%)" }
+p = { tr = "Beklenen oran (%)", en = "Expected proportion (%)" }
+p_hint = { tr = "Bilinmiyorsa 50 yazın; en büyük örneklemi verir", en = "Enter 50 if unknown; it gives the largest sample" }
+precision = { tr = "İstenen kesinlik (± yüzde puanı)", en = "Desired precision (± percentage points)" }
+precision_hint = { tr = "Güven aralığının yarı genişliği", en = "Half-width of the confidence interval" }
+conf = { tr = "Güven düzeyi (%)", en = "Confidence level (%)" }
+population = { tr = "Evren büyüklüğü (isteğe bağlı)", en = "Population size (optional)" }
+population_hint = { tr = "Evren küçük ve biliniyorsa yazın", en = "Enter it when the population is small and known" }
+
+[[samplesize.scenario]]
+id = "two"
+title = { tr = "İki bağımsız grubun ortalamasını karşılaştırmak", en = "Compare the means of two independent groups" }
+example = { tr = "Örnek: iki tedavi kolunda sistolik kan basıncı", en = "Example: systolic blood pressure in two treatment arms" }
+
+[[samplesize.scenario]]
+id = "paired"
+title = { tr = "Aynı kişilerde iki ölçümü karşılaştırmak", en = "Compare two measurements in the same people" }
+example = { tr = "Örnek: tedavi öncesi ve sonrası ağrı puanı", en = "Example: pain score before and after treatment" }
+
+[[samplesize.scenario]]
+id = "prop"
+title = { tr = "İki bağımsız grubun oranını karşılaştırmak", en = "Compare the proportions of two independent groups" }
+example = { tr = "Örnek: iki kolda iyileşme oranı", en = "Example: recovery rate in two arms" }
+
+[[samplesize.scenario]]
+id = "one"
+title = { tr = "Tek bir oranı belirli bir kesinlikle kestirmek", en = "Estimate a single proportion with a given precision" }
+example = { tr = "Örnek: bir hastalığın yaygınlığı", en = "Example: the prevalence of a condition" }
+
+# Betiğin kullandığı metinler. Küme parantezli adlar betik tarafından doldurulur; değiştirmeyin.
+[samplesize.js]
+kicker = { tr = "Gereken en küçük örneklem", en = "Smallest sample needed" }
+per_group = { tr = "grup başına", en = "per group" }
+group1 = { tr = "birinci grup", en = "group 1" }
+group2 = { tr = "ikinci grup", en = "group 2" }
+total = { tr = "toplam", en = "total" }
+participants = { tr = "katılımcı", en = "participants" }
+pairs = { tr = "katılımcı (çift)", en = "participants (pairs)" }
+with_loss = { tr = "%{loss} kayıp payıyla araştırmaya alınacak", en = "To enrol, allowing for {loss}% loss" }
+finite = { tr = "{N} kişilik evren için düzeltilmiş", en = "Corrected for a population of {N}" }
+effect = { tr = "Etki büyüklüğü (d)", en = "Effect size (d)" }
+achieved = { tr = "Bu örneklemle güç", en = "Power with this sample" }
+approx = { tr = "Normal yaklaşımın verdiği", en = "Normal approximation gives" }
+z_used = { tr = "Kullanılan z değerleri", en = "z values used" }
+sentence = { tr = "Protokole yazılabilecek cümle", en = "A sentence for the protocol" }
+copy = { tr = "Cümleyi kopyala", en = "Copy the sentence" }
+copied = { tr = "Kopyalandı", en = "Copied" }
+waiting = { tr = "Girdileri doldurun; sonuç burada görünür.", en = "Fill in the inputs; the result appears here." }
+side_two = { tr = "iki yönlü", en = "two-sided" }
+side_one = { tr = "tek yönlü", en = "one-sided" }
+sent_two = { tr = "İki grup arasında {delta} birimlik ortalama farkı (standart sapma {sd}; etki büyüklüğü d = {d}), {side} %{alpha} anlamlılık düzeyinde ve %{power} güçle bağımsız gruplarda t testiyle saptayabilmek için her grupta en az {n1} katılımcı (toplam {total}) gerekir.", en = "To detect a mean difference of {delta} units between two groups (standard deviation {sd}; effect size d = {d}) with an independent-samples t test at a {side} significance level of {alpha}% and {power}% power, at least {n1} participants per group ({total} in total) are needed." }
+sent_two_unequal = { tr = "İki grup arasında {delta} birimlik ortalama farkı (standart sapma {sd}; etki büyüklüğü d = {d}), {side} %{alpha} anlamlılık düzeyinde ve %{power} güçle bağımsız gruplarda t testiyle saptayabilmek için birinci grupta en az {n1}, ikinci grupta en az {n2} katılımcı (toplam {total}) gerekir.", en = "To detect a mean difference of {delta} units between two groups (standard deviation {sd}; effect size d = {d}) with an independent-samples t test at a {side} significance level of {alpha}% and {power}% power, at least {n1} participants in the first group and {n2} in the second ({total} in total) are needed." }
+sent_paired = { tr = "Eşleştirilmiş ölçümler arasında {delta} birimlik ortalama farkı (farkların standart sapması {sd}; etki büyüklüğü d = {d}), {side} %{alpha} anlamlılık düzeyinde ve %{power} güçle eşleştirilmiş t testiyle saptayabilmek için en az {n} katılımcı gerekir.", en = "To detect a mean difference of {delta} units between paired measurements (standard deviation of the differences {sd}; effect size d = {d}) with a paired t test at a {side} significance level of {alpha}% and {power}% power, at least {n} participants are needed." }
+sent_prop = { tr = "Olay oranının bir grupta %{p1}, diğer grupta %{p2} olacağı varsayımıyla, bu farkı {side} %{alpha} anlamlılık düzeyinde ve %{power} güçle saptayabilmek için her grupta en az {n1} katılımcı (toplam {total}) gerekir (normal yaklaşım, süreklilik düzeltmesi yapılmamıştır).", en = "Assuming an event rate of {p1}% in one group and {p2}% in the other, at least {n1} participants per group ({total} in total) are needed to detect this difference at a {side} significance level of {alpha}% and {power}% power (normal approximation, without continuity correction)." }
+sent_prop_unequal = { tr = "Olay oranının birinci grupta %{p1}, ikinci grupta %{p2} olacağı varsayımıyla, bu farkı {side} %{alpha} anlamlılık düzeyinde ve %{power} güçle saptayabilmek için birinci grupta en az {n1}, ikinci grupta en az {n2} katılımcı (toplam {total}) gerekir (normal yaklaşım, süreklilik düzeltmesi yapılmamıştır).", en = "Assuming an event rate of {p1}% in the first group and {p2}% in the second, at least {n1} participants in the first group and {n2} in the second ({total} in total) are needed to detect this difference at a {side} significance level of {alpha}% and {power}% power (normal approximation, without continuity correction)." }
+sent_one = { tr = "Beklenen oran %{p} alınarak, bu oranı %{conf} güven düzeyinde ±{d} yüzde puanı kesinlikle kestirebilmek için en az {n} katılımcı gerekir.", en = "Taking the expected proportion as {p}%, at least {n} participants are needed to estimate it to within ±{d} percentage points at a {conf}% confidence level." }
+sent_one_finite = { tr = "Beklenen oran %{p} alınarak, bu oranı %{conf} güven düzeyinde ±{d} yüzde puanı kesinlikle kestirebilmek için {N} kişilik evrende sonlu evren düzeltmesiyle en az {n} katılımcı gerekir.", en = "Taking the expected proportion as {p}%, at least {n} participants are needed to estimate it to within ±{d} percentage points at a {conf}% confidence level, after the finite population correction for a population of {N}." }
+sent_loss_groups = { tr = "%{loss} kayıp öngörülerek toplam {total} katılımcının araştırmaya alınması planlanmıştır.", en = "Allowing for {loss}% loss, the plan is to enrol {total} participants in total." }
+sent_loss_single = { tr = "%{loss} kayıp öngörülerek {n} katılımcının araştırmaya alınması planlanmıştır.", en = "Allowing for {loss}% loss, the plan is to enrol {n} participants." }
+err_number = { tr = "Bu alana bir sayı yazın.", en = "Enter a number in this field." }
+err_alpha = { tr = "Alfa 0,0001 ile 0,5 arasında olmalı.", en = "Alpha must be between 0.0001 and 0.5." }
+err_power = { tr = "Güç 0,5 ile 0,9999 arasında olmalı.", en = "Power must be between 0.5 and 0.9999." }
+err_ratio = { tr = "Oran 0,1 ile 10 arasında olmalı.", en = "The ratio must be between 0.1 and 10." }
+err_sd = { tr = "Standart sapma sıfırdan büyük olmalı.", en = "The standard deviation must be greater than zero." }
+err_delta = { tr = "Fark sıfır olamaz.", en = "The difference cannot be zero." }
+err_p1 = { tr = "Oran 0 ile 100 arasında olmalı (0 ve 100 hariç).", en = "The proportion must be between 0 and 100, exclusive." }
+err_p2 = { tr = "Oran 0 ile 100 arasında olmalı (0 ve 100 hariç).", en = "The proportion must be between 0 and 100, exclusive." }
+err_same = { tr = "İki oran birbirinden farklı olmalı.", en = "The two proportions must differ." }
+err_p = { tr = "Oran 0 ile 100 arasında olmalı (0 ve 100 hariç).", en = "The proportion must be between 0 and 100, exclusive." }
+err_d = { tr = "Kesinlik 0 ile 100 arasında olmalı.", en = "The precision must be between 0 and 100." }
+err_conf = { tr = "Güven düzeyi 50 ile 100 arasında olmalı.", en = "The confidence level must be between 50 and 100." }
+err_population = { tr = "Evren büyüklüğü en az 2 olmalı.", en = "The population size must be at least 2." }
+err_loss = { tr = "Kayıp 0 ile 100 arasında olmalı (100 hariç).", en = "The loss must be between 0 and 100 (100 excluded)." }
+err_large = { tr = "Sonuç bir milyonu aşıyor. Farkı ve standart sapmayı gözden geçirin.", en = "The result exceeds one million. Review the difference and the standard deviation." }
+
+[samplesize.inputs]
+title = { tr = "Girdiler nasıl seçilir", en = "How to choose the inputs" }
+intro = { tr = "Hesabın doğruluğu, girdilerin gerekçesine bağlıdır. Her birinin nereden geldiğini protokolde yazın.", en = "A calculation is only as sound as the reasoning behind its inputs. State in the protocol where each one comes from." }
+
+[[samplesize.inputs.item]]
+title = { tr = "Fark", en = "Difference" }
+text = { tr = "Görmeyi umduğunuz fark değil, klinik açıdan önemli sayılacak en küçük farktır. Kılavuzlardan, önceki çalışmalardan ve klinisyen görüşünden çıkar.", en = "Not the difference you hope to see but the smallest one that would matter clinically. It comes from guidelines, earlier studies and clinical judgement." }
+
+[[samplesize.inputs.item]]
+title = { tr = "Standart sapma", en = "Standard deviation" }
+text = { tr = "Benzer hasta grubunda yapılmış çalışmalardan ya da pilot veriden alınır. Küçük pilotların verdiği değer güvenilmezdir; aralığın üst ucunu da deneyin.", en = "Taken from studies in a similar patient group or from pilot data. Small pilots give unreliable values; try the upper end of the range as well." }
+
+[[samplesize.inputs.item]]
+title = { tr = "Alfa ve güç", en = "Alpha and power" }
+text = { tr = "Alfa, gerçekte fark yokken fark bulma olasılığıdır; güç, gerçek bir farkı yakalama olasılığıdır. 0,05 ve 0,80 alışılmış değerlerdir, kural değildir.", en = "Alpha is the chance of finding a difference when none exists; power is the chance of catching a real one. 0.05 and 0.80 are conventions, not rules." }
+
+[[samplesize.inputs.item]]
+title = { tr = "Kayıp", en = "Loss" }
+text = { tr = "Hesaplanan sayı analizde kalması gereken kişi sayısıdır. Araştırmaya alınacak sayı, bu değer (1 - kayıp oranı) değerine bölünerek bulunur.", en = "The calculated figure is the number who must remain in the analysis. The number to enrol is that figure divided by (1 - the loss rate)." }
+
+[samplesize.method]
+title = { tr = "Hesap nasıl yapılıyor", en = "How the calculation is done" }
+intro = { tr = "Aşağıda z, standart normal dağılımın ilgili yüzdelik değeridir: iki yönlü sınamada alfa ikiye bölünür. k, ikinci grubun birinci gruba oranıdır.", en = "Below, z is the relevant quantile of the standard normal distribution; for a two-sided test alpha is halved. k is the ratio of the second group to the first." }
+two = { tr = "**İki ortalama.** Önce normal yaklaşımla bir başlangıç değeri bulunur. Ardından t testinin gücü merkezî olmayan t dağılımıyla hesaplanır ve hedef gücü sağlayan en küçük örneklem aranır. Bu yüzden sonuç, yalnızca z değerleriyle yapılan el hesabından bir iki kişi büyük çıkar.", en = "**Two means.** A starting value comes from the normal approximation. The power of the t test is then computed from the noncentral t distribution, and the smallest sample that reaches the target power is searched for. That is why the result is a person or two larger than a hand calculation with z values alone." }
+paired = { tr = "**Eşleştirilmiş ölçüm.** Aynı yöntem, kişi içi farklara uygulanır. Etki büyüklüğü, ortalama farkın farkların standart sapmasına bölümüdür.", en = "**Paired measurements.** The same method applied to within-person differences. The effect size is the mean difference divided by the standard deviation of the differences." }
+prop = { tr = "**İki oran.** Havuzlanmış varyanslı normal yaklaşım kullanılır; süreklilik düzeltmesi yapılmaz. Küçük örneklemlerde ya da 0 ve 1'e yakın oranlarda kesin yöntemler daha büyük sayı verebilir.", en = "**Two proportions.** The normal approximation with pooled variance, without continuity correction. With small samples, or proportions near 0 or 1, exact methods can give a larger figure." }
+one = { tr = "**Tek oran.** Güven aralığının yarı genişliğini istenen kesinliğe eşitleyen normal yaklaşım. Evren büyüklüğü verilirse sonlu evren düzeltmesi uygulanır.", en = "**One proportion.** The normal approximation that sets the half-width of the confidence interval equal to the desired precision. When a population size is given, the finite population correction is applied." }
+
+[samplesize.check]
+title = { tr = "Bu araç nasıl doğrulandı", en = "How this tool was checked" }
+items = { tr = ["İki ortalama ve eşleştirilmiş ölçüm için 1.260 senaryoda bulunan sayı, SciPy kitaplığının merkezî olmayan t dağılımıyla bulunan en küçük örneklemle birebir aynıdır.", "Güç hesabı 720 noktada başvuru değerleriyle karşılaştırılmıştır. Bu değerler SciPy kitaplığından alınmış, 403 noktada 30 basamak duyarlıklı bağımsız bir sayısal integralle doğrulanmıştır; SciPy'ın sonuç vermediği 31 noktada doğrudan integral kullanılmıştır.", "Oran formülleri 618 senaryoda ayrı yazılmış bir hesapla karşılaştırılmıştır.", "Bilinen örnekler yeniden üretilir: etki büyüklüğü 0,5, alfa 0,05 ve güç 0,80 için grup başına 64 kişi.", "Sınamalar sitenin her yayınından önce yeniden çalışır; biri başarısız olursa site yayımlanmaz."], en = ["For two means and paired measurements, the figure matches the smallest sample found with the noncentral t distribution of the SciPy library in all 1,260 scenarios.", "The power calculation was compared with reference values at 720 points. The values come from the SciPy library and were verified at 403 points against an independent numerical integral carried to 30 digits; at the 31 points where SciPy returns no result, the integral itself is the reference.", "The proportion formulas were compared with a separately written calculation in 618 scenarios.", "Known examples are reproduced: 64 per group for an effect size of 0.5, alpha 0.05 and power 0.80.", "The tests run again before every release of the site; if one fails, the site is not published."] }
+
+[samplesize.limits]
+title = { tr = "Bu araç neleri kapsamaz", en = "What this tool does not cover" }
+intro = { tr = "Aşağıdaki durumlarda bu sayfadaki hesap yetmez. Bir biyoistatistik uzmanıyla çalışın.", en = "In the situations below the calculation on this page is not enough. Work with a biostatistician." }
+items = { tr = ["Eşdeğerlik ve aşağı olmama (non-inferiority) çalışmaları", "Sağkalım analizi ve olaya kadar geçen süre", "Küme randomizasyonu ve çok merkezli tasarımlarda merkez etkisi", "Tekrarlı ölçümler ve başlangıç değerine göre düzeltilmiş analizler", "Birden çok birincil sonlanım ve ara analizler", "Tanı testi doğruluğu, korelasyon ve regresyon modelleri"], en = ["Equivalence and non-inferiority studies", "Survival analysis and time to event", "Cluster randomisation and centre effects in multicentre designs", "Repeated measures and analyses adjusted for baseline", "Several primary endpoints and interim analyses", "Diagnostic accuracy, correlation and regression models"] }
+
+[samplesize.pitfalls]
+title = { tr = "Sık yapılan hatalar", en = "Common mistakes" }
+items = { tr = ["Farkı, ulaşılabilecek hasta sayısına göre seçmek. Fark klinik gerekçeyle belirlenir, sayı ondan çıkar.", "Kayıpları hesaba katmamak.", "Hesabı çalışma bittikten sonra yapmak. Sonradan hesaplanan güç, bulguyu yorumlamaya yardım etmez; güven aralığına bakın.", "Anlamlı fark bulunmamasını fark olmadığının kanıtı saymak.", "Birincil sonlanımı belirlemeden hesap yapmak. Örneklem büyüklüğü tek bir birincil sonlanıma göre hesaplanır."], en = ["Choosing the difference to fit the number of patients available. The difference rests on clinical grounds; the number follows from it.", "Leaving losses out.", "Doing the calculation after the study. Power calculated afterwards does not help to interpret the finding; look at the confidence interval.", "Taking the absence of a significant difference as proof of no difference.", "Calculating before the primary endpoint is fixed. A sample size is calculated for one primary endpoint."] }
+
+[samplesize.refs]
+title = { tr = "Kaynaklar", en = "References" }
+intro = { tr = "Yöntemlerin dayandığı ve daha fazlası için okunabilecek yayınlar.", en = "The publications behind the methods, and further reading." }
+
+[[samplesize.refs.item]]
+text = "Julious SA. Sample sizes for clinical trials with Normal data. Stat Med. 2004;23(12):1921-86."
+url = "https://doi.org/10.1002/sim.1783"
+
+[[samplesize.refs.item]]
+text = "Lachin JM. Introduction to sample size determination and power analysis for clinical trials. Control Clin Trials. 1981;2(2):93-113."
+url = "https://doi.org/10.1016/0197-2456(81)90001-5"
+
+[[samplesize.refs.item]]
+text = "Faul F, Erdfelder E, Lang AG, Buchner A. G*Power 3: a flexible statistical power analysis program for the social, behavioral, and biomedical sciences. Behav Res Methods. 2007;39(2):175-91."
+url = "https://doi.org/10.3758/bf03193146"
+
+[[samplesize.refs.item]]
+text = "Noordzij M, Tripepi G, Dekker FW, Zoccali C, Tanck MW, Jager KJ. Sample size calculations: basic principles and common pitfalls. Nephrol Dial Transplant. 2010;25(5):1388-93."
+url = "https://doi.org/10.1093/ndt/gfp732"
+
+[[samplesize.refs.item]]
+text = "Pourhoseingholi MA, Vahedi M, Rahimzadeh M. Sample size calculation in medical studies. Gastroenterol Hepatol Bed Bench. 2013;6(1):14-7."
+url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC4017493/"
+
+[[samplesize.refs.item]]
+text = "Altman DG, Bland JM. Absence of evidence is not evidence of absence. BMJ. 1995;311(7003):485."
+url = "https://doi.org/10.1136/bmj.311.7003.485"
+
+# ---------------------------------------------------------------- başvuru yolu bulucu
+# Sonuçlar content/ethics.toml içindeki [[route]] satırlarından okunur (route = satırın sırası, 1'den başlar).
+
+[route.meta]
+title = { tr = "Başvuru yolu bulucu", en = "Application route finder" }
+description = { tr = "Araştırmanızın türünü birkaç soruyla belirleyin; hangi etik kurula başvurulacağını ve dayanağını görün.", en = "Settle what kind of study you have in a few questions and see which ethics committee to apply to and on what basis." }
+
+[route.head]
+eyebrow = { tr = "Araçlar · Yol bulucu", en = "Tools · Route finder" }
+title = { tr = "Hangi kurula başvuracaksınız", en = "Which committee do you apply to" }
+lead = { tr = "En çok dört soru. Yanıtlarınıza göre başvurulacak kurulu, gereken izni ve dayanağını gösterir.", en = "Four questions at most. Your answers lead to the committee, the authorisation required and the basis for it." }
+
+[route.labels]
+start = { tr = "Sorular", en = "Questions" }
+back = { tr = "Önceki soru", en = "Previous question" }
+restart = { tr = "Baştan başla", en = "Start again" }
+step = { tr = "Soru {n}", en = "Question {n}" }
+result = { tr = "Sizin yolunuz", en = "Your route" }
+where = { tr = "Nereye", en = "Where" }
+basis = { tr = "Dayanak ve not", en = "Basis and note" }
+answers = { tr = "Yanıtlarınız", en = "Your answers" }
+next_title = { tr = "Sonraki adımlar", en = "Next steps" }
+all_title = { tr = "Bütün yollar", en = "All routes" }
+all_intro = { tr = "Soruları yanıtlamadan bütün çizelgeyi görmek isterseniz.", en = "If you would rather see the whole table without answering the questions." }
+caveat = { tr = "Bu araç genel bilgi verir, hukuki görüş değildir. Sınırda kalan durumlarda protokol özetinizle kurul sekreterliğine danışın. Geleneksel ve tamamlayıcı tıp uygulamalarıyla yapılan klinik araştırmaların ayrı bir yönetmeliği vardır.", en = "This tool gives general information, not legal advice. In borderline cases take your protocol summary to the committee's secretariat. Clinical research on traditional and complementary medicine practices has a separate regulation in Türkiye." }
+
+[[route.question]]
+id = "subject"
+text = { tr = "Araştırma kimin üzerinde yapılacak?", en = "Who or what is the research on?" }
+
+[[route.question.option]]
+text = { tr = "İnsanlar ya da insanlara ait veri ve örnekler", en = "People, or data and samples from people" }
+next = "intervention"
+
+[[route.question.option]]
+text = { tr = "Deney hayvanları", en = "Laboratory animals" }
+route = 6
+
+[[route.question]]
+id = "intervention"
+text = { tr = "Araştırma gereği katılımcılara bir girişim uygulanacak mı?", en = "Will participants receive an intervention because of the study?" }
+hint = { tr = "Girişim: araştırma için verilen bir ilaç, kullanılan bir cihaz, yapılan bir işlem ya da olağan bakımın dışında eklenen bir uygulama.", en = "An intervention: a medicine given, a device used, a procedure done or anything added to usual care for the purposes of the study." }
+
+[[route.question.option]]
+text = { tr = "Evet, bir girişim uygulanacak", en = "Yes, there is an intervention" }
+next = "kind"
+
+[[route.question.option]]
+text = { tr = "Hayır, yalnızca gözlem, anket ya da kayıt incelemesi", en = "No, only observation, a survey or a review of records" }
+next = "observational"
+
+[[route.question]]
+id = "kind"
+text = { tr = "Girişim nedir?", en = "What is the intervention?" }
+
+[[route.question.option]]
+text = { tr = "İlaç ya da biyolojik ürün", en = "A medicine or biological product" }
+route = 1
+
+[[route.question.option]]
+text = { tr = "Tıbbi cihaz", en = "A medical device" }
+route = 2
+
+[[route.question.option]]
+text = { tr = "Başka bir girişim: cerrahi yöntem, egzersiz, beslenme, psikolojik girişim", en = "Another intervention: a surgical technique, exercise, nutrition, a psychological intervention" }
+route = 5
+
+[[route.question]]
+id = "observational"
+text = { tr = "Çalışma, ruhsatlı bir ilacın olağan kullanımını ileriye dönük olarak mı izliyor?", en = "Does the study follow the routine use of an authorised medicine prospectively?" }
+hint = { tr = "İlaç hekimin olağan kararıyla reçete edilir; araştırma tedaviyi değiştirmez, yalnızca sonuçları kaydeder.", en = "The medicine is prescribed by the physician's usual decision; the study does not change treatment and only records outcomes." }
+
+[[route.question.option]]
+text = { tr = "Evet", en = "Yes" }
+route = 3
+
+[[route.question.option]]
+text = { tr = "Hayır: anket, dosya ve arşiv taraması ya da saklanmış örneklerle çalışma", en = "No: a survey, a review of files and archives, or work on stored samples" }
+route = 4
+
+[[route.next]]
+page = "ethics"
+title = { tr = "Etik kurul rehberi", en = "Ethics committee guide" }
+text = { tr = "Dosya, süreç ve bilgilendirilmiş gönüllü oluru.", en = "Dossier, process and informed consent." }
+
+[[route.next]]
+page = "checklist"
+title = { tr = "Başvuru denetim listesi", en = "Application checklist" }
+text = { tr = "Dosyada bulunması gerekenler.", en = "What the dossier should contain." }
+
+[[route.next]]
+page = "samplesize"
+title = { tr = "Örneklem büyüklüğü", en = "Sample size" }
+text = { tr = "Kurulun ilk baktığı hesaplardan biri.", en = "One of the first figures a committee looks at." }
+
+# ---------------------------------------------------------------- raporlama kılavuzu bulucu
+# Kılavuzlar ve adresleri EQUATOR ağının "en çok kullanılan raporlama kılavuzları" listesinden alınmıştır.
+
+[reporting.meta]
+title = { tr = "Raporlama kılavuzu bulucu", en = "Reporting guideline finder" }
+description = { tr = "Çalışma türünüze uyan raporlama kılavuzunu bulun: CONSORT, STROBE, PRISMA, STARD, TRIPOD ve diğerleri. Her kılavuz EQUATOR ağındaki sayfasına bağlanır.", en = "Find the reporting guideline that fits your study type: CONSORT, STROBE, PRISMA, STARD, TRIPOD and others. Each one links to its page in the EQUATOR network." }
+
+[reporting.head]
+eyebrow = { tr = "Araçlar · Bulucu", en = "Tools · Finder" }
+title = { tr = "Hangi raporlama kılavuzu", en = "Which reporting guideline" }
+lead = { tr = "Raporlama kılavuzu, makalede bulunması gereken bilgilerin listesidir. Kılavuzu yazarken değil, çalışmayı tasarlarken seçin; neyi kaydetmeniz gerektiğini baştan gösterir.", en = "A reporting guideline lists the information an article should contain. Choose it when you design the study, not when you write; it shows from the start what you need to record." }
+
+[reporting.labels]
+meta = { tr = "{n} kılavuz · EQUATOR ağının en çok kullanılanlar listesi · Denetim: {date}", en = "{n} guidelines · from the EQUATOR network's most used list · Checked: {date}" }
+search = { tr = "Kılavuz ya da çalışma türü ara", en = "Search a guideline or study type" }
+filter = { tr = "Çalışma türüne göre süz", en = "Filter by study type" }
+all = { tr = "Tümü", en = "All" }
+count = { tr = "{n} kılavuz", en = "{n} guidelines" }
+count_one = { tr = "1 kılavuz", en = "1 guideline" }
+empty = { tr = "Aramanıza uyan kılavuz yok. EQUATOR ağının kitaplığında çok daha fazlası vardır.", en = "No guideline matches your search. The EQUATOR network library holds many more." }
+footnote = { tr = "Kılavuzların güncel sürümleri ve uzantıları için [EQUATOR ağının kitaplığına](https://www.equator-network.org/reporting-guidelines/) bakın. Dergiler çoğu zaman doldurulmuş denetim listesini makaleyle birlikte ister.", en = "For current versions and extensions see the [EQUATOR network library](https://www.equator-network.org/reporting-guidelines/). Journals often ask for the completed checklist together with the manuscript." }
+
+[reporting.groups.trial]
+short = { tr = "Klinik deneme", en = "Clinical trial" }
+title = { tr = "Randomize klinik denemeler", en = "Randomised clinical trials" }
+note = { tr = "Protokol için SPIRIT, sonuç makalesi için CONSORT.", en = "SPIRIT for the protocol, CONSORT for the results paper." }
+
+[reporting.groups.observational]
+short = { tr = "Gözlemsel", en = "Observational" }
+title = { tr = "Gözlemsel çalışmalar", en = "Observational studies" }
+note = { tr = "Kohort, olgu-kontrol ve kesitsel çalışmalar.", en = "Cohort, case-control and cross-sectional studies." }
+
+[reporting.groups.review]
+short = { tr = "Derleme", en = "Review" }
+title = { tr = "Sistematik derleme ve meta-analiz", en = "Systematic reviews and meta-analyses" }
+note = { tr = "Protokol için PRISMA-P, derlemenin kendisi için PRISMA.", en = "PRISMA-P for the protocol, PRISMA for the review itself." }
+
+[reporting.groups.diagnostic]
+short = { tr = "Tanı ve öngörü", en = "Diagnosis and prediction" }
+title = { tr = "Tanı doğruluğu ve öngörü modelleri", en = "Diagnostic accuracy and prediction models" }
+note = { tr = "Yapay zekâ ile geliştirilen modeller dahil.", en = "Including models developed with artificial intelligence." }
+
+[reporting.groups.qualitative]
+short = { tr = "Nitel", en = "Qualitative" }
+title = { tr = "Nitel araştırma", en = "Qualitative research" }
+note = { tr = "Görüşme, odak grup ve diğer nitel tasarımlar.", en = "Interviews, focus groups and other qualitative designs." }
+
+[reporting.groups.other]
+short = { tr = "Diğer", en = "Other" }
+title = { tr = "Diğer çalışma türleri", en = "Other study types" }
+note = { tr = "Olgu sunumu, hayvan deneyi, kalite iyileştirme ve ekonomik değerlendirme.", en = "Case reports, animal research, quality improvement and economic evaluations." }
+
+[[reporting.item]]
+name = "CONSORT"
+full = "Consolidated Standards of Reporting Trials"
+group = "trial"
+text = { tr = "Randomize kontrollü denemenin sonuç makalesi. Katılımcı akış şeması bu kılavuzun parçasıdır.", en = "The results paper of a randomised controlled trial. The participant flow diagram is part of this guideline." }
+url = "https://www.equator-network.org/reporting-guidelines/consort/"
+
+[[reporting.item]]
+name = "SPIRIT"
+full = "Standard Protocol Items: Recommendations for Interventional Trials"
+group = "trial"
+text = { tr = "Girişimsel bir çalışmanın protokolü. Etik kurul başvurusundan önce bakın.", en = "The protocol of an interventional study. Look at it before the ethics application." }
+url = "https://www.equator-network.org/reporting-guidelines/spirit/"
+
+[[reporting.item]]
+name = "STROBE"
+full = "Strengthening the Reporting of Observational Studies in Epidemiology"
+group = "observational"
+text = { tr = "Kohort, olgu-kontrol ve kesitsel çalışmalar. Her tasarım için ayrı denetim listesi vardır.", en = "Cohort, case-control and cross-sectional studies. There is a separate checklist for each design." }
+url = "https://www.equator-network.org/reporting-guidelines/strobe/"
+
+[[reporting.item]]
+name = "PRISMA"
+full = "Preferred Reporting Items for Systematic Reviews and Meta-Analyses"
+group = "review"
+text = { tr = "Sistematik derleme ve meta-analiz. Tarama ve seçim akış şeması bu kılavuzdan gelir.", en = "Systematic reviews and meta-analyses. The search and selection flow diagram comes from this guideline." }
+url = "https://www.equator-network.org/reporting-guidelines/prisma/"
+
+[[reporting.item]]
+name = "PRISMA-P"
+full = "Preferred Reporting Items for Systematic Review and Meta-Analysis Protocols"
+group = "review"
+text = { tr = "Sistematik derlemenin protokolü. Derlemeyi kaydetmeden önce kullanılır.", en = "The protocol of a systematic review. Used before the review is registered." }
+url = "https://www.equator-network.org/reporting-guidelines/prisma-protocols/"
+
+[[reporting.item]]
+name = "MOOSE"
+full = "Meta-analysis Of Observational Studies in Epidemiology"
+group = "review"
+text = { tr = "Gözlemsel çalışmaların meta-analizi.", en = "Meta-analyses of observational studies." }
+url = "https://www.equator-network.org/reporting-guidelines/meta-analysis-of-observational-studies-in-epidemiology-a-proposal-for-reporting-meta-analysis-of-observational-studies-in-epidemiology-moose-group/"
+
+[[reporting.item]]
+name = "STARD"
+full = "Standards for Reporting of Diagnostic Accuracy Studies"
+group = "diagnostic"
+text = { tr = "Bir testin tanı doğruluğunu inceleyen çalışmalar.", en = "Studies of the diagnostic accuracy of a test." }
+url = "https://www.equator-network.org/reporting-guidelines/stard/"
+
+[[reporting.item]]
+name = "TRIPOD+AI"
+full = "Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis"
+group = "diagnostic"
+text = { tr = "Tanı ya da prognoz için öngörü modeli geliştiren ve doğrulayan çalışmalar; regresyon ve makine öğrenmesi yöntemleri dahil.", en = "Studies that develop or validate a prediction model for diagnosis or prognosis, with regression or machine learning methods." }
+url = "https://www.equator-network.org/reporting-guidelines/tripod/"
+
+[[reporting.item]]
+name = "CLAIM"
+full = "Checklist for Artificial Intelligence in Medical Imaging"
+group = "diagnostic"
+text = { tr = "Tıbbi görüntülemede yapay zekâ çalışmaları.", en = "Studies of artificial intelligence in medical imaging." }
+url = "https://www.equator-network.org/reporting-guidelines/claim/"
+
+[[reporting.item]]
+name = "COREQ"
+full = "Consolidated Criteria for Reporting Qualitative Research"
+group = "qualitative"
+text = { tr = "Görüşme ve odak grup çalışmaları.", en = "Interview and focus group studies." }
+url = "https://www.equator-network.org/reporting-guidelines/coreq/"
+
+[[reporting.item]]
+name = "SRQR"
+full = "Standards for Reporting Qualitative Research"
+group = "qualitative"
+text = { tr = "Her tür nitel araştırma için genel ölçütler.", en = "General standards for all kinds of qualitative research." }
+url = "https://www.equator-network.org/reporting-guidelines/srqr/"
+
+[[reporting.item]]
+name = "CARE"
+full = "Case Report Guidelines"
+group = "other"
+text = { tr = "Olgu sunumları.", en = "Case reports." }
+url = "https://www.equator-network.org/reporting-guidelines/care/"
+
+[[reporting.item]]
+name = "ARRIVE"
+full = "Animal Research: Reporting of In Vivo Experiments"
+group = "other"
+text = { tr = "Hayvan deneyleri.", en = "Animal experiments." }
+url = "https://www.equator-network.org/reporting-guidelines/arrive/"
+
+[[reporting.item]]
+name = "SQUIRE"
+full = "Standards for Quality Improvement Reporting Excellence"
+group = "other"
+text = { tr = "Sağlık hizmetinde kalite iyileştirme çalışmaları.", en = "Quality improvement studies in health care." }
+url = "https://www.equator-network.org/reporting-guidelines/squire/"
+
+[[reporting.item]]
+name = "CHEERS"
+full = "Consolidated Health Economic Evaluation Reporting Standards"
+group = "other"
+text = { tr = "Sağlık ekonomisi değerlendirmeleri.", en = "Health economic evaluations." }
+url = "https://www.equator-network.org/reporting-guidelines/cheers/"
+
+# ---------------------------------------------------------------- istatistiksel test seçici
+
+[stattest.meta]
+title = { tr = "İstatistiksel test seçici", en = "Statistical test chooser" }
+description = { tr = "Sonuç değişkeninin türüne ve karşılaştırmanın yapısına göre en sık kullanılan istatistiksel testi bulun. Kaynakları ve sınırları sayfadadır.", en = "Find the statistical test most often used for your type of outcome and the structure of your comparison. Sources and limits are on the page." }
+
+[stattest.head]
+eyebrow = { tr = "Araçlar · Seçici", en = "Tools · Chooser" }
+title = { tr = "Hangi istatistiksel test", en = "Which statistical test" }
+lead = { tr = "İki soru: sonuç değişkeniniz ne tür ve neyi karşılaştırıyorsunuz. Yanıt, o durumda en sık kullanılan testtir; analiz planının yerini tutmaz.", en = "Two questions: what kind of outcome do you have, and what are you comparing. The answer is the test most often used in that situation; it does not replace an analysis plan." }
+
+[stattest.labels]
+outcome = { tr = "Sonuç değişkeniniz", en = "Your outcome" }
+design = { tr = "Yapmak istediğiniz", en = "What you want to do" }
+any = { tr = "Hepsini göster", en = "Show all" }
+result = { tr = "En sık kullanılan test", en = "The test most often used" }
+none = { tr = "Bu birleşim için yaygın tek bir test yok. Bir biyoistatistik uzmanına danışın.", en = "There is no single common test for this combination. Ask a biostatistician." }
+pick = { tr = "İki soruyu da yanıtlayın; ya da aşağıdaki çizelgenin tamamına bakın.", en = "Answer both questions, or look at the whole table below." }
+table = { tr = "Bütün çizelge", en = "The whole table" }
+col_outcome = { tr = "Sonuç değişkeni", en = "Outcome" }
+col_design = { tr = "Amaç", en = "Aim" }
+col_test = { tr = "Test", en = "Test" }
+caption = { tr = "Sonuç değişkeninin türüne ve amaca göre en sık kullanılan testler", en = "Most used tests by type of outcome and aim" }
+
+[stattest.outcomes]
+cont = { tr = "Sürekli, yaklaşık normal dağılan (ör. kan basıncı)", en = "Continuous, roughly normal (e.g. blood pressure)" }
+ord = { tr = "Sıralı ya da normal dağılmayan sürekli (ör. ağrı puanı, yatış süresi)", en = "Ordinal, or continuous and not normal (e.g. pain score, length of stay)" }
+cat = { tr = "Kategorik (ör. iyileşti ya da iyileşmedi)", en = "Categorical (e.g. recovered or not)" }
+time = { tr = "Olaya kadar geçen süre (ör. sağkalım)", en = "Time to an event (e.g. survival)" }
+
+[stattest.designs]
+one = { tr = "Tek bir grubu bilinen bir değerle karşılaştırmak", en = "Compare one group with a known value" }
+two = { tr = "İki bağımsız grubu karşılaştırmak", en = "Compare two independent groups" }
+pair = { tr = "Aynı kişilerde iki ölçümü karşılaştırmak", en = "Compare two measurements in the same people" }
+many = { tr = "Üç ya da daha çok bağımsız grubu karşılaştırmak", en = "Compare three or more independent groups" }
+rep = { tr = "Aynı kişilerde üç ya da daha çok ölçümü karşılaştırmak", en = "Compare three or more measurements in the same people" }
+assoc = { tr = "İki değişken arasındaki ilişkiyi ölçmek", en = "Measure the association between two variables" }
+adj = { tr = "Başka değişkenleri hesaba katarak incelemek", en = "Analyse while adjusting for other variables" }
+
+[[stattest.row]]
+outcome = "cont"
+design = "one"
+test = { tr = "Tek örneklem t testi", en = "One-sample t test" }
+
+[[stattest.row]]
+outcome = "cont"
+design = "two"
+test = { tr = "Bağımsız gruplarda t testi", en = "Independent-samples t test" }
+note = { tr = "Varyanslar belirgin biçimde farklıysa Welch düzeltmesiyle.", en = "With Welch's correction when the variances clearly differ." }
+
+[[stattest.row]]
+outcome = "cont"
+design = "pair"
+test = { tr = "Eşleştirilmiş t testi", en = "Paired t test" }
+
+[[stattest.row]]
+outcome = "cont"
+design = "many"
+test = { tr = "Tek yönlü varyans analizi (ANOVA)", en = "One-way analysis of variance (ANOVA)" }
+note = { tr = "Hangi grupların farklı olduğunu görmek için ardından çoklu karşılaştırma yapılır.", en = "Followed by multiple comparisons to see which groups differ." }
+
+[[stattest.row]]
+outcome = "cont"
+design = "rep"
+test = { tr = "Tekrarlı ölçümlerde varyans analizi", en = "Repeated-measures analysis of variance" }
+note = { tr = "Eksik ölçüm varsa karma etkili modeller daha uygundur.", en = "Mixed-effects models suit better when measurements are missing." }
+
+[[stattest.row]]
+outcome = "cont"
+design = "assoc"
+test = { tr = "Pearson korelasyonu", en = "Pearson correlation" }
+
+[[stattest.row]]
+outcome = "cont"
+design = "adj"
+test = { tr = "Doğrusal regresyon", en = "Linear regression" }
+note = { tr = "Başlangıç değerine göre düzeltme (ANCOVA) bu modelin özel bir durumudur.", en = "Adjustment for baseline (ANCOVA) is a special case of this model." }
+
+[[stattest.row]]
+outcome = "ord"
+design = "one"
+test = { tr = "Wilcoxon işaretli sıra testi", en = "Wilcoxon signed-rank test" }
+
+[[stattest.row]]
+outcome = "ord"
+design = "two"
+test = { tr = "Mann-Whitney U testi", en = "Mann-Whitney U test" }
+note = { tr = "Wilcoxon sıra toplamı testi adıyla da geçer.", en = "Also known as the Wilcoxon rank-sum test." }
+
+[[stattest.row]]
+outcome = "ord"
+design = "pair"
+test = { tr = "Wilcoxon işaretli sıra testi", en = "Wilcoxon signed-rank test" }
+
+[[stattest.row]]
+outcome = "ord"
+design = "many"
+test = { tr = "Kruskal-Wallis testi", en = "Kruskal-Wallis test" }
+
+[[stattest.row]]
+outcome = "ord"
+design = "rep"
+test = { tr = "Friedman testi", en = "Friedman test" }
+
+[[stattest.row]]
+outcome = "ord"
+design = "assoc"
+test = { tr = "Spearman sıra korelasyonu", en = "Spearman rank correlation" }
+
+[[stattest.row]]
+outcome = "ord"
+design = "adj"
+test = { tr = "Sıralı lojistik regresyon", en = "Ordinal logistic regression" }
+note = { tr = "Sıralı sonuç için. Çarpık sürekli veride dönüşüm ya da başka modeller gerekebilir; bir uzmana danışın.", en = "For an ordinal outcome. Skewed continuous data may need a transformation or another model; ask an expert." }
+
+[[stattest.row]]
+outcome = "cat"
+design = "one"
+test = { tr = "Binom testi ya da ki-kare uyum iyiliği testi", en = "Binomial test or chi-squared goodness-of-fit test" }
+
+[[stattest.row]]
+outcome = "cat"
+design = "two"
+test = { tr = "Ki-kare testi", en = "Chi-squared test" }
+note = { tr = "Beklenen sayılar küçükse Fisher'in kesin testi.", en = "Fisher's exact test when expected counts are small." }
+
+[[stattest.row]]
+outcome = "cat"
+design = "pair"
+test = { tr = "McNemar testi", en = "McNemar's test" }
+
+[[stattest.row]]
+outcome = "cat"
+design = "many"
+test = { tr = "Ki-kare testi", en = "Chi-squared test" }
+
+[[stattest.row]]
+outcome = "cat"
+design = "rep"
+test = { tr = "Cochran Q testi", en = "Cochran's Q test" }
+note = { tr = "İki kategorili sonuç için.", en = "For an outcome with two categories." }
+
+[[stattest.row]]
+outcome = "cat"
+design = "assoc"
+test = { tr = "Ki-kare testi", en = "Chi-squared test" }
+note = { tr = "İlişkinin büyüklüğü risk oranı ya da odds oranıyla verilir.", en = "The size of the association is given as a risk ratio or an odds ratio." }
+
+[[stattest.row]]
+outcome = "cat"
+design = "adj"
+test = { tr = "Lojistik regresyon", en = "Logistic regression" }
+
+[[stattest.row]]
+outcome = "time"
+design = "two"
+test = { tr = "Log-rank testi", en = "Log-rank test" }
+note = { tr = "Eğriler Kaplan-Meier yöntemiyle çizilir.", en = "The curves are drawn with the Kaplan-Meier method." }
+
+[[stattest.row]]
+outcome = "time"
+design = "many"
+test = { tr = "Log-rank testi", en = "Log-rank test" }
+
+[[stattest.row]]
+outcome = "time"
+design = "adj"
+test = { tr = "Cox orantılı tehlikeler regresyonu", en = "Cox proportional hazards regression" }
+
+[stattest.notes]
+title = { tr = "Seçmeden önce", en = "Before you choose" }
+items = { tr = ["Test, veri toplanmadan önce analiz planında belirlenir. Veriye bakıp test değiştirmek yanlış sonuca götürür.", "Aynı kişiden alınan ölçümler ve aynı merkezden gelen hastalar birbirinden bağımsız değildir; bağımsız gruplar için olan testler bu veride kullanılmaz.", "Küçük örneklemde normal dağılım varsayımı denetlenemez. Emin değilseniz sıra temelli testi seçin.", "Çok sayıda karşılaştırma yapıyorsanız çoklu karşılaştırma düzeltmesi gerekir.", "p değerini tek başına vermeyin; etki büyüklüğünü ve güven aralığını da raporlayın."], en = ["The test is fixed in the analysis plan before data are collected. Changing the test after looking at the data leads to wrong conclusions.", "Measurements from the same person and patients from the same centre are not independent; tests for independent groups do not apply to such data.", "The assumption of a normal distribution cannot be checked in a small sample. When unsure, choose the rank-based test.", "Many comparisons call for a correction for multiple testing.", "Do not report a p value alone; give the effect size and its confidence interval as well."] }
+
+[stattest.refs]
+title = { tr = "Kaynaklar", en = "References" }
+intro = { tr = "Çizelge aşağıdaki iki yayındaki seçim şemalarıyla uyumludur.", en = "The table agrees with the selection schemes in these two publications." }
+
+[[stattest.refs.item]]
+text = "du Prel JB, Röhrig B, Hommel G, Blettner M. Choosing statistical tests: part 12 of a series on evaluation of scientific publications. Dtsch Arztebl Int. 2010;107(19):343-8."
+url = "https://doi.org/10.3238/arztebl.2010.0343"
+
+[[stattest.refs.item]]
+text = "Nayak BK, Hazra A. How to choose the right statistical test? Indian J Ophthalmol. 2011;59(2):85-6."
+url = "https://doi.org/10.4103/0301-4738.77005"
+
+# ---------------------------------------------------------------- araştırma planı
+
+[plan.meta]
+title = { tr = "Bir sayfalık araştırma planı", en = "One-page research plan" }
+description = { tr = "Araştırma sorusundan takvime on dört başlıklı, doldurulup yazdırılabilen bir plan şablonu. Yazdıklarınız yalnızca tarayıcınızda saklanır.", en = "A fill-in, printable plan with fourteen headings from the research question to the timeline. What you write is kept only in your browser." }
+
+[plan.head]
+eyebrow = { tr = "Araçlar · Şablon", en = "Tools · Template" }
+title = { tr = "Bir sayfalık araştırma planı", en = "One-page research plan" }
+lead = { tr = "Fikri danışmanınıza götürmeden önce bir sayfaya sığdırın. Boş kalan başlıklar, üzerinde düşünmeniz gereken yerleri gösterir.", en = "Fit the idea on one page before you take it to your supervisor. The headings you cannot fill show where more thought is needed." }
+
+[plan.labels]
+privacy = { tr = "Yazdıklarınız yalnızca bu tarayıcıda saklanır; sunucuya gönderilmez. Hasta bilgisi ya da gizli veri yazmayın.", en = "What you write is kept only in this browser and is not sent to a server. Do not enter patient information or confidential data." }
+print = { tr = "Yazdır ya da PDF olarak kaydet", en = "Print or save as PDF" }
+download = { tr = "Metin olarak indir", en = "Download as text" }
+clear = { tr = "Temizle", en = "Clear" }
+confirm = { tr = "Yazdıklarınızın tümü silinsin mi?", en = "Delete everything you have written?" }
+saved = { tr = "Kaydedildi", en = "Saved" }
+filename = { tr = "arastirma-plani", en = "research-plan" }
+date = { tr = "Tarih", en = "Date" }
+
+[[plan.section]]
+title = { tr = "Soru", en = "Question" }
+
+[[plan.section.field]]
+id = "title"
+label = { tr = "Çalışmanın başlığı", en = "Working title" }
+rows = 1
+
+[[plan.section.field]]
+id = "question"
+label = { tr = "Araştırma sorusu", en = "Research question" }
+hint = { tr = "Tek cümle. Soru işaretiyle bitsin.", en = "One sentence, ending in a question mark." }
+rows = 2
+
+[[plan.section.field]]
+id = "gap"
+label = { tr = "Neden önemli", en = "Why it matters" }
+hint = { tr = "Bugün bilinen nedir, eksik olan nedir, bu çalışma neyi değiştirir.", en = "What is known today, what is missing, what this study would change." }
+rows = 3
+
+[[plan.section]]
+title = { tr = "Tasarım", en = "Design" }
+
+[[plan.section.field]]
+id = "population"
+label = { tr = "Kimde", en = "Population" }
+hint = { tr = "Dahil etme ve dışlama ölçütlerinin özü.", en = "The essence of the inclusion and exclusion criteria." }
+rows = 2
+
+[[plan.section.field]]
+id = "exposure"
+label = { tr = "Girişim ya da maruziyet", en = "Intervention or exposure" }
+rows = 2
+
+[[plan.section.field]]
+id = "comparator"
+label = { tr = "Neyle karşılaştırılacak", en = "Comparator" }
+rows = 1
+
+[[plan.section.field]]
+id = "outcome"
+label = { tr = "Birincil sonlanım ve nasıl ölçüleceği", en = "Primary endpoint and how it is measured" }
+hint = { tr = "Tek bir sonlanım. Ne zaman ve hangi araçla ölçülecek.", en = "One endpoint. When and with what instrument it is measured." }
+rows = 2
+
+[[plan.section.field]]
+id = "design"
+label = { tr = "Çalışma tasarımı", en = "Study design" }
+hint = { tr = "Ör. randomize kontrollü deneme, ileriye dönük kohort, kesitsel çalışma.", en = "E.g. randomised controlled trial, prospective cohort, cross-sectional study." }
+rows = 1
+
+[[plan.section]]
+title = { tr = "Sayılar ve analiz", en = "Numbers and analysis" }
+
+[[plan.section.field]]
+id = "sample"
+label = { tr = "Örneklem büyüklüğü ve dayanağı", en = "Sample size and its basis" }
+hint = { tr = "Fark, standart sapma, alfa, güç ve kayıp payı.", en = "Difference, standard deviation, alpha, power and allowance for loss." }
+rows = 2
+tool = "samplesize"
+
+[[plan.section.field]]
+id = "analysis"
+label = { tr = "Ana analiz", en = "Main analysis" }
+hint = { tr = "Birincil sonlanım hangi testle ya da modelle analiz edilecek.", en = "The test or model for the primary endpoint." }
+rows = 2
+tool = "stattest"
+
+[[plan.section]]
+title = { tr = "Yürütme", en = "Conduct" }
+
+[[plan.section.field]]
+id = "ethics"
+label = { tr = "Etik kurul ve izinler", en = "Ethics committee and permissions" }
+rows = 2
+tool = "route"
+
+[[plan.section.field]]
+id = "data"
+label = { tr = "Veri", en = "Data" }
+hint = { tr = "Nerede toplanacak, nerede saklanacak, kimler erişecek.", en = "Where it is collected, where it is stored, who has access." }
+rows = 2
+
+[[plan.section.field]]
+id = "timeline"
+label = { tr = "Takvim", en = "Timeline" }
+hint = { tr = "Etik kurul onayı, ilk katılımcı, son katılımcı, analiz, yazım.", en = "Ethics approval, first participant, last participant, analysis, writing." }
+rows = 3
+
+[[plan.section.field]]
+id = "risks"
+label = { tr = "Riskler ve yedek plan", en = "Risks and fallback" }
+hint = { tr = "En olası aksaklık nedir, o zaman ne yapacaksınız.", en = "The most likely setback, and what you will do then." }
+rows = 2
+
+# ---------------------------------------------------------------- başvuru denetim listesi
+# Maddeler content/ethics.toml içindeki [dossier] ve [check] listelerinden okunur.
+
+[checklist.meta]
+title = { tr = "Başvuru denetim listesi", en = "Application checklist" }
+description = { tr = "Etik kurul başvuru dosyasında bulunması gerekenler ve göndermeden önceki son denetim. İşaretledikleriniz tarayıcınızda saklanır.", en = "What an ethics committee dossier should contain and the final check before sending. Your ticks are kept in your browser." }
+
+[checklist.head]
+eyebrow = { tr = "Araçlar · Liste", en = "Tools · Checklist" }
+title = { tr = "Dosya hazır mı", en = "Is the dossier ready" }
+lead = { tr = "Etik kurul rehberindeki iki liste, işaretlenebilir biçimde. Eksik belge, başvuruların geri dönmesinin en sık nedenidir.", en = "The two lists from the ethics committee guide, in a form you can tick. Missing documents are the most common reason applications come back." }
+
+[checklist.labels]
+privacy = { tr = "İşaretledikleriniz yalnızca bu tarayıcıda saklanır.", en = "Your ticks are kept only in this browser." }
+progress = { tr = "{done} / {all} tamam", en = "{done} of {all} done" }
+reset = { tr = "İşaretleri temizle", en = "Clear the ticks" }
+print = { tr = "Yazdır", en = "Print" }
+note = { tr = "Bu liste genel bir çerçevedir. Kurulunuzun kendi başvuru formu ve belge listesi önceliklidir.", en = "This list is a general framework. Your committee's own application form and list of documents take precedence." }
+more = { tr = "Ayrıntı için [etik kurul rehberine](page:ethics) bakın. Hangi kurula başvuracağınızdan emin değilseniz [başvuru yolu bulucuyu](page:route) kullanın.", en = "See the [ethics committee guide](page:ethics) for the detail. If you are unsure which committee to apply to, use the [application route finder](page:route)." }

@@ -1,0 +1,26 @@
+# Site içi arama sayfası.
+# Arama dizini site üretilirken bütün sayfalardan kendiliğinden derlenir (src/toolpages.py, search_entries);
+# yeni bir kaynak, terim ya da soru eklediğinizde burada bir şey değiştirmeniz gerekmez.
+
+[meta]
+title = { tr = "Sitede ara", en = "Search the site" }
+description = { tr = "Rehberlerde, araçlarda, sözlükte, kaynaklarda ve sık sorulan sorularda arayın.", en = "Search the guides, tools, glossary, resources and frequently asked questions." }
+
+[head]
+eyebrow = { tr = "Arama", en = "Search" }
+title = { tr = "Sitede ara", en = "Search the site" }
+lead = { tr = "Rehber adımları, araçlar, sözlük terimleri, kaynaklar ve sık sorulan sorular tek yerden aranır. Arama tarayıcınızda çalışır; yazdıklarınız hiçbir yere gönderilmez.", en = "Guide steps, tools, glossary terms, resources and frequently asked questions, searched in one place. The search runs in your browser; what you type is sent nowhere." }
+
+[labels]
+search = { tr = "Ne arıyorsunuz", en = "What are you looking for" }
+placeholder = { tr = "Ör. örneklem, olur formu, CONSORT", en = "E.g. sample size, consent form, CONSORT" }
+count = { tr = "{n} sonuç", en = "{n} results" }
+count_one = { tr = "1 sonuç", en = "1 result" }
+more = { tr = "İlk {n} sonuç gösteriliyor. Aramayı daraltın.", en = "Showing the first {n} results. Narrow your search." }
+none = { tr = "Sonuç bulunamadı. Daha kısa ya da başka bir sözcük deneyin.", en = "No results. Try a shorter or a different word." }
+results = { tr = "Arama sonuçları", en = "Search results" }
+all_title = { tr = "Tüm sayfalar", en = "All pages" }
+all_intro = { tr = "Aramak yerine göz atmak isterseniz sitenin bütün sayfaları burada.", en = "If you would rather browse, every page of the site is listed here." }
+noscript = { tr = "Arama JavaScript ile çalışır. Kapalıysa aşağıdaki sayfa listesini kullanın.", en = "Search needs JavaScript. With it switched off, use the list of pages below." }
+kind_page = { tr = "Sayfa", en = "Page" }
+kind_tool = { tr = "Araç", en = "Tool" }

@@ -23,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 import templates as T  # noqa: E402
+import toolpages  # noqa: E402,F401  (araç sayfalarını T.PAGE_FUNCS içine kaydeder)
 
 LANGS = ("tr", "en")
 
@@ -32,6 +33,17 @@ PAGES = {
     "guide": {"tr": "rehber/", "en": "en/guide/"},
     "ethics": {"tr": "etik-kurul/", "en": "en/ethics-committee/"},
     "journey": {"tr": "doktora-yolu/", "en": "en/phd-journey/"},
+    "masters": {"tr": "yuksek-lisans-yolu/", "en": "en/masters-journey/"},
+    "faq": {"tr": "sss/", "en": "en/faq/"},
+    "tools": {"tr": "araclar/", "en": "en/tools/"},
+    "samplesize": {"tr": "araclar/orneklem-buyuklugu/", "en": "en/tools/sample-size/"},
+    "route": {"tr": "araclar/basvuru-yolu/", "en": "en/tools/application-route/"},
+    "reporting": {"tr": "araclar/raporlama-kilavuzu/", "en": "en/tools/reporting-guideline/"},
+    "stattest": {"tr": "araclar/istatistiksel-test/", "en": "en/tools/statistical-test/"},
+    "plan": {"tr": "araclar/arastirma-plani/", "en": "en/tools/research-plan/"},
+    "checklist": {"tr": "araclar/basvuru-denetim-listesi/", "en": "en/tools/application-checklist/"},
+    "competency": {"tr": "yeterlilik-haritasi/", "en": "en/competency-map/"},
+    "search": {"tr": "ara/", "en": "en/search/"},
     "resources": {"tr": "kaynaklar/", "en": "en/resources/"},
     "glossary": {"tr": "sozluk/", "en": "en/glossary/"},
     "program": {"tr": "program/", "en": "en/programme/"},
@@ -311,7 +323,8 @@ def main() -> int:
     if problems:
         print("Çıktı hataları:\n  - " + "\n  - ".join(problems), file=sys.stderr)
         return 1
-    print(f"Tamam: {len(pages)} sayfa -> {out.relative_to(ROOT)}/")
+    shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+    print(f"Tamam: {len(pages)} sayfa -> {shown}/")
 
     if args.serve:
         import functools
