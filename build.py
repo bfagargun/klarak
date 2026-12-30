@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 import templates as T  # noqa: E402
 import toolpages  # noqa: E402,F401  (araç sayfalarını T.PAGE_FUNCS içine kaydeder)
+import learnpages  # noqa: E402  (uygulama dosyası; aşama sayfalarının adresleri içerikten türer)
+import notepages  # noqa: E402  (yöntem notları; her notun adresi içerikten türer)
 
 LANGS = ("tr", "en")
 
@@ -34,6 +36,8 @@ PAGES = {
     "ethics": {"tr": "etik-kurul/", "en": "en/ethics-committee/"},
     "journey": {"tr": "doktora-yolu/", "en": "en/phd-journey/"},
     "masters": {"tr": "yuksek-lisans-yolu/", "en": "en/masters-journey/"},
+    "practice": {"tr": "uygulama-dosyasi/", "en": "en/practice-dossier/"},
+    "notes": {"tr": "yontem-notlari/", "en": "en/method-notes/"},
     "faq": {"tr": "sss/", "en": "en/faq/"},
     "tools": {"tr": "araclar/", "en": "en/tools/"},
     "samplesize": {"tr": "araclar/orneklem-buyuklugu/", "en": "en/tools/sample-size/"},
@@ -122,6 +126,11 @@ def validate(site: dict, content: dict) -> None:
             for ch, label in FORBIDDEN.items():
                 if ch in text:
                     errors.append(f"{path}: {label} ({ch}) kullanılmış, '-' ya da virgül kullanın")
+            # Metin içi bağlantının adresi ilk ")" işaretinde biter ve kesme işareti tipografik olur:
+            # adreste parantez ya da kesme işareti varsa yüzde kodlamasıyla yazılmalı (%28, %29, %27).
+            for m in T._LINK.finditer(text):
+                if "(" in m.group(2) or "'" in m.group(2):
+                    errors.append(f"{path}: bağlantı adresinde parantez ya da kesme işareti var, %28 %29 %27 olarak yazın ({m.group(2)[:70]})")
 
     terms = content["glossary"]["term"]
     seen: dict[str, str] = {}
@@ -151,8 +160,21 @@ def validate(site: dict, content: dict) -> None:
             errors.append(f"resources: aynı adres iki kez var: {res['url']}")
         urls[res["url"]] = res["title"]
 
+    try:
+        errors += T.validate_tags(content)
+        errors += toolpages.validate_coverage(content)
+        errors += learnpages.validate(content)
+        errors += notepages.validate(content)
+    except (KeyError, ValueError) as err:
+        errors.append(f"uygulama dosyası: {err}")
+
     if errors:
         raise BuildError("İçerik hataları:\n  - " + "\n  - ".join(errors))
+
+
+def all_pages(content: dict) -> dict:
+    """Sabit sayfalar ve adresi içerikten türeyen sayfalar (uygulama dosyasının aşamaları)."""
+    return {**PAGES, **learnpages.extra_pages(content), **notepages.extra_pages(content)}
 
 
 def load_all() -> tuple[dict, dict]:
@@ -191,22 +213,23 @@ def build(out: Path, preview: bool = False) -> list[Path]:
     shutil.copytree(ROOT / "src" / "assets", out / "assets")
     versions = asset_versions(out / "assets")
 
+    pages = all_pages(content)
     written = []
-    for key, paths in PAGES.items():
+    for key, paths in pages.items():
         for lang in LANGS:
-            ctx = T.Ctx(lang=lang, key=key, site=site, content=content, pages=PAGES,
+            ctx = T.Ctx(lang=lang, key=key, site=site, content=content, pages=pages,
                         versions=versions, preview=preview)
             target = out / paths[lang] / "index.html"
             write(target, T.render_page(ctx))
             written.append(target)
 
     base_path = T.base_path(site["url"])
-    ctx404 = T.Ctx(lang="tr", key="home", site=site, content=content, pages=PAGES,
+    ctx404 = T.Ctx(lang="tr", key="home", site=site, content=content, pages=pages,
                    versions=versions, preview=preview, root_override=base_path)
     write(out / "404.html", T.render_404(ctx404))
     written.append(out / "404.html")
 
-    write(out / "sitemap.xml", T.sitemap(site, PAGES, LANGS))
+    write(out / "sitemap.xml", T.sitemap(site, pages, LANGS))
     write(out / "robots.txt", T.robots(site))
     write(out / "site.webmanifest", json.dumps(T.manifest(site), ensure_ascii=False, indent=2) + "\n")
     write(out / ".nojekyll", "")

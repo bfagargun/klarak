@@ -248,7 +248,7 @@ tr = [
   "Savunma sunumunu, birincil sonlanım noktasının sonucunu ilk beş dakikada söyleyecek biçimde kurun.",
 ]
 en = [
-  "Keep the checklist of the relevant reporting guideline beside you while writing: CONSORT for a randomized trial, STROBE for an observational study.",
+  "Keep the checklist of the relevant reporting guideline beside you while writing: CONSORT for a randomised trial, STROBE for an observational study.",
   "Leave time for the similarity report and the format check according to your institute's calendar.",
   "Build the defence talk so that the result for the primary endpoint is stated within the first five minutes.",
 ]

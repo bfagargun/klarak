@@ -1,0 +1,255 @@
+# Uygulama dosyası, 4. aşama: yürütme ve izleme. Araştırma KURGUSALDIR.
+# {v:GÖNÜLLÜ:alan} yer tutucusu kilitli veri dosyasındaki değeri getirir; "data" türündeki çizelgeler
+# tümüyle veri dosyasından üretilir. Gönüllü numaralarını elle değiştirmeyin.
+
+n = 4
+id = "yurutme-ve-izleme"
+id_en = "conduct-and-monitoring"
+domains = [4, 5]
+level = 2
+short = { tr = "Yürütme ve izleme", en = "Conduct and monitoring" }
+title = { tr = "Yürütme ve izleme", en = "Conduct and monitoring" }
+lead = { tr = "Merkezler açılır, gönüllüler alınır. Alım planın gerisinde kalır, izleyici yedi bulguyla döner ve iki ciddi advers olay bildirilir.", en = "The centres open and participants are enrolled. Recruitment falls behind plan, the monitor comes back with seven findings and two serious adverse events are reported." }
+story = { tr = [
+  "İlk gönüllü Merkez 1'de randomize edildi. Merkez 2 on bir gün, Merkez 3 yirmi dokuz gün sonra ilk gönüllüsünü aldı. Plan, {n} gönüllünün {rec_planned} günde alınmasıydı.",
+  "Protokol kâğıt üzerinde kusursuzdur; merkez ise yoğun bir polikliniktir. Formlar eski sürümden basılır, ziyaretler kayar, bir hafta sonu dolabın sıcaklığına kimse bakmaz. [İzleme](term:izleme) bu yüzden vardır: amaç hata bulmak değil, gönüllünün güvende ve verinin güvenilir olduğunu göstermektir.",
+  "Bu aşamada araştırma hâlâ kördür. Kollar A ve B olarak görünür; hangisinin Ürün K olduğunu kimse bilmez.",
+], en = [
+  "The first participant was randomised at Centre 1. Centre 2 enrolled its first participant eleven days later and Centre 3 twenty-nine days later. The plan was to enrol {n} participants in {rec_planned} days.",
+  "On paper the protocol is flawless; the centre is a busy outpatient clinic. Forms get printed from an old version, visits slip, and over one weekend nobody looks at the temperature of the cabinet. That is why [monitoring](term:izleme) exists: the aim is not to find fault but to show that participants are safe and the data can be trusted.",
+  "At this stage the trial is still blinded. The arms appear as A and B, and no one knows which is Product K.",
+] }
+output = { tr = ["İzleme raporu: sınıflanmış bulgular ve istenen işlemler", "Merkezin yanıtı: kök neden, düzeltici ve önleyici işlem", "İki ciddi advers olayın değerlendirmesi", "Alım gecikmesi için destekleyicinin gerekçeli kararı"], en = ["Monitoring report: classified findings and requested actions", "The centre's response: root cause, corrective and preventive action", "Assessment of the two serious adverse events", "The sponsor's reasoned decision on the recruitment delay"] }
+questions = { tr = [
+  "Yedi bulgudan hangisi gönüllünün güvenliğini, hangisi verinin güvenilirliğini tehdit ediyor? İzleyicinin sınıflamasına katılıyor musunuz?",
+  "2-021 numaralı gönüllü uygun olmadığı halde randomize edildi. Araştırmaya devam etmeli mi? Analizde kalmalı mı?",
+  "Baş dönmesi B kolunda daha sık. Bu körlüğü nasıl etkiler? Kim, neyi tahmin edebilir?",
+  "Alım altı ayda bitmedi. Üç seçenekten hangisi araştırmanın sorusunu değiştirir? Sürenin uzatılması onay gerektiren bir değişiklik midir? Yürürlükteki yönetmeliğe ve kılavuza bakarak yanıtlayın.",
+  "Kurtarma ölçütüyle ayrılan {rescue} gönüllünün {rescue_p} tanesi aynı koldadır. Körlük açılmadan bu tabloya kim bakmalıdır?",
+  "Merkez 3'teki dolapta duran ürün kullanılabilir mi? Buna kim, hangi bilgiyle karar verir?",
+], en = [
+  "Which of the seven findings threatens participant safety, and which the reliability of the data? Do you agree with the monitor's classification?",
+  "Participant 2-021 was randomised without being eligible. Should they continue in the study? Should they stay in the analysis?",
+  "Dizziness is more frequent in arm B. How does that affect the blind? Who could guess what?",
+  "Recruitment was not finished in six months. Which of the three options changes the question the study asks? Is extending the recruitment period a change that needs approval? Answer by consulting the regulation and guidance in force.",
+  "Of the {rescue} participants who left under the rescue criterion, {rescue_p} are in the same arm. Who should look at that table before the blind is broken?",
+  "Can the product kept in the cabinet at Centre 3 still be used? Who decides, and on what information?",
+] }
+related = { tr = [
+  "[Etik kurul: yürütme sırasındaki bildirimler](page:ethics#yurutme)",
+  "[Araştırmacı rehberi: Olur ve alım](page:guide#olur-ve-alim)",
+  "[Araştırmacı rehberi: Güvenlilik](page:guide#guvenlilik)",
+  "Sözlük: [izleme](term:izleme), [yoklama](term:yoklama), [denetim](term:denetim), [protokol sapması](term:protokol-sapmasi), [ciddi advers olay](term:ciddi-advers-olay), [şüpheli beklenmeyen ciddi advers reaksiyon](term:supheli-beklenmeyen-ciddi-advers-reaksiyon), [kaynak belge](term:kaynak-belge), [uyunç](term:uyunc), [bağımsız veri izleme komitesi](term:bagimsiz-veri-izleme-komitesi)",
+], en = [
+  "[Ethics committee: notifications during conduct](page:ethics#conduct)",
+  "[Researcher's guide: Consent and recruitment](page:guide#consent-and-recruitment)",
+  "[Researcher's guide: Safety](page:guide#safety)",
+  "Glossary: [monitoring](term:izleme), [audit](term:yoklama), [inspection](term:denetim), [protocol deviation](term:protokol-sapmasi), [serious adverse event](term:ciddi-advers-olay), [suspected unexpected serious adverse reaction](term:supheli-beklenmeyen-ciddi-advers-reaksiyon), [source document](term:kaynak-belge), [adherence](term:uyunc), [independent data monitoring committee](term:bagimsiz-veri-izleme-komitesi)",
+] }
+
+[[task]]
+role = "sponsor"
+text = { tr = "Alım gecikmesi için üç seçeneği değerlendirir: süreyi uzatmak, dördüncü bir merkez açmak ya da uygunluk ölçütlerini genişletmek. Kararını gerekçesiyle yazar.", en = "Weighs three options for the recruitment delay: extending the period, opening a fourth centre or widening the eligibility criteria. Writes down the decision and its reasons." }
+
+[[task]]
+role = "investigator"
+text = { tr = "İki ciddi advers olayı değerlendirir: ciddiyet ölçütü, ürünle ilişki ve yapılan işlem.", en = "Assesses the two serious adverse events: seriousness criterion, relationship to the product and action taken." }
+
+[[task]]
+role = "coordinator"
+text = { tr = "İzleme bulgularına merkezin yanıtını yazar: her bulgu için kök neden, düzeltici işlem ve yinelenmesini önleyecek işlem.", en = "Writes the centre's response to the monitoring findings: root cause, corrective action and preventive action for each." }
+
+[[task]]
+role = "monitor"
+text = { tr = "Bulguları sınıflar, izleme raporunu yazar ve hangi bulgunun destekleyiciye aynı gün iletileceğine karar verir.", en = "Classifies the findings, writes the monitoring report and decides which finding goes to the sponsor the same day." }
+
+[[task]]
+role = "ethics"
+text = { tr = "Ciddi advers olaydan sonra olur formundaki değişikliği değerlendirir: devam eden gönüllülere ne söylenmeli, yeniden olur alınmalı mı.", en = "Reviews the change to the consent form after the serious adverse event: what continuing participants should be told, and whether they should consent again." }
+
+[[task]]
+role = "data"
+text = { tr = "Protokol sapmaları kütüğünü tutar ve hangi sapmanın analiz kümelerini etkileyebileceğini işaretler. Karar beşinci aşamada verilir.", en = "Keeps the protocol deviation log and flags which deviations could affect the analysis sets. The decision is taken in stage five." }
+
+[[task]]
+role = "statistician"
+text = { tr = "Kör kalarak alımı ve ayrılmaları izler. Yüzde 10 kayıp varsayımının tutup tutmadığını destekleyiciye bildirir.", en = "Follows recruitment and withdrawals while staying blinded. Tells the sponsor whether the assumed 10% loss is holding." }
+
+# ------------------------------------------------------------------ belgeler
+
+[[doc]]
+id = "recruitment"
+kind = "figure"
+figure = "recruitment"
+title = { tr = "Gönüllü alımı: plan ve gerçekleşen", en = "Recruitment: planned and actual" }
+text = { tr = [
+  "Planlanan sürenin sonunda, {rec_planned}. günde, {rec_at_planned} gönüllü randomize edilmişti (hedefin %{rec_pct} kadarı). Son gönüllü {rec_last}. günde alındı.",
+], en = [
+  "At the end of the planned period, on day {rec_planned}, {rec_at_planned} participants had been randomised ({rec_pct}% of the target). The last participant was enrolled on day {rec_last}.",
+] }
+label = { tr = "Şekil 2", en = "Figure 2" }
+caption = { tr = "Randomize edilen gönüllülerin birikimli sayısı. Kesikli çizgi planı, kalın çizgi toplamı, ince çizgiler merkezleri gösterir.", en = "Cumulative number of participants randomised. The dashed line shows the plan, the thick line the total and the thin lines the centres." }
+aria = { tr = "Çizgi grafik: planlanan alım {rec_planned} günde {n} gönüllüdür. Gerçekleşen alım {rec_planned}. günde {rec_at_planned} gönüllüye, {rec_last}. günde {n} gönüllüye ulaşır.", en = "Line chart: planned recruitment is {n} participants in {rec_planned} days. Actual recruitment reaches {rec_at_planned} participants on day {rec_planned} and {n} on day {rec_last}." }
+axis_x = { tr = "Araştırma günü", en = "Study day" }
+axis_y = { tr = "Randomize edilen gönüllü", en = "Participants randomised" }
+plan = { tr = "Plan", en = "Plan" }
+total = { tr = "Toplam", en = "Total" }
+centre = { tr = "Merkez", en = "Centre" }
+planned_end = { tr = "Planlanan bitiş", en = "Planned end" }
+
+[[doc]]
+id = "centres"
+kind = "data"
+table = "centres"
+title = { tr = "Merkezlere göre alım", en = "Recruitment by centre" }
+heads = { tr = ["Merkez", "İlk randomizasyon (gün)", "Son randomizasyon (gün)", "Randomize edilen", "Ayda ortalama", "Tamamlayan"], en = ["Centre", "First randomisation (day)", "Last randomisation (day)", "Randomised", "Mean per month", "Completed"] }
+centre = { tr = "Merkez", en = "Centre" }
+total = { tr = "Toplam", en = "Total" }
+
+[[doc]]
+id = "monitoring-plan"
+kind = "table"
+title = { tr = "İzleme planı", en = "Monitoring plan" }
+intro = { tr = "Her veriyi her merkezde denetlemek ne mümkündür ne de gereklidir. Plan, birinci aşamada belirlenen kritik noktalara yoğunlaşır.", en = "Checking every data point at every centre is neither possible nor necessary. The plan concentrates on the critical factors identified in stage one." }
+heads = { tr = ["Ne", "Ne kadar", "Nasıl"], en = ["What", "How much", "How"] }
+
+[[doc.row]]
+tr = ["Bilgilendirilmiş olur", "Her gönüllü", "İmzalar, tarihler ve formun sürümü merkezde denetlenir."]
+en = ["Informed consent", "Every participant", "Signatures, dates and the version of the form are checked on site."]
+
+[[doc.row]]
+tr = ["Uygunluk ölçütleri", "Her gönüllü", "Kaynak belgeyle karşılaştırılır."]
+en = ["Eligibility criteria", "Every participant", "Compared with source documents."]
+
+[[doc.row]]
+tr = ["Başlangıç ve 8. hafta kan basıncı", "Her gönüllü", "Olgu rapor formundaki değer, cihaz dökümüyle karşılaştırılır."]
+en = ["Baseline and week 8 blood pressure", "Every participant", "The value in the case report form is compared with the device printout."]
+
+[[doc.row]]
+tr = ["Ciddi advers olaylar", "Her olay", "Bildirim zamanı ve kaynak belge denetlenir."]
+en = ["Serious adverse events", "Every event", "Time of reporting and source documents are checked."]
+
+[[doc.row]]
+tr = ["Araştırma ürünü", "Her ziyaret", "Teslim alma, saklama, verme ve iade kayıtları; sıcaklık kaydı."]
+en = ["Study product", "Every visit", "Receipt, storage, dispensing and return records; temperature log."]
+
+[[doc.row]]
+tr = ["Diğer veriler", "Gönüllülerin beşte biri", "Örneklemle seçilir; sorun çıkan merkezde oran artırılır."]
+en = ["Other data", "One participant in five", "Chosen by sampling; the proportion is raised at a centre where problems appear."]
+
+[[doc.row]]
+tr = ["Merkezler arası eğilimler", "Sürekli", "Veri tabanından uzaktan izlenir: eksik veri, ziyaret gecikmeleri, olağan dışı değerler."]
+en = ["Trends across centres", "Continuously", "Followed remotely from the database: missing data, late visits, unusual values."]
+
+[[doc]]
+id = "findings"
+kind = "table"
+title = { tr = "İzleme raporundan bulgular", en = "Findings from the monitoring report" }
+intro = { tr = "İzleyici üç merkezdeki ziyaretlerinden yedi bulguyla döndü. Sınıflama izleyicinin önerisidir; destekleyicinin yönergesi üç düzey tanımlar: kritik, majör ve minör.", en = "The monitor came back from visits to the three centres with seven findings. The classification is the monitor's proposal; the sponsor's procedure defines three levels: critical, major and minor." }
+heads = { tr = ["Konu", "Bulgu", "Sınıf", "İstenen işlem"], en = ["Subject", "Finding", "Class", "Action requested"] }
+
+[[doc.row]]
+tr = ["Olur", "3-018 numaralı gönüllü, olur formunun 1.2 sürümü yürürlüğe girdikten sonra 1.1 sürümünü imzalamış. Yeni sürüm, 1-002 numaralı gönüllüdeki ciddi advers olaydan sonra bayılma riskini eklemişti.", "Majör", "Gönüllüye yeni bilgi verilir ve 1.2 sürümüyle yeniden olur alınır. Merkezdeki eski sürümler toplanır."]
+en = ["Consent", "Participant 3-018 signed version 1.1 of the consent form after version 1.2 had come into force. The new version had added the risk of fainting after the serious adverse event in participant 1-002.", "Major", "The participant is given the new information and consents again with version 1.2. Old versions at the centre are collected."]
+
+[[doc.row]]
+tr = ["Uygunluk", "2-021 numaralı gönüllünün başlangıç sistolik kan basıncı {v:2-021:sbp_0} mmHg; alt sınır 140. Gönüllü randomize edilmiş.", "Majör", "Sapma kaydedilir ve destekleyiciye bildirilir. Merkez ekibi uygunluk ölçütleri konusunda yeniden eğitilir."]
+en = ["Eligibility", "Participant 2-021 had a baseline systolic blood pressure of {v:2-021:sbp_0} mmHg; the lower limit is 140. The participant was randomised.", "Major", "The deviation is recorded and reported to the sponsor. The site team is retrained on the eligibility criteria."]
+
+[[doc.row]]
+tr = ["Ziyaret penceresi", "3-011 numaralı gönüllünün 8. hafta ziyareti randomizasyondan {v:3-011:gap} gün sonra yapılmış; pencere 49-63 gün.", "Minör", "Sapma kaydedilir. Merkez ziyaret hatırlatmalarını gözden geçirir."]
+en = ["Visit window", "Participant 3-011 had the week 8 visit {v:3-011:gap} days after randomisation; the window is 49-63 days.", "Minor", "The deviation is recorded. The centre reviews its visit reminders."]
+
+[[doc.row]]
+tr = ["Güvenlilik bildirimi", "1-002 numaralı gönüllüdeki ciddi advers olay, merkezin öğrenmesinden dört gün sonra destekleyiciye bildirilmiş. Protokol 24 saat içinde bildirim ister.", "Majör", "Merkez ekibi yeniden eğitilir. Bildirim formu ve iletişim bilgisi merkez dosyasının başına konur."]
+en = ["Safety reporting", "The serious adverse event in participant 1-002 was reported to the sponsor four days after the centre learned of it. The protocol requires reporting within 24 hours.", "Major", "The site team is retrained. The reporting form and contact details are placed at the front of the site file."]
+
+[[doc.row]]
+tr = ["Uyunç", "Beş gönüllüde tablet sayımına göre uyunç %80'in altında: {low_adherence_ids}. Nedenleri kaydedilmemiş.", "Minör", "Nedenler gönüllülere sorulur ve kaynak belgeye yazılır. 4. hafta ziyaretine uyunç görüşmesi eklenir."]
+en = ["Adherence", "Five participants have adherence below 80% by tablet count: {low_adherence_ids}. The reasons were not recorded.", "Minor", "Participants are asked for the reasons, which are written in the source documents. An adherence discussion is added to the week 4 visit."]
+
+[[doc.row]]
+tr = ["Ürünün saklanması", "Merkez 3'te ürün dolabının sıcaklık kaydında, bir hafta sonuna denk gelen iki günlük boşluk var.", "Majör", "Destekleyicinin kalite birimi karar verene kadar o dolaptaki ürün kullanılmaz."]
+en = ["Product storage", "At Centre 3 the temperature log of the product cabinet has a two-day gap over a weekend.", "Major", "The product in that cabinet is not used until the sponsor's quality unit has decided."]
+
+[[doc.row]]
+tr = ["Görev dağılımı", "Merkez 2'de kan basıncı ölçümlerinin bir bölümünü yapan hemşire görev dağılımı çizelgesinde yok; protokol eğitimi kaydı da bulunmuyor.", "Majör", "Hemşire eğitilir ve çizelgeye eklenir. Yaptığı ölçümler sorumlu araştırmacıyla birlikte gözden geçirilir."]
+en = ["Delegation", "At Centre 2 a nurse who took some of the blood pressure measurements is not on the delegation log, and there is no record of protocol training.", "Major", "The nurse is trained and added to the log. The measurements they took are reviewed with the principal investigator."]
+
+[[doc]]
+id = "deviations"
+kind = "data"
+table = "deviations"
+title = { tr = "Protokol sapmaları kütüğü", en = "Protocol deviation log" }
+intro = { tr = "Kütük veri dosyasından çıkarılmıştır: uygunluk ölçütü, ziyaret penceresi ve uyunç kuralları her gönüllüye uygulanmıştır. Bir sapmanın kaydedilmesi, gönüllünün analizden çıkarılması demek değildir.", en = "The log is derived from the data file: the eligibility, visit window and adherence rules were applied to every participant. Recording a deviation does not mean removing the participant from the analysis." }
+heads = { tr = ["Gönüllü", "Merkez", "Sapma", "Ayrıntı"], en = ["Participant", "Centre", "Deviation", "Detail"] }
+
+[doc.rules]
+eligibility = { tr = "Uygunluk ölçütü", en = "Eligibility criterion" }
+eligibility_detail = { tr = "Başlangıç sistolik kan basıncı {value} mmHg; alt sınır 140", en = "Baseline systolic blood pressure {value} mmHg; lower limit 140" }
+window = { tr = "Ziyaret penceresi", en = "Visit window" }
+window_detail = { tr = "8. hafta ziyareti randomizasyondan {value} gün sonra; pencere 49-63 gün", en = "Week 8 visit {value} days after randomisation; window 49-63 days" }
+adherence = { tr = "Uyunç", en = "Adherence" }
+adherence_detail = { tr = "Tablet sayımına göre %{value}; alt sınır %80", en = "{value}% by tablet count; lower limit 80%" }
+
+[[doc]]
+id = "safety-blind"
+kind = "data"
+table = "safety_blind"
+title = { tr = "Güvenlilik verisi, kol kodlarıyla", en = "Safety data by arm code" }
+intro = { tr = "Araştırma sürerken güvenlilik verisi kol kodlarıyla izlenir. Tabloya bakın: hangi kolun Ürün K olduğunu tahmin edebilir misiniz? Edebiliyorsanız merkezdeki hekim de edebilir.", en = "While the trial is running, safety data are followed by arm code. Look at the table: can you guess which arm is Product K? If you can, so can the doctor at the centre." }
+heads = { tr = ["Gösterge", "A kolu", "B kolu"], en = ["Measure", "Arm A", "Arm B"] }
+
+[doc.rows]
+n = { tr = "Randomize edilen gönüllü", en = "Participants randomised" }
+ae_any = { tr = "En az bir advers olay bildiren", en = "Reporting at least one adverse event" }
+ae_events = { tr = "Advers olay sayısı", en = "Number of adverse events" }
+dizzy = { tr = "Baş dönmesi bildiren", en = "Reporting dizziness" }
+sae = { tr = "Ciddi advers olay bildiren", en = "Reporting a serious adverse event" }
+ae_left = { tr = "Advers olay nedeniyle ayrılan", en = "Left because of an adverse event" }
+rescue = { tr = "Kurtarma ölçütüyle ayrılan", en = "Left under the rescue criterion" }
+
+[[doc]]
+id = "sae"
+kind = "cases"
+title = { tr = "İki ciddi advers olay", en = "Two serious adverse events" }
+intro = { tr = "Her olay için dört soruyu yanıtlayın: Ciddi mi ve hangi ölçüte göre? Ürünle ilişkili olabilir mi? Araştırma broşürüne göre beklenen bir olay mı? Kime, ne kadar sürede bildirilir?", en = "Answer four questions for each event: Is it serious, and by which criterion? Could it be related to the product? Is it expected according to the investigator's brochure? To whom is it reported, and how quickly?" }
+
+[[doc.case]]
+id = "1-002"
+title = { tr = "Gönüllü 1-002", en = "Participant 1-002" }
+text = { tr = "{v:1-002:age} yaşında kadın, kol kodu {v:1-002:arm}. 4. hafta ziyaretinde iki kez baş dönmesi olduğunu söyledi; sistolik kan basıncı {v:1-002:sbp_4} mmHg idi. Beşinci haftada evde ayağa kalkarken bayıldı. Acil servise götürüldü, bir gece gözlem altında tutuldu ve ertesi gün taburcu edildi. Sorumlu araştırmacı ürünü kesti.", en = "A woman aged {v:1-002:age}, arm code {v:1-002:arm}. At the week 4 visit she said she had felt dizzy twice; her systolic blood pressure was {v:1-002:sbp_4} mmHg. In week five she fainted at home on standing up. She was taken to the emergency department, kept under observation overnight and discharged the next day. The principal investigator stopped the product." }
+
+[[doc.case]]
+id = "3-016"
+title = { tr = "Gönüllü 3-016", en = "Participant 3-016" }
+text = { tr = "{v:3-016:age} yaşında kadın, kol kodu {v:3-016:arm}. Altıncı haftada karın ağrısıyla acil servise başvurdu. Akut apandisit tanısıyla ameliyat edildi ve iki gün hastanede kaldı. Ürüne ameliyat günü ara verildi, sonra devam edildi. Gönüllü araştırmayı tamamladı.", en = "A woman aged {v:3-016:age}, arm code {v:3-016:arm}. In week six she went to the emergency department with abdominal pain. She was operated on for acute appendicitis and stayed in hospital for two days. The product was interrupted on the day of surgery and then resumed. She completed the study." }
+
+[doc.fold]
+tr = [
+  "**1-002.** Ciddidir, çünkü hastaneye yatış gerektirdi. İlişki dışlanamaz: ürünün kan basıncını düşürmesi bekleniyor, gönüllü daha önce baş dönmesi bildirmiş ve zamanlama uyumlu. Araştırma broşüründe baş dönmesi var, bayılma yok; olay beklenmeyen bir olaydır.",
+  "Gönüllü Ürün K alıyorsa bu bir [şüpheli beklenmeyen ciddi advers reaksiyondur](term:supheli-beklenmeyen-ciddi-advers-reaksiyon). Ölümle sonuçlanmadığı ve yaşamı tehdit etmediği için 15 gün içinde bildirilir. Bunun için destekleyicinin güvenlilik birimi yalnızca bu gönüllünün kolunu öğrenir; araştırma ekibi kör kalır.",
+  "**3-016.** Ciddidir, çünkü hastaneye yatış gerektirdi. Sorumlu araştırmacı ürünle ilişkili görmedi: akut apandisit için akla yatkın bir mekanizma yok. İlişkili olmadığı için hızlandırılmış bildirim gerekmez. Olay yine de kaydedilir ve destekleyiciye protokoldeki sürede bildirilir.",
+  "İki olayda da ilk karar merkezdedir. Kol kodunu bilmeden ilişki değerlendirmesi yapmak, kör araştırmanın olağan halidir.",
+]
+en = [
+  "**1-002.** It is serious because it required admission to hospital. A relationship cannot be excluded: the product is expected to lower blood pressure, the participant had already reported dizziness and the timing fits. The investigator's brochure lists dizziness but not fainting, so the event is unexpected.",
+  "If the participant is on Product K this is a [suspected unexpected serious adverse reaction](term:supheli-beklenmeyen-ciddi-advers-reaksiyon). As it was neither fatal nor life-threatening it is reported within 15 days. For that purpose the sponsor's safety unit learns the arm of this participant only; the study team stays blinded.",
+  "**3-016.** It is serious because it required admission to hospital. The principal investigator judged it unrelated to the product: there is no plausible mechanism for acute appendicitis. Being unrelated, it does not need expedited reporting. The event is still recorded and reported to the sponsor within the time set in the protocol.",
+  "In both cases the first judgement is made at the centre. Assessing a relationship without knowing the arm code is the normal state of affairs in a blinded trial.",
+]
+
+[[doc]]
+id = "withdrawals"
+kind = "data"
+table = "withdrawals"
+title = { tr = "Araştırmadan ayrılanlar", en = "Participants who left the study" }
+intro = { tr = "Araştırmayı {left} gönüllü tamamlamadı. Çizelge kör veriden çıkarılmıştır. Nedenlerin kollara dağılımına bakın; altıncı aşamada bu tabloya geri döneceksiniz.", en = "{left} participants did not complete the study. The table is drawn from the blinded data. Look at how the reasons are spread across the arms; you will come back to this table in stage six." }
+heads = { tr = ["Gönüllü", "Kol kodu", "Neden", "Başlangıç sistolik", "4. hafta sistolik"], en = ["Participant", "Arm code", "Reason", "Baseline systolic", "Week 4 systolic"] }
+missing = { tr = "ölçüm yok", en = "no measurement" }
+
+[doc.reasons]
+rescue = { tr = "Kurtarma ölçütü", en = "Rescue criterion" }
+ae = { tr = "Advers olay", en = "Adverse event" }
+consent = { tr = "Olurun geri çekilmesi", en = "Withdrawal of consent" }
+lost = { tr = "Takipten çıkma", en = "Lost to follow-up" }

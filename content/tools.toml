@@ -21,42 +21,56 @@ related_intro = { tr = "Her araç, sitedeki bir rehberin kısa yoludur. Ayrınt�
 
 [[hub.tool]]
 page = "samplesize"
+domain = 1
+level = 2
 kind = { tr = "Hesaplayıcı", en = "Calculator" }
 title = { tr = "Örneklem büyüklüğü", en = "Sample size" }
 text = { tr = "İki ortalama, eşleştirilmiş ölçüm, iki oran ya da tek bir oranın kestirimi için gereken katılımcı sayısı. Protokole yazılacak cümleyi de hazırlar.", en = "Participants needed to compare two means, paired measurements or two proportions, or to estimate a single proportion. It also drafts the sentence for the protocol." }
 
 [[hub.tool]]
 page = "route"
+domain = 3
+level = 1
 kind = { tr = "Yol bulucu", en = "Route finder" }
 title = { tr = "Başvuru yolu bulucu", en = "Application route finder" }
 text = { tr = "Birkaç soruyla araştırmanızın türünü belirler; hangi kurula başvurulacağını ve dayanağını gösterir.", en = "A few questions settle what kind of study you have, then show which committee to apply to and on what basis." }
 
 [[hub.tool]]
 page = "reporting"
+domain = 8
+level = 1
 kind = { tr = "Bulucu", en = "Finder" }
 title = { tr = "Raporlama kılavuzu bulucu", en = "Reporting guideline finder" }
 text = { tr = "Çalışma türünüze uyan raporlama kılavuzu: CONSORT, STROBE, PRISMA ve EQUATOR ağının en çok kullanılan diğer kılavuzları.", en = "The reporting guideline that fits your study type: CONSORT, STROBE, PRISMA and the other guidelines most used in the EQUATOR network." }
 
 [[hub.tool]]
 page = "stattest"
+domain = 1
+level = 2
 kind = { tr = "Seçici", en = "Chooser" }
 title = { tr = "İstatistiksel test seçici", en = "Statistical test chooser" }
 text = { tr = "Sonuç değişkeninin türüne ve karşılaştırmanın yapısına göre en sık kullanılan testi gösterir.", en = "Shows the test most often used for your type of outcome and the structure of your comparison." }
 
 [[hub.tool]]
 page = "plan"
+domain = 1
+level = 1
 kind = { tr = "Şablon", en = "Template" }
 title = { tr = "Bir sayfalık araştırma planı", en = "One-page research plan" }
 text = { tr = "Araştırma sorusundan takvime on dört başlık. Doldurun, yazdırın, danışmanınızla görüşmeye götürün.", en = "Fourteen headings from the research question to the timeline. Fill it in, print it and take it to your supervisor." }
 
 [[hub.tool]]
 page = "checklist"
+domain = 5
+level = 1
 kind = { tr = "Liste", en = "Checklist" }
 title = { tr = "Başvuru denetim listesi", en = "Application checklist" }
 text = { tr = "Etik kurul dosyasında bulunması gerekenler ve göndermeden önceki son denetim. İşaretledikleriniz tarayıcınızda saklanır.", en = "What an ethics committee dossier should contain and the final check before you send it. Your ticks are kept in your browser." }
 
 [[hub.tool]]
 page = "competency"
+domain = 7
+level = 1
 kind = { tr = "Öz değerlendirme", en = "Self-assessment" }
 title = { tr = "Yeterlilik haritası", en = "Competency map" }
 text = { tr = "Klinik araştırma yeterliliklerinin sekiz alanında kendinizi değerlendirin, hedef koyun ve gelişim planınızı yazdırın.", en = "Rate yourself in the eight domains of clinical research competency, set targets and print your development plan." }

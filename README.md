@@ -1,6 +1,6 @@
 # Klarak
 
-Klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesi: araştırmacı rehberi, etik kurul rehberi, sık sorulan sorular, araştırmacı araçları (örneklem büyüklüğü, başvuru yolu, raporlama kılavuzu, istatistiksel test, araştırma planı, denetim listesi), yeterlilik haritası, seçilmiş kaynaklar, iki dilli terimler sözlüğü, doktora ve yüksek lisans yolu, programın tanıtımı ve site içi arama.
+Klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesi: araştırmacı rehberi, etik kurul rehberi, uygulama dosyası (kurgusal bir araştırmanın altı aşaması), yöntem notları, sık sorulan sorular, araştırmacı araçları (örneklem büyüklüğü, başvuru yolu, raporlama kılavuzu, istatistiksel test, araştırma planı, denetim listesi), yeterlilik haritası, seçilmiş kaynaklar, iki dilli terimler sözlüğü, doktora ve yüksek lisans yolu, programın tanıtımı ve site içi arama.
 
 Adres: <https://besimagargun.com/klarak/> (geçici adres; site şimdilik arama motorlarına kapalıdır).
 
@@ -22,23 +22,30 @@ Bu komut siteyi üretir ve `http://127.0.0.1:8000` adresinde açar. Bir dosyayı
 
 | Dosya | Ne işe yarar |
 | --- | --- |
-| `site.toml` | Sitenin adı, adresi, iletişim kanalı, son gözden geçirme tarihi |
+| `site.toml` | Sitenin adı, adresi, iletişim kanalı, kaynakların gözden geçirilme tarihi (`reviewed`) ve sitenin güncellenme tarihi (`updated`) |
 | `content/guide.toml` | Araştırmacı rehberi (dört evre, on iki adım, tasarım tablosu) |
 | `content/ethics.toml` | Etik kurul rehberi (başvuru yolları, dosya, süreç, süreler, kaynaklar) |
 | `content/journey.toml` | Doktora yolu (çizelge, aşamalar, kontrol listesi) |
 | `content/masters.toml` | Yüksek lisans yolu (çizelge, altı aşama, yönetmelik maddeleri) |
 | `content/faq.toml` | Sık sorulan sorular (başlıklar ve sorular) |
 | `content/tools.toml` | Araçların bütün metinleri: araçlar sayfası, hesaplayıcı, yol bulucu, raporlama kılavuzları, test çizelgesi, plan şablonu, denetim listesi |
-| `content/competency.toml` | Yeterlilik haritası (sekiz alan, düzeyler, kaynak ve lisans notu) |
+| `content/competency.toml` | Yeterlilik haritası (sekiz alan, düzeyler, içeriğin alanlara dağılımı, kaynak ve lisans notu) |
+| `content/practice.toml`, `content/practice_1.toml` ... `practice_6.toml` | Uygulama dosyası: genel sayfa ve altı aşama (belgeler, rol görevleri, tartışma soruları) |
+| `content/notes.toml`, `content/note_*.toml` | Yöntem notları: dizin sayfası ve her not için bir dosya |
 | `content/search.toml` | Arama sayfasının metinleri |
 | `content/resources.toml` | Kaynak rehberi (başlıklar ve kaynaklar) |
 | `content/glossary.toml` | Sözlük (konular ve terimler) |
 | `content/program.toml` | Program sayfası (programlar, hocalar, resmî sayfalar) |
-| `content/home.toml` | Ana sayfa metinleri, bölüm kartları, dört ilke, yol haritası |
+| `content/home.toml` | Ana sayfa metinleri, bölüm kartları, "Uygulayarak öğrenin" bölümü, dört ilke, yol haritası |
 | `content/about.toml`, `content/contribute.toml` | Hakkında ve Katkı sayfaları |
 | `content/ui.toml` | Menü, alt bilgi ve düğme metinleri |
 | `src/templates.py` | Sayfa şablonları ve çizimler (logo, orman grafiği, çizelge) |
 | `src/toolpages.py` | Araçların, yeterlilik haritasının, soruların ve aramanın şablonları; arama dizini |
+| `src/learnpages.py` | Uygulama dosyasının şablonları ve şekilleri (tasarım şeması, gönüllü akışı, alım eğrisi, değişim dağılımı, duyarlılık grafiği) |
+| `src/notepages.py` | Yöntem notlarının şablonları ve şekilleri (durdurma sınırları, PRECIS-2 çarkı) |
+| `src/practicecalc.py`, `src/stats.py` | Uygulama dosyasındaki bütün sayıları veri dosyasından hesaplar (yalnızca standart kitaplık) |
+| `src/assets/data/` | Kurgusal KURGU-1 araştırmasının veri dosyaları: ham ve kilitli (CSV) |
+| `src/assets/css/learn.css` | Uygulama dosyası ve yöntem notlarının stili (yalnızca o sayfalarda yüklenir) |
 | `src/assets/` | Stil, betik, yazı tipleri, görseller |
 | `src/assets/js/calc.js` | Örneklem büyüklüğü hesabının çekirdeği (arayüzden bağımsız, sınanabilir) |
 | `src/assets/js/tools.js` | Araçların arayüzü: hesaplayıcı, yol bulucu, test seçici, plan, listeler, harita, arama |
@@ -49,7 +56,11 @@ Bu komut siteyi üretir ve `http://127.0.0.1:8000` adresinde açar. Bir dosyayı
 | `tools/calc_reference.json` | SciPy ile üretilmiş başvuru değerleri |
 | `tools/make_calc_reference.py` | Başvuru değerlerini yeniden üretir (yalnızca hesap değişirse gerekir) |
 | `tools/make_fonts.py` | Yazı tiplerini hazırlar (yalnızca yazı tipi değişirse gerekir) |
-| `.github/workflows/deploy.yml` | Hesap sınaması, üretim ve yayın |
+| `tools/make_practice_data.py` | Kurgusal veri kümesini üretir (yalnızca veri yeniden kurulacaksa gerekir) |
+| `tools/test_practice.py` | Veri kümesini ve sayfalardaki analizleri başvuru değerleriyle sınar (yayından önce çalışır) |
+| `tools/practice_reference.json` | SciPy ve NumPy ile üretilmiş başvuru değerleri |
+| `tools/make_practice_reference.py` | Bu başvuru değerlerini yeniden üretir (yalnızca veri ya da hesap değişirse gerekir) |
+| `.github/workflows/deploy.yml` | Hesap ve veri sınamaları, üretim ve yayın |
 | `.github/workflows/links.yml` | Haftalık dış bağlantı denetimi |
 
 `dist/` klasörü üretilir, depoya girmez.
@@ -67,11 +78,13 @@ org = "Yayımlayan kurum"
 year = 2025
 url = "https://..."
 cat = "core"
+domain = 4
+level = 1
 langs = ["en"]
 note = { tr = "Bir iki cümleyle ne işe yaradığı.", en = "What it is for, in a sentence or two." }
 ```
 
-`cat` şu başlıklardan biridir: `core`, `ethics`, `turkiye`, `reporting`, `registries`, `evidence`, `stats`, `training`, `publishing`. Kayıt ya da ücret gerekiyorsa `access = { tr = "...", en = "..." }` satırı eklenir. Kaynaklar sayfada dosyadaki sırayla görünür.
+`cat` şu başlıklardan biridir: `core`, `ethics`, `turkiye`, `reporting`, `registries`, `evidence`, `stats`, `training`, `publishing`. Kayıt ya da ücret gerekiyorsa `access = { tr = "...", en = "..." }` satırı eklenir. `domain` ve `level` yeterlilik etiketidir (aşağıda "Yeterlilik etiketleri"). Kaynaklar sayfada dosyadaki sırayla görünür.
 
 ### Terim eklemek
 
@@ -83,13 +96,15 @@ id = "ornek-terim"
 tr = "Örnek terim"
 en = "Example term"
 group = "design"
+domain = 1
+level = 1
 see = ["randomizasyon"]
 [term.def]
 tr = "Türkçe tanım."
 en = "English definition."
 ```
 
-`id` küçük harfli ve Türkçe karaktersiz yazılır; terimin kalıcı adresi olur, sonradan değiştirmeyin. `group` şunlardan biridir: `design`, `ethics`, `conduct`, `stats`, `evidence`. İsteğe bağlı alanlar: `abbr_tr`, `abbr_en` (kısaltma), `aka_tr`, `aka_en` (diğer adlar), `see` (ilgili terimlerin `id` değerleri). Sıralama kendiliğinden yapılır.
+`id` küçük harfli ve Türkçe karaktersiz yazılır; terimin kalıcı adresi olur, sonradan değiştirmeyin. `group` şunlardan biridir: `design`, `ethics`, `conduct`, `stats`, `evidence`. `domain` ve `level` yeterlilik etiketidir. İsteğe bağlı alanlar: `abbr_tr`, `abbr_en` (kısaltma), `aka_tr`, `aka_en` (diğer adlar), `see` (ilgili terimlerin `id` değerleri). Sıralama kendiliğinden yapılır.
 
 ### Soru eklemek
 
@@ -147,6 +162,38 @@ Sekiz alan `content/competency.toml` içindeki `[[domain]]` bloklarındadır. Al
 
 Öz değerlendirme yanıtları yalnızca ziyaretçinin tarayıcısında durur. Bu sayfaya yanıtları bir sunucuya gönderen bir özellik eklenmez.
 
+### Yeterlilik etiketleri
+
+Her kaynak, terim, rehber adımı, araç, yöntem notu ve uygulama dosyası aşaması çerçevenin bir alanına ve bir düzeyine bağlanır:
+
+- `domain`: alan numarası, 1-8 (`content/competency.toml` içindeki `[[domain]]` bloklarının `id` değeri).
+- `level`: 1 temel, 2 yetkin, 3 ileri.
+
+Bir öğe birden çok alana değiyorsa en çok ilgili olduğu alan yazılır. Uygulama dosyasının aşamaları `domains = [1, 4]` biçiminde iki alan alabilir. Etiketi olmayan bir kaynak, terim, rehber adımı ya da araç varsa `build.py` hata verir.
+
+Etiketler kaynaklar ve sözlük sayfalarında süzgeç olur (`?d=3` alanı, `?l=1` düzeyi seçili açar) ve yeterlilik haritasındaki dağılım çizelgelerini besler. Çizelgelerdeki sayılar içerikten hesaplanır. Çizelgenin altındaki yorum (`[coverage]` içindeki `gap`) elle yazılmıştır; dağılım değişip yorum yanlış kalırsa `build.py` uyarır.
+
+Etiketleri ve alanların kısa adlarını (`short`) bu site vermiştir; çerçevenin kendisinde içerik eşleştirmesi yoktur. Sayfada bu açıkça yazar.
+
+### Uygulama dosyası
+
+Dosya tek bir kurgusal araştırmanın (KURGU-1) çevresinde döner. Araştırma, ürün, merkezler, gönüllüler ve sayıların tümü öğretim amacıyla üretilmiştir; her sayfa bunu en üstte söyler. Bu not kaldırılmaz.
+
+- Genel sayfa `content/practice.toml`, aşamalar `content/practice_1.toml` ... `practice_6.toml` dosyalarındadır. Bir aşamada belgeler `[[doc]]`, rol görevleri `[[task]]`, tartışma soruları `questions` içindedir.
+- Belge türleri (`kind`): `kv` (iki sütunlu özet), `table`, `list`, `text`, `cols`, `schedule` (değerlendirme çizelgesi), `excerpt`, `qa`, `cases`, `queries`, `code`, `figure`, `data`.
+- Sayılar elle yazılmaz. Metindeki `{est}`, `{lo}`, `{p}` gibi yer tutucular site üretilirken `src/assets/data/kurgu-1-kilitli.csv` dosyasından hesaplanır (`src/learnpages.py` içindeki `values`). Bilinmeyen bir yer tutucu yazılırsa `build.py` hata verir.
+- Veri dosyası değişirse: `python3 tools/make_practice_reference.py` (NumPy ve SciPy ister), ardından `python3 tools/test_practice.py`. Sınama, sitenin kendi hesaplarını bağımsız hesaplanmış değerlerle karşılaştırır.
+- Ham dosya ile kilitli dosya arasındaki her fark, beşinci aşamadaki sorgu kaydında (`[[query]]`) yazılı olmalıdır; sınama bunu da denetler.
+
+### Yöntem notu eklemek
+
+Her not `content/note_<ad>.toml` adlı ayrı bir dosyadır; dosya eklenince dizin sayfasına, aramaya ve ana sayfaya kendiliğinden girer. Zorunlu alanlar: `id`, `order`, `slug`, `domain`, `level`, `short`, `title`, `summary`, `outcomes` (her dilde üç öğrenme çıktısı) ve yedi bölüm: `why`, `concepts`, `example`, `mistakes`, `questions`, `sources` (en az üç kaynak), `related`.
+
+- Bölümlerin içindeki blok türleri (`kind`): `defs` (tanım listesi), `table`, `list`, `kv`, `figure`, `precis`.
+- Not 1.500 sözcük dolayında kalır; 1.650 sözcüğü geçerse `build.py` hata verir.
+- Örnek bölümü KURGU-1 verisini kullanır; sayılar uygulama dosyasındaki yer tutucularla yazılır.
+- Notlar taslaktır ve öğretim üyesi onayından geçmemiştir; her notun başında bu yazar. Onay düzeni başlayana kadar bu not kaldırılmaz.
+
 ### Hesaplayıcıyı değiştirmek
 
 Hesap `src/assets/js/calc.js` içindedir ve arayüzden ayrıdır. Bir formülü ya da sayısal yöntemi değiştirdikten sonra sınamayı çalıştırın:
@@ -202,7 +249,7 @@ Katkı sayfasındaki öneri kanalı `site.toml` içindeki `[contact]` bölümün
 
 ### Yol haritasını güncellemek
 
-`content/home.toml` içindeki `[[roadmap.row]]` bloklarında `phase` değerini değiştirin (1: yayında, 2: hazırlanıyor, 3: planlanıyor). Yayına giren bir bölümün sayfası varsa `page` satırı eklenir.
+`content/home.toml` içindeki `[[roadmap.row]]` bloklarında `phase` değerini değiştirin (1: yayında, 2: hazırlanıyor, 3: planlanıyor). Yayına giren bir bölümün sayfası varsa `page` satırı eklenir. Taslak olarak yayında olan bölümlerin adında "(taslak)" yazar.
 
 ### Yazdırma
 
@@ -232,12 +279,16 @@ Sayfalar arası bağlantılar görelidir; adres değişince başka bir dosyaya d
 - Gerçek olmayan kişi, kurum, ders, etkinlik ya da yayın bilgisi eklenmez. Kişiler ve programlar hakkında yalnızca üniversitenin kamuya açık sayfalarında doğrulanan ya da ilgili kişinin onayladığı bilgi yazılır.
 - Mevzuat bilgisinde bağlayıcı olan Resmî Gazete metnidir; sayfalarda bu açıkça yazar. Süre ve madde numarası içeren her bilgi kaynağıyla birlikte verilir; mevzuat değiştiğinde `content/ethics.toml` ve `content/journey.toml` gözden geçirilir.
 - Metin içinde sözlük terimine `[metin](term:terim-id)`, başka bir sayfaya `[metin](page:sayfa#bölüm)` biçiminde bağlantı verilir; `build.py` hedefin var olduğunu denetler.
+- Metin içi bağlantının adresinde parantez ya da kesme işareti varsa yüzde kodlamasıyla yazılır (`%28`, `%29`, `%27`); `build.py` bunu denetler.
+- İngilizce metinlerde İngiliz yazımı kullanılır (`randomised`, `programme`, `centre`). Sözlükte Amerikan yazımı `aka_en` alanına eklenir; böylece arama iki yazımı da bulur. Özel adlar olduğu gibi kalır (`World Health Organization`).
+- Yatay kayabilecek her çizelge `templates.scroll_box()` ile sarılır. Kutu yalnızca taştığında klavye durağı olur; bunu `site.js` ayarlar.
+- Kurgusal öğretim malzemesi (KURGU-1) her sayfada kurgusal olduğu söylenerek verilir. Taslak içerik "taslak" etiketini taşır ve onaylanmış gibi sunulmaz.
 
 ## Denetimler
 
-`build.py` her çalıştığında şunlara bakar: iki dilin eksiksiz olması, yinelenen terim ve adresler, `see` başvuruları, sayfa içi ve sayfalar arası bağlantılar, yinelenen `id` değerleri.
+`build.py` her çalıştığında şunlara bakar: iki dilin eksiksiz olması, yinelenen terim ve adresler, `see` başvuruları, sayfa içi ve sayfalar arası bağlantılar, yinelenen `id` değerleri, yeterlilik etiketlerinin eksiksiz olması, uygulama dosyası ve yöntem notlarındaki yer tutucular, notların uzunluğu ve metinlerdeki anlatının veriyle tutarlılığı (ör. ara analizdeki p değerinin hangi sınırı geçtiği).
 
-Yayın iş akışı siteyi üretmeden önce hesap sınamasını (`node tools/test_calc.mjs`) çalıştırır. Sınama ya da üretim başarısız olursa yeni sürüm yayına girmez, sitede önceki sürüm kalır.
+Yayın iş akışı siteyi üretmeden önce iki sınamayı çalıştırır: hesap çekirdeği (`node tools/test_calc.mjs`; uygulama dosyasındaki örneklem çizelgesini de hesaplayıcıyla karşılaştırır) ve uygulama dosyasının verisi ile analizleri (`python3 tools/test_practice.py`). Sınama ya da üretim başarısız olursa yeni sürüm yayına girmez, sitede önceki sürüm kalır.
 
 Dış bağlantılar her pazartesi GitHub Actions ile denetlenir (`links.yml`). Kırık bir bağlantı bulunursa iş akışı kırmızıya döner ve özetinde hangi adresin çalışmadığı yazar. Elle çalıştırmak için:
 

@@ -27,10 +27,14 @@ jobs:
         run: |
           node --version
           node tools/test_calc.mjs
-      - name: Siteyi üret (içerik ve iç bağlantı denetimi dahil)
+      # Uygulama dosyasının veri kümesi ve sayfalardaki analizler, SciPy ve NumPy ile bağımsız üretilmiş
+      # başvuru değerleriyle karşılaştırılır (yalnızca standart kitaplık; kurulum gerekmez).
+      - name: Uygulama dosyasının verisini ve hesaplarını sına
         run: |
           python3 --version
-          python3 build.py
+          python3 tools/test_practice.py
+      - name: Siteyi üret (içerik ve iç bağlantı denetimi dahil)
+        run: python3 build.py
       - if: ${{ !github.event.repository.private }}
         uses: actions/configure-pages@v5
       - if: ${{ !github.event.repository.private }}

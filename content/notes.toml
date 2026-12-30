@@ -1,0 +1,159 @@
+# Yöntem notları: dizin sayfasının metinleri ve notların ortak etiketleri.
+# Her not ayrı bir dosyadadır: content/note_<kimlik>.toml. Yeni bir not eklemek için o dosyalardan biri
+# kopyalanır; sayfa adresi, menü, arama ve site haritası kendiliğinden oluşur.
+# Notlar taslaktır. Bir öğretim üyesi ya da onun önerdiği bir uzman onaylamadan "onaylandı" denmez.
+
+[meta]
+title = { tr = "Yöntem notları", en = "Method notes" }
+description = { tr = "Klinik araştırma yönteminde yeni ve zor konular için kısa, kaynaklı notlar. Her not kurgusal KURGU-1 araştırmasının verisiyle bir örnek içerir.", en = "Short, referenced notes on new and difficult topics in clinical research methods. Each note includes an example worked on the data of the fictional KURGU-1 trial." }
+
+[head]
+eyebrow = { tr = "Yöntem notları", en = "Method notes" }
+title = { tr = "Zor konular için kısa notlar", en = "Short notes on difficult topics" }
+lead = { tr = "Her not tek bir kavramı ele alır: neden önemli olduğunu, temel terimlerini, kurgusal KURGU-1 araştırmasının verisindeki karşılığını ve en sık yapılan hataları. On dakikada okunur, bir seminerde tartışılır.", en = "Each note takes one concept: why it matters, its key terms, what it looks like in the data of the fictional KURGU-1 trial, and the commonest mistakes. It reads in ten minutes and fills a seminar discussion." }
+
+[notice]
+long = { tr = "Notlar taslaktır. Önerilen düzende notu bir öğrenci yazar, bir öğretim üyesi ya da onun önerdiği bir uzman onaylar. Bu düzen henüz başlamadı: aşağıdaki üç not örnek olarak hazırlanmıştır ve onaydan geçmemiştir. Klinik ya da düzenleyici bir karara dayanak yapılmamalıdır.", en = "The notes are drafts. In the proposed arrangement a student writes the note and a faculty member, or an expert they suggest, approves it. That arrangement has not started yet: the three notes below were prepared as examples and have not been approved. They should not be used as the basis for a clinical or regulatory decision." }
+short = { tr = "Taslak not: öğretim üyesi onayından henüz geçmemiştir. Örnekteki araştırma kurgusaldır.", en = "Draft note: not yet approved by a faculty member. The trial in the example is fictional." }
+
+# Ana sayfadaki panel. Not adları içerikten gelir.
+[home]
+kind = { tr = "Yöntem notları", en = "Method notes" }
+title = { tr = "Bir kavram, bir örnek, bir tartışma", en = "One concept, one example, one discussion" }
+text = { tr = "Her not tek bir yöntem kavramını kısaca anlatır, KURGU-1 verisiyle bir örnek verir, sık yapılan hataları ve tartışma sorularını sıralar. İlk üç not örnek olarak hazırlanmıştır.", en = "Each note explains one method concept briefly, works an example with the KURGU-1 data, and lists common mistakes and questions for discussion. The first three notes were prepared as examples." }
+cta = { tr = "Tüm notlar", en = "All notes" }
+list = { tr = "Notlar", en = "The notes" }
+
+[labels]
+status = { tr = "Taslak", en = "Draft" }
+kind = { tr = "Yöntem notu", en = "Method note" }
+of = { tr = "{no} / {all}", en = "{no} of {all}" }
+minutes = { tr = "{count} dakikalık okuma", en = "{count}-minute read" }
+version = { tr = "Sürüm 0.1, Aralık 2026", en = "Version 0.1, December 2026" }
+toc = { tr = "Bu notta", en = "In this note" }
+outcomes = { tr = "Bu notu okuyunca", en = "After reading this note" }
+why = { tr = "Neden önemli", en = "Why it matters" }
+concepts = { tr = "Temel kavramlar", en = "Key concepts" }
+example = { tr = "KURGU-1 üzerinden", en = "Worked on KURGU-1" }
+mistakes = { tr = "Sık yapılan hatalar", en = "Common mistakes" }
+questions = { tr = "Tartışma soruları", en = "Questions for discussion" }
+sources = { tr = "Kaynaklar", en = "Sources" }
+related = { tr = "Sitede ilgili sayfalar", en = "Related pages on this site" }
+open = { tr = "Notu oku", en = "Read the note" }
+back = { tr = "Tüm notlar", en = "All notes" }
+back_title = { tr = "Yöntem notları", en = "Method notes" }
+prev = { tr = "Önceki not", en = "Previous note" }
+next = { tr = "Sonraki not", en = "Next note" }
+pager = { tr = "Önceki ve sonraki not", en = "Previous and next note" }
+print = { tr = "Notu yazdır", en = "Print this note" }
+dossier = { tr = "Uygulama dosyası", en = "Practice dossier" }
+term = { tr = "Terim", en = "Term" }
+meaning = { tr = "Anlamı", en = "Meaning" }
+count = { tr = "{count} not", en = "{count} notes" }
+note_no = { tr = "Not {no}", en = "Note {no}" }
+example_of = { tr = "Örnek: KURGU-1", en = "Example: KURGU-1" }
+score = { tr = "puan", en = "score" }
+
+[list]
+title = { tr = "İlk üç not", en = "The first three notes" }
+intro = { tr = "Üçü de tasarım ve analiz üzerinedir ve aynı kurgusal araştırmayı, [uygulama dosyasındaki](page:practice) KURGU-1'i kullanır. Sayılar site üretilirken veri dosyasından hesaplanır.", en = "All three are about design and analysis and use the same fictional trial, KURGU-1 from the [practice dossier](page:practice). The numbers are computed from the data file when the site is built." }
+
+[process]
+title = { tr = "Bir not nasıl yazılır ve onaylanır", en = "How a note is written and approved" }
+intro = { tr = "Aşağıdaki düzen bir öneridir; programın öğretim üyelerinin görüşüyle kesinleşir.", en = "The arrangement below is a proposal; it becomes final with the views of the programme's faculty." }
+
+[[process.step]]
+title = { tr = "Konu seçilir", en = "A topic is chosen" }
+text = { tr = "Öğrenci açık konulardan birini seçer ya da yenisini önerir. Konu tek bir kavramdır, bir kitap bölümü değildir.", en = "A student picks one of the open topics or proposes a new one. A topic is a single concept, not a textbook chapter." }
+
+[[process.step]]
+title = { tr = "Şablonla yazılır", en = "It is written to the template" }
+text = { tr = "Not sekiz bölümü izler, 1.500 sözcük dolayında kalır ve her savını bir kaynağa dayandırır. Örnek, KURGU-1 verisiyle yapılır.", en = "The note follows the eight sections, stays at around 1,500 words and rests every claim on a source. The example is worked on the KURGU-1 data." }
+
+[[process.step]]
+title = { tr = "Okunur ve onaylanır", en = "It is read and approved" }
+text = { tr = "Bir öğretim üyesi ya da onun önerdiği bir uzman notu okur. Düzeltmeler yapılır; onay tarihi nota yazılır.", en = "A faculty member, or an expert they suggest, reads the note. Corrections are made and the date of approval is written on the note." }
+
+[[process.step]]
+title = { tr = "Yayımlanır ve güncellenir", en = "It is published and kept up to date" }
+text = { tr = "Not yeterlilik alanı ve düzeyiyle etiketlenir. Dayandığı kılavuz değişince gözden geçirilir; her sürümün tarihi görünür.", en = "The note is tagged with a competency domain and level. It is reviewed when the guidance it rests on changes, and every version carries its date." }
+
+[template]
+title = { tr = "Not şablonu", en = "The note template" }
+intro = { tr = "Bütün notlar aynı sekiz bölümden oluşur. Böylece okuyan neyi nerede bulacağını bilir, yazan neyi eksik bıraktığını görür.", en = "Every note has the same eight sections, so the reader knows where to find things and the writer can see what is missing." }
+
+[[template.part]]
+name = { tr = "Kısaca", en = "In brief" }
+text = { tr = "Kavramın bir ya da iki cümlelik tanımı. Sığmıyorsa konu fazla geniştir.", en = "The concept defined in one or two sentences. If it does not fit, the topic is too wide." }
+
+[[template.part]]
+name = { tr = "Bu notu okuyunca", en = "After reading this note" }
+text = { tr = "Okuyanın yapabileceği üç şey; bilmek değil, yapmak fiilleriyle.", en = "Three things the reader will be able to do, written with verbs of doing rather than knowing." }
+
+[[template.part]]
+name = { tr = "Neden önemli", en = "Why it matters" }
+text = { tr = "Kavram hangi sorunu çözer, hangi kılavuzda yer alır.", en = "The problem the concept solves and the guidance that covers it." }
+
+[[template.part]]
+name = { tr = "Temel kavramlar", en = "Key concepts" }
+text = { tr = "En çok altı terim ve gerekirse bir çizelge.", en = "At most six terms and, where needed, one table." }
+
+[[template.part]]
+name = { tr = "KURGU-1 üzerinden", en = "Worked on KURGU-1" }
+text = { tr = "Kavramın kurgusal araştırmanın verisindeki karşılığı: sayılarla, şekille.", en = "What the concept looks like in the data of the fictional trial, with numbers and a figure." }
+
+[[template.part]]
+name = { tr = "Sık yapılan hatalar", en = "Common mistakes" }
+text = { tr = "Beş ya da altı hata, her biri neden hata olduğuyla birlikte.", en = "Five or six mistakes, each with the reason it is one." }
+
+[[template.part]]
+name = { tr = "Tartışma soruları", en = "Questions for discussion" }
+text = { tr = "Tek doğru yanıtı olmayan beş soru.", en = "Five questions without a single right answer." }
+
+[[template.part]]
+name = { tr = "Kaynaklar", en = "Sources" }
+text = { tr = "Birincil kaynaklar: kılavuzun kendisi ve açık erişimli, hakemli yayınlar.", en = "Primary sources: the guideline itself and open-access, peer-reviewed publications." }
+
+[topics]
+title = { tr = "Yazılmayı bekleyen konular", en = "Topics waiting to be written" }
+intro = { tr = "Liste bir öneridir. Bir konuyu yazmak ya da listeye eklemek isterseniz [Katkı](page:contribute) sayfasından ulaşın.", en = "The list is a suggestion. If you would like to write one of these, or add to the list, get in touch through the [Contribute](page:contribute) page." }
+
+[[topics.item]]
+domain = 6
+title = { tr = "Gerçek yaşam verisi ve gerçek yaşam kanıtı", en = "Real-world data and real-world evidence" }
+text = { tr = "Kayıt ve geri ödeme verisinden kanıt üretmenin koşulları; hedef araştırmanın taklidi.", en = "The conditions for producing evidence from registry and claims data; target trial emulation." }
+
+[[topics.item]]
+domain = 1
+title = { tr = "Yapay zekâ içeren girişimlerin araştırılması", en = "Trials of interventions that involve artificial intelligence" }
+text = { tr = "SPIRIT-AI ve CONSORT-AI ekleri; algoritmanın sürümü, girdi verisi ve hata çözümlemesi.", en = "The SPIRIT-AI and CONSORT-AI extensions; algorithm version, input data and error analysis." }
+
+[[topics.item]]
+domain = 3
+title = { tr = "Tıbbi cihaz klinik araştırmaları", en = "Clinical investigations of medical devices" }
+text = { tr = "İlaç araştırmasından ayrıldığı yerler: mevzuat, körlemenin güçlüğü, öğrenme eğrisi.", en = "Where they differ from medicine trials: regulation, the difficulty of blinding, the learning curve." }
+
+[[topics.item]]
+domain = 4
+title = { tr = "Merkezi olmayan araştırmalar", en = "Decentralised trials" }
+text = { tr = "Uzaktan olur, evde ölçüm, ürünün eve gönderilmesi; gözetim ve veri bütünlüğü.", en = "Remote consent, measurement at home, shipping the product to the participant; oversight and data integrity." }
+
+[[topics.item]]
+domain = 1
+title = { tr = "Çokluk: birden çok sonlanım ve karşılaştırma", en = "Multiplicity: several endpoints and comparisons" }
+text = { tr = "Sıralı test, alfa paylaşımı; ikincil sonlanım noktalarının yorumu.", en = "Hierarchical testing, splitting alpha; reading secondary endpoints." }
+
+[[topics.item]]
+domain = 6
+title = { tr = "Eksik veri ve çoklu atama", en = "Missing data and multiple imputation" }
+text = { tr = "Eksikliğin türleri, çoklu atamanın varsayımı, duyarlılık analizleri.", en = "Types of missingness, the assumption behind multiple imputation, sensitivity analyses." }
+
+[[topics.item]]
+domain = 1
+title = { tr = "Platform, şemsiye ve sepet tasarımları", en = "Platform, umbrella and basket designs" }
+text = { tr = "Tek bir ana protokol altında birden çok soru; kolların eklenip çıkarılması.", en = "Several questions under one master protocol; adding and dropping arms." }
+
+[[topics.item]]
+domain = 1
+title = { tr = "Bayesçi yaklaşım", en = "The Bayesian approach" }
+text = { tr = "Önsel bilgi, sonsal olasılık; sıklıkçı sonuçla yan yana okuma.", en = "Prior information, posterior probability; reading the result alongside a frequentist one." }

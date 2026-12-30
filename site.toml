@@ -18,8 +18,11 @@ indexable = false
 repo = "bfagargun/klarak"
 show_repo = false
 
-# İçeriğin son gözden geçirildiği tarih (YYYY-AA-GG).
+# Kaynak ve kılavuz listelerinin son gözden geçirildiği tarih (YYYY-AA-GG). Kaynaklar sayfasında yazar.
 reviewed = "2026-12-25"
+
+# Sitenin son güncellendiği tarih (YYYY-AA-GG). Alt bilgide ve site haritasında yazar.
+updated = "2026-12-31"
 
 # Adın açılımı. Metinlerde {expansion} yazan yere gelir.
 [expansion]

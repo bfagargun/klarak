@@ -19,13 +19,17 @@ MONTHS = {
 # Menü: tek başına bir sayfa ya da (grup anahtarı, sayfalar) çifti.
 # Grup adları content/ui.toml içindeki [nav_group], alt menüdeki kısa açıklamalar [nav_desc] bölümündedir.
 NAV = (
-    ("guides", ("guide", "ethics", "faq")),
+    ("guides", ("guide", "ethics", "practice", "notes", "faq")),
     ("toolbox", ("tools", "samplesize", "route", "reporting", "stattest", "plan", "checklist", "competency")),
     "resources",
     "glossary",
     ("programme", ("program", "journey", "masters")),
     ("site", ("about", "contribute")),
 )
+# Başka bölümlerin site içi aramaya kayıt eklemesi için: işlev(ctx, add). Bkz. toolpages.search_entries.
+SEARCH_HOOKS: list = []
+# Adresi içerikten türeyen sayfalar (ör. "practice-3"): anahtarın ön eki menüdeki üst sayfayı gösterir.
+PARENTS = {"practice": "practice", "note": "notes"}
 TR_ALPHA = "abcçdefgğhıijklmnoöpqrsştuüvwxyz"
 FOLD = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u", "é": "e"})
 
@@ -99,18 +103,24 @@ class Ctx:
         return node
 
     @property
+    def nav_key(self) -> str:
+        """Menüde işaretlenecek sayfa: alt sayfalarda üst sayfanın anahtarı."""
+        prefix, dash, _ = self.key.partition("-")
+        return PARENTS.get(prefix, self.key) if dash else self.key
+
+    @property
     def root(self) -> str:
         if self.root_override is not None:
             return self.root_override
         return "../" * self.pages[self.key][self.lang].count("/")
 
-    def href(self, key: str, lang: str | None = None, anchor: str = "") -> str:
+    def href(self, key: str, lang: str | None = None, anchor: str = "", query: str = "") -> str:
         url = self.root + self.pages[key][lang or self.lang]
         if self.preview:
             url += "index.html"
         elif url == "":
             url = "./"
-        return url + (f"#{anchor}" if anchor else "")
+        return url + (f"?{query}" if query else "") + (f"#{anchor}" if anchor else "")
 
     def asset(self, path: str) -> str:
         ver = self.versions.get(path)
@@ -130,16 +140,18 @@ class Ctx:
 
 
 _LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+# Tipografik kesme işareti: sözcük içinde (Türkiye'de, researcher's) ve çoğul iyelikte (members' calendars).
+_APOS = re.compile(r"(?<=\w)'(?=\w)|(?<=s)'(?=[\s.,;:)]|$)")
 
 
 def inline(ctx: Ctx, text: str) -> str:
-    """Metin içi küçük biçimlendirme: **kalın**, *italik*, [metin](adres).
+    """Metin içi küçük biçimlendirme: **kalın**, *italik*, `kod`, [metin](adres).
 
     Adres olarak page:kaynaklar-anahtarı ya da term:terim-kimliği de yazılabilir:
     [kaynak rehberi](page:resources)   [randomizasyon](term:randomizasyon)
     """
     s = esc(text, quote=False)
-    s = re.sub(r"(?<=\w)'(?=\w)", "\u2019", s)
+    s = _APOS.sub("\u2019", s)
 
     def link(m: re.Match) -> str:
         label, target = m.group(1), html.unescape(m.group(2))
@@ -151,6 +163,7 @@ def inline(ctx: Ctx, text: str) -> str:
         return external(ctx, target, label)
 
     s = _LINK.sub(link, s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
     return s
@@ -158,12 +171,12 @@ def inline(ctx: Ctx, text: str) -> str:
 
 def nice(text: str) -> str:
     """Kaçışlanmış düz metin; sözcük içindeki kesme işareti tipografik olur (Investigator\u2019s)."""
-    return re.sub(r"(?<=\w)'(?=\w)", "\u2019", esc(text, quote=False))
+    return _APOS.sub("\u2019", esc(text, quote=False))
 
 
 def plain(text: str) -> str:
     """Biçimlendirme işaretlerini atar (açıklama etiketleri ve arama verisi için)."""
-    s = _LINK.sub(r"\1", text)
+    s = _LINK.sub(r"\1", text).replace("`", "")
     return re.sub(r"\*+([^*]+)\*+", r"\1", s)
 
 
@@ -172,6 +185,95 @@ def external(ctx: Ctx, url: str, label_html: str, cls: str = "") -> str:
     c = f' class="{cls}"' if cls else ""
     return (f'<a{c} href="{esc(url)}" target="_blank" rel="noopener">{label_html}'
             f'<span class="sr-only"> ({hint})</span></a>')
+
+
+def domain_tags(ctx: Ctx, domains, level: int | None = None) -> str:
+    """Yeterlilik alanı (ve isteğe bağlı düzey) etiketleri; alan etiketi yeterlilik haritasına gider."""
+    comp, lab = ctx.content["competency"], ctx.ui["tags"]
+    by_id = {d["id"]: d for d in comp["domain"]}
+    out = []
+    for n in domains:
+        d = by_id[n]
+        anchor = ("alan-" if ctx.lang == "tr" else "domain-") + str(n)
+        out.append(f'<a class="dtag" href="{ctx.href("competency", anchor=anchor)}" title="{esc(d[ctx.lang])}">'
+                   f'<span class="sr-only">{nice(ctx.t(lab["domain"]))} </span><span class="dtag-no">{n}</span>'
+                   f'{esc(ctx.t(d["short"]))}</a>')
+    if level:
+        name = next(x["name"] for x in comp["level"] if x["value"] == level)
+        out.append(f'<span class="dtag dtag-level"><span class="sr-only">{nice(ctx.t(lab["level"]))}: </span>{nice(ctx.t(name))}</span>')
+    return f'<span class="dtags">{"".join(out)}</span>'
+
+
+# Ana sayfadaki "Uygulayarak öğrenin" bölümünün panelleri. Uygulama dosyası ve yöntem notları
+# (src/learnpages.py, src/notepages.py) buraya birer işlev ekler; işlev ctx alır, panelin HTML'ini döndürür.
+HOME_PANELS: list = []
+
+
+# Etiketlenen içerik türleri, sayfadaki sırayla. Her tür content/ui.toml [tags.kinds] içinde adlandırılır.
+TAG_KINDS = ("resources", "terms", "steps", "tools", "notes", "stages")
+
+
+def tagged(content: dict) -> dict:
+    """Etiketli içerik: {tür: [(alanlar, düzey, öğe), ...]}.
+
+    Kaynak, terim, rehber adımı, araç ve yöntem notu tek bir alana bağlanır;
+    uygulama dosyasının bir aşaması birden çok alana bağlanabilir.
+    """
+    return {
+        "resources": [([x["domain"]], x["level"], x) for x in content["resources"]["resource"]],
+        "terms": [([x["domain"]], x["level"], x) for x in content["glossary"]["term"]],
+        "steps": [([x["domain"]], x["level"], x) for x in content["guide"]["step"]],
+        "tools": [([x["domain"]], x["level"], x) for x in content["tools"]["hub"]["tool"]],
+        "notes": [([v["domain"]], v["level"], v) for k, v in sorted(content.items()) if k.startswith("note_")],
+        "stages": [(v["domains"], v["level"], v) for k, v in sorted(content.items())
+                   if k.startswith("practice_") and "domains" in v],
+    }
+
+
+def validate_tags(content: dict) -> list[str]:
+    """Her etiketli öğenin alanı 1-8, düzeyi 1-3 arasında olmalı."""
+    errors = []
+    names = {"resources": "resources.toml [[resource]]", "terms": "glossary.toml [[term]]", "steps": "guide.toml [[step]]",
+             "tools": "tools.toml [[hub.tool]]", "notes": "note_*.toml", "stages": "practice_*.toml"}
+    domains = {d["id"] for d in content["competency"]["domain"]}
+    levels = {x["value"] for x in content["competency"]["level"] if x["value"] > 0}
+    checks = {
+        "resources": [(x.get("domain"), x.get("level"), str(x.get("title"))[:40]) for x in content["resources"]["resource"]],
+        "terms": [(x.get("domain"), x.get("level"), x.get("id")) for x in content["glossary"]["term"]],
+        "steps": [(x.get("domain"), x.get("level"), x.get("id")) for x in content["guide"]["step"]],
+        "tools": [(x.get("domain"), x.get("level"), x.get("page")) for x in content["tools"]["hub"]["tool"]],
+    }
+    for kind, rows in checks.items():
+        for domain, level, label in rows:
+            if domain not in domains:
+                errors.append(f"{names[kind]}: '{label}' için domain 1-8 arasında olmalı (bulunan: {domain!r})")
+            if level not in levels:
+                errors.append(f"{names[kind]}: '{label}' için level 1-3 arasında olmalı (bulunan: {level!r})")
+    return errors
+
+
+def facet_controls(ctx: Ctx, items: list, ident: str) -> str:
+    """Yeterlilik alanı ve düzey süzgeçleri. Seçeneklerde o alandaki ya da düzeydeki öğe sayısı yazar;
+    hiç öğesi olmayan seçenek kapalı gelir, böylece boşluk da görünür."""
+    comp, lab, t = ctx.content["competency"], ctx.ui["tags"], ctx.t
+    d_opts = [f'<option value="">{nice(t(lab["all_domains"]))}</option>']
+    for d in comp["domain"]:
+        n = sum(1 for x in items if x["domain"] == d["id"])
+        d_opts.append(f'<option value="{d["id"]}"{"" if n else " disabled"}>{d["id"]} \u00b7 {esc(t(d["short"]))} ({n})</option>')
+    l_opts = [f'<option value="">{nice(t(lab["all_levels"]))}</option>']
+    for lv in comp["level"]:
+        if lv["value"] > 0:
+            n = sum(1 for x in items if x["level"] == lv["value"])
+            l_opts.append(f'<option value="{lv["value"]}"{"" if n else " disabled"}>{nice(t(lv["name"]))} ({n})</option>')
+    anchor = "h-coverage"
+    return f"""<div class="facets" role="group" aria-label="{esc(t(lab['facets']))}">
+<label class="facet" for="{ident}-d"><span class="facet-label">{nice(t(lab['domain']))}</span>
+<span class="facet-box"><select id="{ident}-d" data-facet="domain" data-param="d">{''.join(d_opts)}</select></span></label>
+<label class="facet" for="{ident}-l"><span class="facet-label">{nice(t(lab['level']))}</span>
+<span class="facet-box"><select id="{ident}-l" data-facet="level" data-param="l">{''.join(l_opts)}</select></span></label>
+<button class="facet-clear" type="button" data-facet-clear hidden>{nice(t(lab['clear']))}</button>
+<a class="facet-help" href="{ctx.href('competency', anchor=anchor)}">{nice(t(lab['help']))}</a>
+</div>"""
 
 
 # ------------------------------------------------------------------ simgeler
@@ -260,15 +362,15 @@ def header(ctx: Ctx) -> str:
     for entry in NAV:
         if isinstance(entry, str):
             cur = ' aria-current="page"' if entry == ctx.key else ""
-            items.append(f'<li><a class="nav-link" href="{ctx.href(entry)}"{cur}>{esc(t(ui["nav"][entry]))}</a></li>')
+            items.append(f'<li><a class="nav-link" href="{ctx.href(entry)}"{cur}>{nice(t(ui["nav"][entry]))}</a></li>')
             continue
         group, keys = entry
         subs = []
         for key in keys:
-            cur = ' aria-current="page"' if key == ctx.key else ""
-            subs.append(f'<li><a href="{ctx.href(key)}"{cur}><span class="nav-sub-title">{esc(t(ui["nav"][key]))}</span>'
-                        f'<span class="nav-sub-desc">{esc(t(ui["nav_desc"][key]))}</span></a></li>')
-        on = " is-current" if ctx.key in keys else ""
+            cur = ' aria-current="page"' if key == ctx.key else (' aria-current="true"' if key == ctx.nav_key else "")
+            subs.append(f'<li><a href="{ctx.href(key)}"{cur}><span class="nav-sub-title">{nice(t(ui["nav"][key]))}</span>'
+                        f'<span class="nav-sub-desc">{nice(t(ui["nav_desc"][key]))}</span></a></li>')
+        on = " is-current" if ctx.nav_key in keys else ""
         wide = " nav-sub-wide" if len(keys) > 4 else ""
         items.append(f'<li class="nav-group{on}"><button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav-{group}">'
                      f'{esc(t(ui["nav_group"][group]))}{icon("chevron")}</button>\n'
@@ -305,7 +407,7 @@ def footer(ctx: Ctx) -> str:
     f = ui["footer"]
 
     def col(heading: str, keys) -> str:
-        links = "".join(f'<li><a href="{ctx.href(k)}">{esc(t(ui["nav"][k]))}</a></li>' for k in keys)
+        links = "".join(f'<li><a href="{ctx.href(k)}">{nice(t(ui["nav"][k]))}</a></li>' for k in keys)
         return f'<div class="footer-col">\n<h2>{esc(heading)}</h2>\n<ul>\n{links}\n</ul>\n</div>'
 
     singles = ["home"] + [e for e in NAV if isinstance(e, str)]
@@ -321,18 +423,18 @@ def footer(ctx: Ctx) -> str:
     repo = ""
     if site.get("show_repo") and site.get("repo"):
         repo = f'<li>{external(ctx, "https://github.com/" + site["repo"], esc(t(f["source"])))}</li>'
-    year = site["reviewed"][:4]
+    year = site["updated"][:4]
     return f"""<footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand">
 <p class="footer-logo">{logo()}<span class="brand-name">{esc(site['name'])}</span></p>
-<p class="footer-exp">{esc(t(site['expansion']))}</p>
+<p class="footer-exp">{nice(t(site['expansion']))}</p>
 <p class="footer-note">{inline(ctx, t(f['note']))}</p>
 </div>
 <nav class="footer-nav" aria-label="{esc(t(f['nav_label']))}">
 {chr(10).join(cols)}
 <div class="footer-col">
-<h2>{esc(t(f['lang_heading']))}</h2>
+<h2>{nice(t(f['lang_heading']))}</h2>
 <ul>
 {chr(10).join(langs)}{repo}
 </ul>
@@ -341,8 +443,8 @@ def footer(ctx: Ctx) -> str:
 </div>
 <div class="wrap footer-bottom">
 <p>&copy; {year} {esc(site['name'])}<span class="print-only print-url"> · {esc(site['url'].split('//', 1)[-1])}</span></p>
-<p>{esc(t(f['privacy']))}</p>
-<p>{esc(t(f['reviewed_label']))} <time datetime="{site['reviewed']}">{fmt_date(site['reviewed'], ctx.lang)}</time></p>
+<p>{nice(t(f['privacy']))}</p>
+<p>{nice(t(f['updated_label']))} <time datetime="{site['updated']}">{fmt_date(site['updated'], ctx.lang)}</time></p>
 </div>
 </footer>
 """
@@ -362,7 +464,7 @@ def page_head(ctx: Ctx, h: dict, meta_html: str = "") -> str:
     meta = f'\n<p class="page-meta">{meta_html}</p>' if meta_html else ""
     return f"""<section class="page-head">
 <div class="wrap">
-<p class="eyebrow">{esc(t(h['eyebrow']))}</p>
+<p class="eyebrow">{nice(t(h['eyebrow']))}</p>
 <h1>{inline(ctx, t(h['title']))}</h1>
 <p class="lead">{inline(ctx, t(h['lead']))}</p>{meta}
 </div>
@@ -376,12 +478,14 @@ def json_ld(data: dict) -> str:
 
 
 def render_page(ctx: Ctx) -> str:
-    page = PAGE_FUNCS[ctx.key](ctx)
+    func = PAGE_FUNCS.get(ctx.key) or PAGE_FUNCS[ctx.key.partition("-")[0] + "-*"]
+    page = func(ctx)
     site_name = ctx.site["name"]
     title = page["title"] if ctx.key == "home" else f'{page["title"]} | {site_name}'
+    body_class = f'page-{ctx.key}' + (f' {page["body_class"]}' if "body_class" in page else "")
     return (head(ctx, title, page["desc"], page.get("head", ""))
-            + f'<body class="page-{ctx.key}">\n'
-            + f'<a class="skip" href="#main">{esc(ctx.t(ctx.ui["a11y"]["skip"]))}</a>\n'
+            + f'<body class="{body_class}">\n'
+            + f'<a class="skip" href="#main">{nice(ctx.t(ctx.ui["a11y"]["skip"]))}</a>\n'
             + lang_hint(ctx)
             + header(ctx)
             + f'<main id="main">\n{page["body"]}</main>\n'
@@ -407,9 +511,9 @@ def forest_svg(ctx: Ctx, fig: dict) -> str:
     h = axis_y + 44
     desc = f'{t(fig["caption"])} {t(fig["note"])}'
     out = [f'<svg class="forest" viewBox="0 0 {w} {h}" role="img" aria-labelledby="fig1-t fig1-d">',
-           f'<title id="fig1-t">{esc(t(fig["label"]))}</title><desc id="fig1-d">{esc(desc)}</desc>',
-           f'<text class="f-head" x="8" y="26">{esc(t(fig["head_left"]))}</text>',
-           f'<text class="f-head" x="{w - 8}" y="26" text-anchor="end">{esc(t(fig["head_right"]))}</text>',
+           f'<title id="fig1-t">{nice(t(fig["label"]))}</title><desc id="fig1-d">{esc(desc)}</desc>',
+           f'<text class="f-head" x="8" y="26">{nice(t(fig["head_left"]))}</text>',
+           f'<text class="f-head" x="{w - 8}" y="26" text-anchor="end">{nice(t(fig["head_right"]))}</text>',
            f'<path class="f-rule" d="M8 38H{w - 8}"/>',
            f'<path class="f-null" d="M{null_x} 46V{axis_y}"/>']
     for i, (lo, est, hi, size) in enumerate(FOREST_ROWS):
@@ -423,13 +527,13 @@ def forest_svg(ctx: Ctx, fig: dict) -> str:
     cx, half = 366, 26
     out.append(f'<path class="f-rule f-rule-soft" d="M8 {pooled_y - 22}H{w - 8}"/>')
     out.append(f'<g class="f-pooled" style="--i:{n}">'
-               f'<text class="f-label f-label-strong" x="8" y="{pooled_y + 5}">{esc(t(fig["pooled"]))}</text>'
+               f'<text class="f-label f-label-strong" x="8" y="{pooled_y + 5}">{nice(t(fig["pooled"]))}</text>'
                f'<path class="f-diamond" d="M{cx - half} {pooled_y}L{cx} {pooled_y - 10}L{cx + half} {pooled_y}L{cx} {pooled_y + 10}Z"/></g>')
     out.append(f'<path class="f-axis" d="M200 {axis_y}H{w - 8}"/>')
     for x in (200, null_x, 324, 386, 448, 510):
         out.append(f'<path class="f-axis" d="M{x} {axis_y}v5"/>')
-    out.append(f'<text class="f-tick" x="{null_x}" y="{axis_y + 22}" text-anchor="middle">{esc(t(fig["axis_null"]))}</text>')
-    out.append(f'<text class="f-tick" x="{w - 8}" y="{axis_y + 22}" text-anchor="end">{esc(t(fig["axis_right"]))} \u2192</text>')
+    out.append(f'<text class="f-tick" x="{null_x}" y="{axis_y + 22}" text-anchor="middle">{nice(t(fig["axis_null"]))}</text>')
+    out.append(f'<text class="f-tick" x="{w - 8}" y="{axis_y + 22}" text-anchor="end">{nice(t(fig["axis_right"]))} \u2192</text>')
     out.append("</svg>")
     return "".join(out)
 
@@ -458,10 +562,10 @@ def page_home(ctx: Ctx) -> dict:
         kind, items = card["art_kind"], t(card["art"])
         if kind == "pair":  # sözlük: bir terimin iki dildeki adı
             a, b = (items[0], items[1]) if ctx.lang == "tr" else (items[1], items[0])
-            return (f'<p class="art art-pair"><span>{esc(a)}</span><span class="art-swap" aria-hidden="true">\u21c4</span>'
+            return (f'<p class="art art-pair"><span>{nice(a)}</span><span class="art-swap" aria-hidden="true">\u21c4</span>'
                     f'<span lang="{ctx.other}">{esc(b)}</span></p>')
         if kind == "levels":
-            return '<p class="art art-levels">' + "".join(f"<span>{esc(x)}</span>" for x in items) + "</p>"
+            return '<p class="art art-levels">' + "".join(f"<span>{nice(x)}</span>" for x in items) + "</p>"
         tag = "ol" if kind == "steps" else "ul"
         return f'<{tag} class="art art-{kind}">' + "".join(f"<li>{esc(x)}</li>" for x in items) + f"</{tag}>"
 
@@ -470,9 +574,9 @@ def page_home(ctx: Ctx) -> dict:
         key = card["key"]
         cards.append(f"""<li class="card card-{key}">
 <div class="card-art" aria-hidden="true">{card_art(card)}</div>
-<h3><a href="{ctx.href(key)}">{esc(t(card['title']))}</a></h3>
+<h3><a href="{ctx.href(key)}">{nice(t(card['title']))}</a></h3>
 <p>{inline(ctx, t(card['text']))}</p>
-<p class="card-cta" aria-hidden="true">{esc(t(card['cta']))} {icon('arrow')}</p>
+<p class="card-cta" aria-hidden="true">{nice(t(card['cta']))} {icon('arrow')}</p>
 </li>""")
 
     # Yeterlilik haritası bölümü: sekiz alanın adı content/competency.toml içinden gelir.
@@ -496,12 +600,12 @@ def page_home(ctx: Ctx) -> dict:
     first_anchor = first["id"] if ctx.lang == "tr" else slugify(first["en"])
     pool_json = json.dumps(pool, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
-    principles = "".join(f'<div class="principle"><dt>{esc(t(p["title"]))}</dt><dd>{inline(ctx, t(p["text"]))}</dd></div>'
+    principles = "".join(f'<div class="principle"><dt>{nice(t(p["title"]))}</dt><dd>{inline(ctx, t(p["text"]))}</dd></div>'
                          for p in c["principle"])
 
     rm = c["roadmap"]
     phases = rm["phases"]
-    thead = "".join(f'<th scope="col" role="columnheader"><span class="ph-name">{esc(t(p["name"]))}</span><span class="ph-status ph-{i + 1}">{esc(t(p["status"]))}</span></th>'
+    thead = "".join(f'<th scope="col" role="columnheader"><span class="ph-name">{nice(t(p["name"]))}</span><span class="ph-status ph-{i + 1}">{nice(t(p["status"]))}</span></th>'
                     for i, p in enumerate(phases))
     rows = []
     for row in rm["row"]:
@@ -509,28 +613,47 @@ def page_home(ctx: Ctx) -> dict:
         for i, p in enumerate(phases, start=1):
             if row["phase"] == i:
                 cells.append(f'<td role="cell" class="mark mark-{i}" data-label="{esc(t(p["name"]))} \u00b7 {esc(t(p["status"]))}">'
-                             f'<span aria-hidden="true">X</span><span class="sr-only">{esc(t(p["status"]))}</span></td>')
+                             f'<span aria-hidden="true">X</span><span class="sr-only">{nice(t(p["status"]))}</span></td>')
             else:
                 cells.append('<td role="cell" class="mark"></td>')
-        label = esc(t(row["label"]))
+        label = nice(t(row["label"]))
         if row.get("page"):
             label = f'<a href="{ctx.href(row["page"])}">{label}</a>'
         rows.append(f'<tr role="row"><th scope="row" role="rowheader">{label}</th>{"".join(cells)}</tr>')
+
+    panels = "".join(fn(ctx) for fn in HOME_PANELS)
+    learn_html = ""
+    if panels:
+        learn = c["learn"]
+        learn_html = f"""<section class="section section-learn" aria-labelledby="h-learn">
+<div class="wrap">
+<div class="section-head">
+<p class="section-tag"><span class="tag tag-soft">{nice(t(learn['tag']))}</span></p>
+<h2 id="h-learn">{nice(t(learn['heading']))}</h2>
+<p>{inline(ctx, t(learn['intro']))}</p>
+</div>
+<div class="features">
+{panels}
+</div>
+</div>
+</section>
+
+"""
 
     cta = c["cta"]
     body = f"""<section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<p class="eyebrow">{esc(t(site['expansion']))}</p>
-<h1>{esc(t(hero['title_a']))} <em>{esc(t(hero['title_em']))}</em></h1>
+<p class="eyebrow">{nice(t(site['expansion']))}</p>
+<h1>{nice(t(hero['title_a']))} <em>{nice(t(hero['title_em']))}</em></h1>
 <p class="lead">{inline(ctx, t(hero['lead']))}</p>
-<p class="actions"><a class="btn btn-primary" href="{ctx.href(hero['cta_primary_page'])}">{esc(t(hero['cta_primary']))} {icon('arrow')}</a>
-<a class="btn btn-ghost" href="{ctx.href(hero['cta_secondary_page'])}">{esc(t(hero['cta_secondary']))}</a></p>
+<p class="actions"><a class="btn btn-primary" href="{ctx.href(hero['cta_primary_page'])}">{nice(t(hero['cta_primary']))} {icon('arrow')}</a>
+<a class="btn btn-ghost" href="{ctx.href(hero['cta_secondary_page'])}">{nice(t(hero['cta_secondary']))}</a></p>
 <dl class="stats">{stats_html}</dl>
 </div>
 <figure class="figure hero-figure">
 <div class="figure-frame">{forest_svg(ctx, fig)}</div>
-<figcaption><span class="fig-label">{esc(t(fig['label']))}.</span> {esc(t(fig['caption']))} <span class="fig-note">{esc(t(fig['note']))}</span></figcaption>
+<figcaption><span class="fig-label">{nice(t(fig['label']))}.</span> {nice(t(fig['caption']))} <span class="fig-note">{nice(t(fig['note']))}</span></figcaption>
 </figure>
 </div>
 </section>
@@ -538,7 +661,7 @@ def page_home(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-now">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-now">{esc(t(c['sections']['heading']))}</h2>
+<h2 id="h-now">{nice(t(c['sections']['heading']))}</h2>
 <p>{inline(ctx, t(c['sections']['intro']))}</p>
 </div>
 <ul class="cards">
@@ -547,16 +670,16 @@ def page_home(ctx: Ctx) -> dict:
 </div>
 </section>
 
-<section class="section section-comp" aria-labelledby="h-comp">
+{learn_html}<section class="section section-comp" aria-labelledby="h-comp">
 <div class="wrap split">
 <div class="section-head">
-<p class="section-tag"><span class="tag tag-soft">{esc(t(comp['tag']))}</span></p>
-<h2 id="h-comp">{esc(t(comp['heading']))}</h2>
+<p class="section-tag"><span class="tag tag-soft">{nice(t(comp['tag']))}</span></p>
+<h2 id="h-comp">{nice(t(comp['heading']))}</h2>
 <p>{inline(ctx, t(comp['text']))}</p>
-<p class="actions who-actions"><a class="btn btn-ghost" href="{ctx.href('competency')}">{esc(t(comp['cta']))} {icon('arrow')}</a></p>
+<p class="actions who-actions"><a class="btn btn-ghost" href="{ctx.href('competency')}">{nice(t(comp['cta']))} {icon('arrow')}</a></p>
 </div>
 <div>
-<p class="mini-head">{esc(t(comp['list_title']))}</p>
+<p class="mini-head">{nice(t(comp['list_title']))}</p>
 <ol class="domain-list">{domain_items}</ol>
 <p class="domain-source">{inline(ctx, t(comp['source']))}</p>
 </div>
@@ -566,12 +689,12 @@ def page_home(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-who">
 <div class="wrap split">
 <div class="section-head">
-<h2 id="h-who">{esc(t(who['heading']))}</h2>
+<h2 id="h-who">{nice(t(who['heading']))}</h2>
 <p>{inline(ctx, t(who['text']))}</p>
-<p class="actions who-actions"><a class="btn btn-ghost" href="{ctx.href('program')}">{esc(t(who['cta']))} {icon('arrow')}</a></p>
+<p class="actions who-actions"><a class="btn btn-ghost" href="{ctx.href('program')}">{nice(t(who['cta']))} {icon('arrow')}</a></p>
 </div>
 <div>
-<p class="mini-head">{esc(t(prog['people']['title']))}</p>
+<p class="mini-head">{nice(t(prog['people']['title']))}</p>
 <ul class="people people-stack">{people}</ul>
 </div>
 </div>
@@ -580,12 +703,12 @@ def page_home(ctx: Ctx) -> dict:
 <section class="section section-tod" aria-labelledby="h-tod">
 <div class="wrap tod-grid">
 <div class="section-head">
-<h2 id="h-tod">{esc(t(tod['heading']))}</h2>
+<h2 id="h-tod">{nice(t(tod['heading']))}</h2>
 <p>{inline(ctx, t(tod['intro']))}</p>
 </div>
 <div class="tod" data-glossary="{ctx.href('glossary')}">
 <div class="tod-body">{term_card_inner(ctx, first)}</div>
-<p class="tod-actions"><a class="btn btn-ghost tod-open" href="{ctx.href('glossary', anchor=first_anchor)}">{esc(t(tod['open']))} {icon('arrow')}</a>
+<p class="tod-actions"><a class="btn btn-ghost tod-open" href="{ctx.href('glossary', anchor=first_anchor)}">{nice(t(tod['open']))} {icon('arrow')}</a>
 <button class="btn btn-quiet tod-shuffle" type="button" hidden>{icon('shuffle')} {esc(t(tod['shuffle']))}</button></p>
 <script type="application/json" id="tod-data">{pool_json}</script>
 </div>
@@ -595,7 +718,7 @@ def page_home(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-principles">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-principles">{esc(t(c['principles']['heading']))}</h2>
+<h2 id="h-principles">{nice(t(c['principles']['heading']))}</h2>
 <p>{inline(ctx, t(c['principles']['intro']))}</p>
 </div>
 <dl class="principles">{principles}</dl>
@@ -605,12 +728,12 @@ def page_home(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-roadmap">
 <div class="wrap roadmap-grid">
 <div class="section-head">
-<h2 id="h-roadmap">{esc(t(rm['heading']))}</h2>
+<h2 id="h-roadmap">{nice(t(rm['heading']))}</h2>
 <p>{inline(ctx, t(rm['intro']))}</p>
 </div>
-<div class="table-scroll">
+{scroll_box(t(rm['caption']))}
 <table class="schedule" role="table" aria-label="{esc(t(rm['caption']))}">
-<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="col-section">{esc(t(rm['col_section']))}</th>{thead}</tr></thead>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader" class="col-section">{nice(t(rm['col_section']))}</th>{thead}</tr></thead>
 <tbody role="rowgroup">
 {chr(10).join(rows)}
 </tbody>
@@ -623,10 +746,10 @@ def page_home(ctx: Ctx) -> dict:
 <div class="wrap">
 <div class="cta">
 <div>
-<h2 id="h-cta">{esc(t(cta['title']))}</h2>
+<h2 id="h-cta">{nice(t(cta['title']))}</h2>
 <p>{inline(ctx, t(cta['text']))}</p>
 </div>
-<a class="btn btn-invert" href="{ctx.href('contribute')}">{esc(t(cta['button']))} {icon('arrow')}</a>
+<a class="btn btn-invert" href="{ctx.href('contribute')}">{nice(t(cta['button']))} {icon('arrow')}</a>
 </div>
 </div>
 </section>
@@ -645,33 +768,33 @@ def page_resources(ctx: Ctx) -> dict:
     cats = c["categories"]
     items = c["resource"]
     checked = fmt_date(ctx.site["reviewed"], ctx.lang)
-    meta = esc(t(lab["meta"]).format(n=len(items), k=len(cats), date=checked))
+    meta = nice(t(lab["meta"]).format(n=len(items), k=len(cats), date=checked))
 
-    chips = [f'<button class="chip is-on" type="button" data-filter="all" aria-pressed="true">{esc(t(lab["all"]))}</button>']
+    chips = [f'<button class="chip is-on" type="button" data-filter="all" aria-pressed="true">{nice(t(lab["all"]))}</button>']
     groups = []
     for cat_key, cat in cats.items():
         rows = [r for r in items if r["cat"] == cat_key]
         if not rows:
             continue
-        chips.append(f'<button class="chip" type="button" data-filter="{cat_key}" aria-pressed="false">{esc(t(cat["short"]))}</button>')
+        chips.append(f'<button class="chip" type="button" data-filter="{cat_key}" aria-pressed="false">{nice(t(cat["short"]))}</button>')
         lis = []
         for r in rows:
             title = t(r["title"]) if isinstance(r["title"], dict) else r["title"]
             by = " \u00b7 ".join(x for x in (r.get("org", ""), str(r.get("year", ""))) if x)
             tags = "".join(f'<span class="tag">{x.upper()}</span>' for x in r.get("langs", []))
             if r.get("access"):
-                tags += f'<span class="tag tag-soft">{esc(t(r["access"]))}</span>'
+                tags += f'<span class="tag tag-soft">{nice(t(r["access"]))}</span>'
             note = t(r["note"])
             text = fold(" ".join([title, r.get("org", ""), plain(note), t(cat["title"])]))
-            lis.append(f"""<li class="res" data-text="{esc(text)}">
+            lis.append(f"""<li class="res" data-text="{esc(text)}" data-domain="{r['domain']}" data-level="{r['level']}">
 <h3>{external(ctx, r['url'], esc(title) + icon('ext'), 'res-link')}</h3>
 <p class="res-by">{esc(by)}</p>
 <p class="res-note">{inline(ctx, note)}</p>
-<p class="res-tags">{tags}</p>
+<p class="res-tags">{tags}{domain_tags(ctx, [r['domain']], r['level'])}</p>
 </li>""")
         groups.append(f"""<section class="res-group" data-group="{cat_key}" aria-labelledby="g-{cat_key}">
 <div class="res-group-head">
-<h2 id="g-{cat_key}">{esc(t(cat['title']))}</h2>
+<h2 id="g-{cat_key}">{nice(t(cat['title']))}</h2>
 <p>{inline(ctx, t(cat['note']))}</p>
 </div>
 <ul class="res-list">
@@ -682,17 +805,18 @@ def page_resources(ctx: Ctx) -> dict:
     body = page_head(ctx, c["head"], meta) + f"""<section class="section section-tight">
 <div class="wrap">
 <div class="toolbar" data-filter-root data-count-one="{esc(t(lab['count_one']))}" data-count="{esc(t(lab['count']))}">
-<label class="search" for="res-q">{icon('search')}<span class="sr-only">{esc(t(lab['search']))}</span>
+<label class="search" for="res-q">{icon('search')}<span class="sr-only">{nice(t(lab['search']))}</span>
 <input type="search" id="res-q" data-filter-input placeholder="{esc(t(lab['search']))}" autocomplete="off" spellcheck="false"></label>
 <div class="chips" role="group" aria-label="{esc(t(lab['filter']))}">
 {chr(10).join(chips)}
 </div>
+{facet_controls(ctx, items, 'res')}
 <p class="result-count" data-filter-count aria-live="polite"></p>
 </div>
 <div class="res-groups" data-filter-items>
 {chr(10).join(groups)}
 </div>
-<p class="empty" data-filter-empty hidden>{esc(t(lab['empty']))}</p>
+<p class="empty" data-filter-empty hidden>{nice(t(lab['empty']))}</p>
 <p class="page-note">{inline(ctx, t(c['footnote']))}</p>
 </div>
 </section>
@@ -714,8 +838,8 @@ def page_glossary(ctx: Ctx) -> dict:
     terms = sorted(c["term"], key=lambda x: sort_key(x[lang], lang))
     by_id = {x["id"]: x for x in c["term"]}
 
-    chips = [f'<button class="chip is-on" type="button" data-filter="all" aria-pressed="true">{esc(t(lab["all"]))}</button>']
-    chips += [f'<button class="chip" type="button" data-filter="{k}" aria-pressed="false">{esc(t(g))}</button>' for k, g in groups.items()]
+    chips = [f'<button class="chip is-on" type="button" data-filter="all" aria-pressed="true">{nice(t(lab["all"]))}</button>']
+    chips += [f'<button class="chip" type="button" data-filter="{k}" aria-pressed="false">{nice(t(g))}</button>' for k, g in groups.items()]
 
     letters, blocks, current, ld_terms = [], [], None, []
     for term in terms:
@@ -729,19 +853,19 @@ def page_glossary(ctx: Ctx) -> dict:
             blocks.append(f'<section class="letter" data-letter aria-labelledby="{lid}">\n<h2 class="letter-head" id="{lid}">{letter}</h2>\n<dl class="terms">')
         anchor = term["id"] if lang == "tr" else slugify(term["en"])
         aka = term.get(f"aka_{lang}", [])
-        aka_html = f'<span class="aka">{esc(t(lab["aka"]))} {esc(", ".join(aka))}</span>' if aka else ""
+        aka_html = f'<span class="aka">{nice(t(lab["aka"]))} {esc(", ".join(aka))}</span>' if aka else ""
         see = term.get("see", [])
         see_html = ""
         if see:
-            links = ", ".join(f'<a href="#{by_id[s]["id"] if lang == "tr" else slugify(by_id[s]["en"])}">{esc(by_id[s][lang])}</a>' for s in see)
-            see_html = f'<span class="see">{esc(t(lab["see"]))} {links}</span>'
+            links = ", ".join(f'<a href="#{by_id[s]["id"] if lang == "tr" else slugify(by_id[s]["en"])}">{nice(by_id[s][lang])}</a>' for s in see)
+            see_html = f'<span class="see">{nice(t(lab["see"]))} {links}</span>'
         text = fold(" ".join([term_label(term, "tr"), term_label(term, "en"), *term.get("aka_tr", []), *term.get("aka_en", []),
                               plain(term["def"][lang])]))
-        blocks.append(f"""<div class="term" id="{anchor}" data-group="{term['group']}" data-text="{esc(text)}">
+        blocks.append(f"""<div class="term" id="{anchor}" data-group="{term['group']}" data-text="{esc(text)}" data-domain="{term['domain']}" data-level="{term['level']}">
 <dt><span class="term-name">{nice(term_label(term, lang))}</span>
 <span class="term-other" lang="{other}"><span class="tag">{other.upper()}</span> {nice(term_label(term, other))}</span></dt>
 <dd><p>{inline(ctx, term['def'][lang])}</p>
-<p class="term-meta"><span class="tag tag-soft">{esc(t(groups[term['group']]))}</span>{aka_html}{see_html}
+<p class="term-meta"><span class="tag tag-soft">{nice(t(groups[term['group']]))}</span>{domain_tags(ctx, [term['domain']], term['level'])}{aka_html}{see_html}
 <a class="term-anchor" href="#{anchor}" aria-label="{esc(t(lab['permalink']).format(term=term[lang]))}">#</a></p></dd>
 </div>""")
         ld_terms.append({"@type": "DefinedTerm", "name": term_label(term, lang), "description": plain(term["def"][lang]),
@@ -749,22 +873,23 @@ def page_glossary(ctx: Ctx) -> dict:
     blocks.append("</dl>\n</section>")
 
     az = "".join(f'<li><a href="#{lid}">{letter}</a></li>' for letter, lid in letters)
-    meta = esc(t(lab["meta"]).format(n=len(terms), k=len(groups)))
+    meta = nice(t(lab["meta"]).format(n=len(terms), k=len(groups)))
     body = page_head(ctx, c["head"], meta) + f"""<section class="section section-tight">
 <div class="wrap">
 <div class="toolbar" data-filter-root data-count-one="{esc(t(lab['count_one']))}" data-count="{esc(t(lab['count']))}">
-<label class="search" for="glo-q">{icon('search')}<span class="sr-only">{esc(t(lab['search']))}</span>
+<label class="search" for="glo-q">{icon('search')}<span class="sr-only">{nice(t(lab['search']))}</span>
 <input type="search" id="glo-q" data-filter-input placeholder="{esc(t(lab['search']))}" autocomplete="off" spellcheck="false"></label>
 <div class="chips" role="group" aria-label="{esc(t(lab['filter']))}">
 {chr(10).join(chips)}
 </div>
+{facet_controls(ctx, c['term'], 'glo')}
 <p class="result-count" data-filter-count aria-live="polite"></p>
 </div>
 <nav class="az" aria-label="{esc(t(lab['letters']))}"><ul>{az}</ul></nav>
 <div class="glossary" data-filter-items>
 {chr(10).join(blocks)}
 </div>
-<p class="empty" data-filter-empty hidden>{esc(t(lab['empty']))}</p>
+<p class="empty" data-filter-empty hidden>{nice(t(lab['empty']))}</p>
 <p class="page-note">{inline(ctx, t(c['footnote']))}</p>
 </div>
 </section>
@@ -793,11 +918,11 @@ def gantt_svg(ctx: Ctx, fig: dict, compact: bool = False) -> str:
     grid_top, grid_bottom = 34, h - (8 if compact else 20)
     cls = "gantt gantt-compact" if compact else "gantt gantt-wide"
     out = [f'<svg class="{cls}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="fig2-t{sfx} fig2-d{sfx}">',
-           f'<title id="fig2-t{sfx}">{esc(t(fig["label"]))}</title><desc id="fig2-d{sfx}">{esc(t(fig["caption"]))}</desc>',
+           f'<title id="fig2-t{sfx}">{nice(t(fig["label"]))}</title><desc id="fig2-d{sfx}">{nice(t(fig["caption"]))}</desc>',
            f'<defs><pattern id="hatch{sfx}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
            '<path class="g-hatch" d="M0 0v6"/></pattern></defs>']
     if not compact:
-        out.append(f'<text class="g-head" x="8" y="22">{esc(t(fig["axis"]))}</text>')
+        out.append(f'<text class="g-head" x="8" y="22">{nice(t(fig["axis"]))}</text>')
     for s in range(n_sem):
         x = left + s * col
         out.append(f'<path class="g-grid" d="M{x:.1f} {grid_top}V{grid_bottom}"/>')
@@ -807,9 +932,9 @@ def gantt_svg(ctx: Ctx, fig: dict, compact: bool = False) -> str:
     for i, bar in enumerate(bars):
         y = top + i * row_h
         if compact:
-            out.append(f'<text class="g-label" x="{left + 4}" y="{y - 15}">{esc(t(bar["label"]))}</text>')
+            out.append(f'<text class="g-label" x="{left + 4}" y="{y - 15}">{nice(t(bar["label"]))}</text>')
         else:
-            out.append(f'<text class="g-label" x="8" y="{y + 5}">{esc(t(bar["label"]))}</text>')
+            out.append(f'<text class="g-label" x="8" y="{y + 5}">{nice(t(bar["label"]))}</text>')
         x1 = left + (bar["start"] - 1) * col
         x2 = left + bar["end"] * col
         bar_cls = "g-bar g-bar-b" if bar.get("accent") else "g-bar"
@@ -838,7 +963,7 @@ def page_journey(ctx: Ctx, source: str = "journey") -> dict:
     """Doktora yolu ve aynı kalıbı kullanan yüksek lisans yolu (source = içerik dosyasının adı)."""
     c, t = ctx.content[source], ctx.t
     fig = c["figure"]
-    legend = "".join(f'<li class="lg lg-{k}"><span class="lg-swatch" aria-hidden="true"></span>{esc(t(v))}</li>' for k, v in fig["legend"].items())
+    legend = "".join(f'<li class="lg lg-{k}"><span class="lg-swatch" aria-hidden="true"></span>{nice(t(v))}</li>' for k, v in fig["legend"].items())
     stages = []
     for i, st in enumerate(c["stage"], start=1):
         facts = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(st["facts"]))
@@ -846,12 +971,12 @@ def page_journey(ctx: Ctx, source: str = "journey") -> dict:
         stages.append(f"""<li class="stage" id="{st['id'] if ctx.lang == 'tr' else st['id_en']}">
 <div class="stage-mark"><span class="stage-num" aria-hidden="true">{i}</span></div>
 <div class="stage-body">
-<p class="stage-when">{esc(t(st['when']))}</p>
-<h3>{esc(t(st['title']))}</h3>
+<p class="stage-when">{nice(t(st['when']))}</p>
+<h3>{nice(t(st['title']))}</h3>
 <p>{inline(ctx, t(st['text']))}</p>
 <div class="stage-cols">
-<div><h4>{esc(t(c['labels']['facts']))}</h4><ul class="ticks">{facts}</ul></div>
-<div><h4>{esc(t(c['labels']['tips']))}</h4><ul class="dots">{tips}</ul></div>
+<div><h4>{nice(t(c['labels']['facts']))}</h4><ul class="ticks">{facts}</ul></div>
+<div><h4>{nice(t(c['labels']['tips']))}</h4><ul class="dots">{tips}</ul></div>
 </div>
 </div>
 </li>""")
@@ -866,7 +991,7 @@ def page_journey(ctx: Ctx, source: str = "journey") -> dict:
 <figure class="figure figure-wide">
 <div class="figure-frame">{gantt_svg(ctx, fig)}{gantt_svg(ctx, fig, compact=True)}</div>
 <ul class="legend">{legend}</ul>
-<figcaption><span class="fig-label">{esc(t(fig['label']))}.</span> {esc(t(fig['caption']))}</figcaption>
+<figcaption><span class="fig-label">{nice(t(fig['label']))}.</span> {nice(t(fig['caption']))}</figcaption>
 </figure>
 </div>
 </section>
@@ -874,7 +999,7 @@ def page_journey(ctx: Ctx, source: str = "journey") -> dict:
 <section class="section" aria-labelledby="h-stages">
 <div class="wrap narrow-head">
 <div class="section-head">
-<h2 id="h-stages">{esc(t(c['labels']['stages']))}</h2>
+<h2 id="h-stages">{nice(t(c['labels']['stages']))}</h2>
 <p>{inline(ctx, t(c['labels']['stages_intro']))}</p>
 </div>
 <ol class="stages">
@@ -887,13 +1012,13 @@ def page_journey(ctx: Ctx, source: str = "journey") -> dict:
 <div class="wrap">
 <div class="panel">
 <div class="section-head">
-<h2 id="h-clinical">{esc(t(box['title']))}</h2>
+<h2 id="h-clinical">{nice(t(box['title']))}</h2>
 <p>{inline(ctx, t(box['intro']))}</p>
 </div>
 <ol class="checklist">{box_items}</ol>
 </div>
 <div class="sources">
-<h2>{esc(t(src['title']))}</h2>
+<h2>{nice(t(src['title']))}</h2>
 <p>{inline(ctx, t(src['text']))}</p>
 </div>
 </div>
@@ -920,17 +1045,17 @@ def page_about(ctx: Ctx) -> dict:
                     + (f'<span class="np-gloss">{esc(p["en"])}</span>' if ctx.lang == "en" else "") + "</div>"
                     for p in name_parts)
     name_card = f"""<aside class="name-card" aria-labelledby="h-name">
-<h2 id="h-name">{esc(t(nm['title']))}</h2>
+<h2 id="h-name">{nice(t(nm['title']))}</h2>
 <div class="name-parts" role="img" aria-label="{esc(t(nm['aria']))}">{parts}</div>
 <p>{inline(ctx, t(nm['text']))}</p>
 </aside>""" if name_parts else ""
     who = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(c["who"]["items"]))
-    how = "".join(f'<div class="principle"><dt>{esc(t(x["title"]))}</dt><dd>{inline(ctx, t(x["text"]))}</dd></div>' for x in c["how_item"])
+    how = "".join(f'<div class="principle"><dt>{nice(t(x["title"]))}</dt><dd>{inline(ctx, t(x["text"]))}</dd></div>' for x in c["how_item"])
     nots = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(c["not"]["items"]))
     body = page_head(ctx, c["head"]) + f"""<section class="section section-tight">
 <div class="wrap prose-grid{'' if name_parts else ' prose-solo'}">
 <div class="prose">
-<h2>{esc(t(c['why']['title']))}</h2>
+<h2>{nice(t(c['why']['title']))}</h2>
 {why}
 </div>
 {name_card}
@@ -940,7 +1065,7 @@ def page_about(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-who">
 <div class="wrap split">
 <div class="section-head">
-<h2 id="h-who">{esc(t(c['who']['title']))}</h2>
+<h2 id="h-who">{nice(t(c['who']['title']))}</h2>
 <p>{inline(ctx, t(c['who']['intro']))}</p>
 </div>
 <ul class="dots dots-lg">{who}</ul>
@@ -950,7 +1075,7 @@ def page_about(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-how">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-how">{esc(t(c['how']['title']))}</h2>
+<h2 id="h-how">{nice(t(c['how']['title']))}</h2>
 <p>{inline(ctx, t(c['how']['intro']))}</p>
 </div>
 <dl class="principles">{how}</dl>
@@ -960,7 +1085,7 @@ def page_about(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-not">
 <div class="wrap split">
 <div class="section-head">
-<h2 id="h-not">{esc(t(c['not']['title']))}</h2>
+<h2 id="h-not">{nice(t(c['not']['title']))}</h2>
 <p>{inline(ctx, t(c['not']['intro']))}</p>
 </div>
 <ul class="dots dots-lg">{nots}</ul>
@@ -971,7 +1096,7 @@ def page_about(ctx: Ctx) -> dict:
 <div class="wrap">
 <div class="panel panel-quiet">
 <div class="section-head">
-<h2 id="h-privacy">{esc(t(c['privacy']['title']))}</h2>
+<h2 id="h-privacy">{nice(t(c['privacy']['title']))}</h2>
 <p>{inline(ctx, t(c['privacy']['text']))}</p>
 </div>
 </div>
@@ -986,33 +1111,33 @@ def page_about(ctx: Ctx) -> dict:
 def page_contribute(ctx: Ctx) -> dict:
     c, t = ctx.content["contribute"], ctx.t
     contact = ctx.site.get("contact", {})
-    kinds = "".join(f'<li class="kind"><h3>{esc(t(k["title"]))}</h3><p>{inline(ctx, t(k["text"]))}</p></li>' for k in c["kind"])
+    kinds = "".join(f'<li class="kind"><h3>{nice(t(k["title"]))}</h3><p>{inline(ctx, t(k["text"]))}</p></li>' for k in c["kind"])
     crit = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(c["criteria"]["items"]))
     ch = c["channel"]
     if contact.get("form_url"):
-        channel = (f'<h2 id="h-send">{esc(t(ch["form_title"]))}</h2><p>{inline(ctx, t(ch["form_text"]))}</p>'
+        channel = (f'<h2 id="h-send">{nice(t(ch["form_title"]))}</h2><p>{inline(ctx, t(ch["form_text"]))}</p>'
                    f'<p class="actions">{external(ctx, contact["form_url"], esc(t(ch["form_button"])) + " " + icon("arrow"), "btn btn-primary")}</p>')
     elif contact.get("email"):
         mail = esc(contact["email"])
         f = ch["fields"]
-        options = "".join(f'<option>{esc(t(k["title"]))}</option>' for k in c["kind"])
-        channel = f"""<h2 id="h-send">{esc(t(ch['mail_title']))}</h2>
+        options = "".join(f'<option>{nice(t(k["title"]))}</option>' for k in c["kind"])
+        channel = f"""<h2 id="h-send">{nice(t(ch['mail_title']))}</h2>
 <p>{inline(ctx, t(ch['mail_text']))} <a href="mailto:{mail}">{mail}</a></p>
 <form class="form" id="suggest" data-mail="{mail}" data-subject="{esc(ctx.site['name'])}">
-<p><label for="s-kind">{esc(t(f['kind']))}</label><select id="s-kind" name="kind">{options}</select></p>
-<p><label for="s-title">{esc(t(f['title']))}</label><input id="s-title" name="title" type="text" required></p>
-<p><label for="s-link">{esc(t(f['link']))}</label><input id="s-link" name="link" type="url" placeholder="https://"></p>
-<p><label for="s-note">{esc(t(f['note']))}</label><textarea id="s-note" name="note" rows="5" required></textarea></p>
-<p><label for="s-name">{esc(t(f['name']))}</label><input id="s-name" name="name" type="text" autocomplete="name"></p>
-<p class="actions"><button class="btn btn-primary" type="submit">{esc(t(ch['mail_button']))} {icon('arrow')}</button></p>
-<p class="form-hint">{esc(t(ch['mail_hint']))}</p>
+<p><label for="s-kind">{nice(t(f['kind']))}</label><select id="s-kind" name="kind">{options}</select></p>
+<p><label for="s-title">{nice(t(f['title']))}</label><input id="s-title" name="title" type="text" required></p>
+<p><label for="s-link">{nice(t(f['link']))}</label><input id="s-link" name="link" type="url" placeholder="https://"></p>
+<p><label for="s-note">{nice(t(f['note']))}</label><textarea id="s-note" name="note" rows="5" required></textarea></p>
+<p><label for="s-name">{nice(t(f['name']))}</label><input id="s-name" name="name" type="text" autocomplete="name"></p>
+<p class="actions"><button class="btn btn-primary" type="submit">{nice(t(ch['mail_button']))} {icon('arrow')}</button></p>
+<p class="form-hint">{nice(t(ch['mail_hint']))}</p>
 </form>"""
     else:
-        channel = (f'<p class="status"><span class="status-dot" aria-hidden="true"></span>{esc(t(ch["soon_status"]))}</p>'
-                   f'<h2 id="h-send">{esc(t(ch["soon_title"]))}</h2><p>{inline(ctx, t(ch["soon_text"]))}</p>')
+        channel = (f'<p class="status"><span class="status-dot" aria-hidden="true"></span>{nice(t(ch["soon_status"]))}</p>'
+                   f'<h2 id="h-send">{nice(t(ch["soon_title"]))}</h2><p>{inline(ctx, t(ch["soon_text"]))}</p>')
     body = page_head(ctx, c["head"]) + f"""<section class="section section-tight" aria-labelledby="h-kinds">
 <div class="wrap">
-<h2 class="sr-only" id="h-kinds">{esc(t(c['kinds_title']))}</h2>
+<h2 class="sr-only" id="h-kinds">{nice(t(c['kinds_title']))}</h2>
 <ol class="kinds">{kinds}</ol>
 </div>
 </section>
@@ -1023,7 +1148,7 @@ def page_contribute(ctx: Ctx) -> dict:
 {channel}
 </div>
 <div class="criteria">
-<h2>{esc(t(c['criteria']['title']))}</h2>
+<h2>{nice(t(c['criteria']['title']))}</h2>
 <ul class="ticks ticks-lg">{crit}</ul>
 </div>
 </div>
@@ -1038,16 +1163,26 @@ def page_links(ctx: Ctx, links: list) -> str:
     """Sitedeki başka sayfalara giden kısa kartlar."""
     t = ctx.t
     return '<ul class="links">' + "".join(
-        f'<li><a href="{ctx.href(x["page"])}"><span class="links-title">{esc(t(x["title"]))}{icon("arrow")}</span>'
-        f'<span class="links-text">{esc(t(x["text"]))}</span></a></li>' for x in links) + "</ul>"
+        f'<li><a href="{ctx.href(x["page"])}"><span class="links-title">{nice(t(x["title"]))}{icon("arrow")}</span>'
+        f'<span class="links-text">{nice(t(x["text"]))}</span></a></li>' for x in links) + "</ul>"
 
 
 def source_cards(ctx: Ctx, links: list, cols: int = 3) -> str:
     """Dış kaynak kartları: başlık yayımlayan kurumun sayfasına gider."""
     t = ctx.t
     return f'<ul class="res-list res-list-{cols}">' + "".join(
-        f'<li class="res"><h3>{external(ctx, x["url"], esc(t(x["title"])) + icon("ext"), "res-link")}</h3>'
+        f'<li class="res"><h3>{external(ctx, x["url"], nice(t(x["title"])) + icon("ext"), "res-link")}</h3>'
         f'<p class="res-note">{inline(ctx, t(x["text"]))}</p></li>' for x in links) + "</ul>"
+
+
+def scroll_box(label: str, extra: str = "") -> str:
+    """Yatay kayabilen çizelgenin açılış etiketi (kapanışı </div>).
+
+    Taşan bir kutuya klavyeyle ulaşılabilmelidir; bu yüzden kutu odaklanabilir ve adlandırılmış gelir.
+    site.js, taşmayan kutulardan bu özellikleri kaldırır; böylece gereksiz klavye durağı kalmaz.
+    """
+    cls = ("table-scroll " + extra).strip()
+    return f'<div class="{cls}" data-scroll="{esc(label)}" tabindex="0" role="group" aria-label="{esc(label)}">'
 
 
 def lookup_table(ctx: Ctx, caption: str, heads: list, rows: list) -> str:
@@ -1060,7 +1195,7 @@ def lookup_table(ctx: Ctx, caption: str, heads: list, rows: list) -> str:
             cls = ' class="col-key"' if i == 1 else ""
             cells.append(f'<td role="cell" data-label="{esc(heads[i])}"{cls}>{inline(ctx, cell)}</td>')
         trs.append(f'<tr role="row"><th scope="row" role="rowheader">{inline(ctx, row[0])}</th>{"".join(cells)}</tr>')
-    return f"""<div class="table-scroll">
+    return f"""{scroll_box(caption)}
 <table class="lookup" role="table" aria-label="{esc(caption)}">
 <thead role="rowgroup"><tr role="row">{ths}</tr></thead>
 <tbody role="rowgroup">
@@ -1081,7 +1216,7 @@ def person_card(ctx: Ctx, p: dict, labels: dict, compact: bool = False) -> str:
     if compact:
         return (f'<li class="person person-compact">{avatar}<div class="person-body">'
                 f'<p class="person-name">{name}</p><p class="person-unit">{unit}</p></div></li>')
-    areas = (f'<p class="person-areas"><span>{esc(t(labels["areas"]))}</span> {esc(t(p["areas"]))}</p>' if p.get("areas") else "")
+    areas = (f'<p class="person-areas"><span>{nice(t(labels["areas"]))}</span> {esc(t(p["areas"]))}</p>' if p.get("areas") else "")
     bio = f'<p class="person-bio">{inline(ctx, t(p["bio"]))}</p>' if p.get("bio") else ""
     link = (f'<p class="person-link">{external(ctx, p["url"], esc(t(labels["profile"])) + icon("ext"))}</p>' if p.get("url") else "")
     return f"""<li class="person">
@@ -1109,28 +1244,29 @@ def page_guide(ctx: Ctx) -> dict:
         links, stages = [], []
         for st in (x for x in c["step"] if x["phase"] == pi):
             n += 1
-            links.append(f'<li><a href="#{ident(st)}"><span class="flow-num" aria-hidden="true">{n}</span>{esc(t(st["short"]))}</a></li>')
+            links.append(f'<li><a href="#{ident(st)}"><span class="flow-num" aria-hidden="true">{n}</span>{nice(t(st["short"]))}</a></li>')
             do = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(st["do"]))
             avoid = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(st["avoid"]))
             stages.append(f"""<li class="stage" id="{ident(st)}">
 <div class="stage-mark"><span class="stage-num" aria-hidden="true">{n}</span></div>
 <div class="stage-body">
-<h3>{esc(t(st['title']))}</h3>
+<h3>{nice(t(st['title']))}</h3>
+<p class="stage-tags">{domain_tags(ctx, [st['domain']], st['level'])}</p>
 <p>{inline(ctx, t(st['text']))}</p>
 <div class="stage-cols">
-<div><h4>{esc(t(lab['do']))}</h4><ul class="ticks">{do}</ul></div>
-<div><h4>{esc(t(lab['avoid']))}</h4><ul class="crosses">{avoid}</ul></div>
+<div><h4>{nice(t(lab['do']))}</h4><ul class="ticks">{do}</ul></div>
+<div><h4>{nice(t(lab['avoid']))}</h4><ul class="crosses">{avoid}</ul></div>
 </div>
 </div>
 </li>""")
         tag = f'{esc(t(lab["phase"]))} {pi}'
-        flow.append(f'<li class="flow-phase flow-{pi}"><p class="flow-name"><span>{tag}</span>{esc(t(ph["name"]))}</p>'
+        flow.append(f'<li class="flow-phase flow-{pi}"><p class="flow-name"><span>{tag}</span>{nice(t(ph["name"]))}</p>'
                     f'<ol start="{first}">{"".join(links)}</ol></li>')
         sections.append(f"""<section class="section phase" id="{ident(ph)}" aria-labelledby="h-{ident(ph)}">
 <div class="wrap narrow-head">
 <div class="section-head">
 <p class="phase-tag phase-tag-{pi}">{tag}</p>
-<h2 id="h-{ident(ph)}">{esc(t(ph['name']))}</h2>
+<h2 id="h-{ident(ph)}">{nice(t(ph['name']))}</h2>
 <p>{inline(ctx, t(ph['text']))}</p>
 </div>
 <ol class="stages{'' if pi == len(c['phase']) else ' stages-run'}" start="{first}">
@@ -1156,7 +1292,7 @@ def page_guide(ctx: Ctx) -> dict:
 </ol>
 </nav>
 </div>
-<figcaption><span class="fig-label">{esc(t(fig['label']))}.</span> {esc(t(fig['caption']))}</figcaption>
+<figcaption><span class="fig-label">{nice(t(fig['label']))}.</span> {nice(t(fig['caption']))}</figcaption>
 </figure>
 </div>
 </section>
@@ -1166,7 +1302,7 @@ def page_guide(ctx: Ctx) -> dict:
 <section class="section" id="{ident(tb)}" aria-labelledby="h-table">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-table">{esc(t(tb['title']))}</h2>
+<h2 id="h-table">{nice(t(tb['title']))}</h2>
 <p>{inline(ctx, t(tb['intro']))}</p>
 </div>
 {table}
@@ -1177,7 +1313,7 @@ def page_guide(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-next">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-next">{esc(t(nxt['title']))}</h2>
+<h2 id="h-next">{nice(t(nxt['title']))}</h2>
 <p>{inline(ctx, t(nxt['intro']))}</p>
 </div>
 {page_links(ctx, nxt['link'])}
@@ -1193,10 +1329,10 @@ def page_ethics(ctx: Ctx) -> dict:
     c, t = ctx.content["ethics"], ctx.t
     nums, role, routes, proc, con, chk, src = (c[k] for k in ("numbers", "role", "routes", "process", "consent", "check", "sources"))
 
-    num_items = "".join(f'<div class="num"><dt>{esc(t(x["text"]))}</dt><dd><span class="num-value">{esc(x["value"])}</span> '
-                        f'<span class="num-unit">{esc(t(x["unit"]))}</span></dd></div>' for x in nums["item"])
+    num_items = "".join(f'<div class="num"><dt>{nice(t(x["text"]))}</dt><dd><span class="num-value">{esc(x["value"])}</span> '
+                        f'<span class="num-unit">{nice(t(x["unit"]))}</span></dd></div>' for x in nums["item"])
     role_text = "".join(f"<p>{inline(ctx, p)}</p>" for p in t(role["paragraphs"]))
-    points = "".join(f'<div class="principle"><dt>{esc(t(p["title"]))}</dt><dd>{inline(ctx, t(p["text"]))}</dd></div>' for p in role["point"])
+    points = "".join(f'<div class="principle"><dt>{nice(t(p["title"]))}</dt><dd>{inline(ctx, t(p["text"]))}</dd></div>' for p in role["point"])
     table = lookup_table(ctx, t(routes["caption"]), [t(routes["col_type"]), t(routes["col_where"]), t(routes["col_note"])],
                          [[t(r["type"]), t(r["where"]), t(r["note"])] for r in c["route"]])
     review = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(c["review"]["items"]))
@@ -1209,12 +1345,12 @@ def page_ethics(ctx: Ctx) -> dict:
         steps.append(f"""<li class="stage" id="{st['id'] if ctx.lang == 'tr' else st['id_en']}">
 <div class="stage-mark"><span class="stage-num" aria-hidden="true">{i}</span></div>
 <div class="stage-body">
-<p class="stage-when">{esc(t(st['when']))}</p>
-<h3>{esc(t(st['title']))}</h3>
+<p class="stage-when">{nice(t(st['when']))}</p>
+<h3>{nice(t(st['title']))}</h3>
 <p>{inline(ctx, t(st['text']))}</p>
 <div class="stage-cols">
-<div><h4>{esc(t(proc['facts']))}</h4><ul class="ticks">{facts}</ul></div>
-<div><h4>{esc(t(proc['tips']))}</h4><ul class="dots">{tips}</ul></div>
+<div><h4>{nice(t(proc['facts']))}</h4><ul class="ticks">{facts}</ul></div>
+<div><h4>{nice(t(proc['tips']))}</h4><ul class="dots">{tips}</ul></div>
 </div>
 </div>
 </li>""")
@@ -1228,7 +1364,7 @@ def page_ethics(ctx: Ctx) -> dict:
 <div class="callout">
 <p>{inline(ctx, t(c['notice']))}</p>
 </div>
-<h2 class="mini-head" id="h-nums">{esc(t(nums['title']))}</h2>
+<h2 class="mini-head" id="h-nums">{nice(t(nums['title']))}</h2>
 <dl class="nums">{num_items}</dl>
 <p class="table-note">{inline(ctx, t(nums['note']))}</p>
 </div>
@@ -1237,7 +1373,7 @@ def page_ethics(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-role">
 <div class="wrap">
 <div class="prose prose-wide">
-<h2 id="h-role">{esc(t(role['title']))}</h2>
+<h2 id="h-role">{nice(t(role['title']))}</h2>
 {role_text}
 </div>
 <dl class="principles principles-3">{points}</dl>
@@ -1247,7 +1383,7 @@ def page_ethics(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-routes">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-routes">{esc(t(routes['title']))}</h2>
+<h2 id="h-routes">{nice(t(routes['title']))}</h2>
 <p>{inline(ctx, t(routes['intro']))}</p>
 </div>
 {table}
@@ -1258,7 +1394,7 @@ def page_ethics(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-review">
 <div class="wrap split">
 <div class="section-head">
-<h2 id="h-review">{esc(t(c['review']['title']))}</h2>
+<h2 id="h-review">{nice(t(c['review']['title']))}</h2>
 <p>{inline(ctx, t(c['review']['intro']))}</p>
 </div>
 <ul class="dots dots-lg">{review}</ul>
@@ -1269,7 +1405,7 @@ def page_ethics(ctx: Ctx) -> dict:
 <div class="wrap">
 <div class="panel">
 <div class="section-head">
-<h2 id="h-dossier">{esc(t(c['dossier']['title']))}</h2>
+<h2 id="h-dossier">{nice(t(c['dossier']['title']))}</h2>
 <p>{inline(ctx, t(c['dossier']['intro']))}</p>
 </div>
 <ol class="checklist">{dossier}</ol>
@@ -1280,7 +1416,7 @@ def page_ethics(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-process">
 <div class="wrap narrow-head">
 <div class="section-head">
-<h2 id="h-process">{esc(t(proc['title']))}</h2>
+<h2 id="h-process">{nice(t(proc['title']))}</h2>
 <p>{inline(ctx, t(proc['intro']))}</p>
 </div>
 <ol class="stages">
@@ -1292,12 +1428,12 @@ def page_ethics(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-consent">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-consent">{esc(t(con['title']))}</h2>
+<h2 id="h-consent">{nice(t(con['title']))}</h2>
 <p>{inline(ctx, t(con['intro']))}</p>
 </div>
 <div class="boxes">
-<div class="box"><h3>{esc(t(con['elements_title']))}</h3><ul class="ticks">{elements}</ul></div>
-<div class="box"><h3>{esc(t(con['rules_title']))}</h3><ul class="dots">{rules}</ul></div>
+<div class="box"><h3>{nice(t(con['elements_title']))}</h3><ul class="ticks">{elements}</ul></div>
+<div class="box"><h3>{nice(t(con['rules_title']))}</h3><ul class="dots">{rules}</ul></div>
 </div>
 </div>
 </section>
@@ -1306,7 +1442,7 @@ def page_ethics(ctx: Ctx) -> dict:
 <div class="wrap">
 <div class="panel">
 <div class="section-head">
-<h2 id="h-check">{esc(t(chk['title']))}</h2>
+<h2 id="h-check">{nice(t(chk['title']))}</h2>
 <p>{inline(ctx, t(chk['intro']))}</p>
 </div>
 <ol class="checklist">{checks}</ol>
@@ -1317,7 +1453,7 @@ def page_ethics(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-sources">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-sources">{esc(t(src['title']))}</h2>
+<h2 id="h-sources">{nice(t(src['title']))}</h2>
 <p>{inline(ctx, t(src['intro']))}</p>
 </div>
 {source_cards(ctx, src['link'])}
@@ -1336,10 +1472,10 @@ def page_program(ctx: Ctx) -> dict:
     for p in c["program"]:
         facts = "".join(f"<li>{inline(ctx, x)}</li>" for x in t(p["facts"]))
         progs.append(f"""<li class="prog">
-<p class="prog-level">{esc(t(p['level']))}</p>
-<h3>{esc(t(p['name']))}</h3>
+<p class="prog-level">{nice(t(p['level']))}</p>
+<h3>{nice(t(p['name']))}</h3>
 <p>{inline(ctx, t(p['text']))}</p>
-<h4>{esc(t(pr['facts_label']))}</h4>
+<h4>{nice(t(pr['facts_label']))}</h4>
 <ul class="ticks">{facts}</ul>
 </li>""")
     people = "".join(person_card(ctx, p, pe) for p in c["person"])
@@ -1350,7 +1486,7 @@ def page_program(ctx: Ctx) -> dict:
 <p>{inline(ctx, t(c['notice']))}</p>
 </div>
 <div class="section-head">
-<h2 id="h-programs">{esc(t(pr['title']))}</h2>
+<h2 id="h-programs">{nice(t(pr['title']))}</h2>
 <p>{inline(ctx, t(pr['intro']))}</p>
 </div>
 <ul class="progs">
@@ -1362,7 +1498,7 @@ def page_program(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-people">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-people">{esc(t(pe['title']))}</h2>
+<h2 id="h-people">{nice(t(pe['title']))}</h2>
 <p>{inline(ctx, t(pe['intro']))}</p>
 </div>
 <ul class="people">
@@ -1374,7 +1510,7 @@ def page_program(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-relation">
 <div class="wrap">
 <div class="prose prose-wide">
-<h2 id="h-relation">{esc(t(rel['title']))}</h2>
+<h2 id="h-relation">{nice(t(rel['title']))}</h2>
 {rel_text}
 </div>
 {page_links(ctx, rel['link'])}
@@ -1384,7 +1520,7 @@ def page_program(ctx: Ctx) -> dict:
 <section class="section" aria-labelledby="h-official">
 <div class="wrap">
 <div class="section-head">
-<h2 id="h-official">{esc(t(off['title']))}</h2>
+<h2 id="h-official">{nice(t(off['title']))}</h2>
 </div>
 {source_cards(ctx, off['link'], cols=2)}
 </div>
@@ -1446,7 +1582,7 @@ def sitemap(site: dict, pages: dict, langs) -> str:
         for lang in langs:
             out.append("  <url>")
             out.append(f"    <loc>{base}{paths[lang]}</loc>")
-            out.append(f"    <lastmod>{site['reviewed']}</lastmod>")
+            out.append(f"    <lastmod>{site['updated']}</lastmod>")
             for alt in langs:
                 out.append(f'    <xhtml:link rel="alternate" hreflang="{alt}" href="{base}{paths[alt]}"/>')
             out.append("  </url>")

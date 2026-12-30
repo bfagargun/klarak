@@ -11,6 +11,8 @@ glossary = { tr = "Sözlük", en = "Glossary" }
 program = { tr = "Program ve hocalarımız", en = "Programme and faculty" }
 masters = { tr = "Yüksek lisans yolu", en = "Master's journey" }
 faq = { tr = "Sık sorulan sorular", en = "Frequently asked questions" }
+practice = { tr = "Uygulama dosyası", en = "Practice dossier" }
+notes = { tr = "Yöntem notları", en = "Method notes" }
 tools = { tr = "Tüm araçlar", en = "All tools" }
 samplesize = { tr = "Örneklem büyüklüğü", en = "Sample size" }
 route = { tr = "Başvuru yolu bulucu", en = "Application route finder" }
@@ -34,6 +36,8 @@ site = { tr = "Hakkında", en = "About" }
 [nav_desc]
 guide = { tr = "Fikirden yayına on iki adım", en = "Twelve steps from idea to publication" }
 ethics = { tr = "Nereye, hangi belgelerle, ne kadar sürede", en = "Where to apply, with what, and how long it takes" }
+practice = { tr = "Kurgusal bir araştırmayı altı aşamada yürütün", en = "Run a fictional trial in six stages" }
+notes = { tr = "Yeni ve zor konular için kısa notlar", en = "Short notes on new and difficult topics" }
 faq = { tr = "Kısa yanıtlar ve ilgili sayfalar", en = "Short answers and where to read more" }
 tools = { tr = "Yedi aracın tümü tek sayfada", en = "All seven tools on one page" }
 samplesize = { tr = "Kaç katılımcı gerekir", en = "How many participants you need" }
@@ -48,6 +52,25 @@ journey = { tr = "Ders döneminden tez savunmasına", en = "From coursework to t
 masters = { tr = "Kabulden tez savunmasına dört yarıyıl", en = "Four semesters from admission to defence" }
 about = { tr = "Site neden var, nasıl hazırlanıyor", en = "Why the site exists and how it is made" }
 contribute = { tr = "Kaynak, terim ya da düzeltme önerin", en = "Suggest a resource, a term or a correction" }
+
+# Yeterlilik etiketlerinde ekran okuyucunun okuduğu ön ekler.
+[tags]
+domain = { tr = "Yeterlilik alanı", en = "Competency domain" }
+level = { tr = "Düzey", en = "Level" }
+all_domains = { tr = "Tüm alanlar", en = "All domains" }
+all_levels = { tr = "Tüm düzeyler", en = "All levels" }
+facets = { tr = "Yeterlilik alanına ve düzeye göre süz", en = "Filter by competency domain and level" }
+clear = { tr = "Süzgeci kaldır", en = "Clear filter" }
+help = { tr = "Etiketler nasıl verildi", en = "How the tags were assigned" }
+
+# Etiketlenen içerik türleri: tablo başlığı (name) ve sayıyla birlikte yazılan biçim (one, many).
+[tags.kinds]
+resources = { name = { tr = "Kaynak", en = "Resources" }, one = { tr = "1 kaynak", en = "1 resource" }, many = { tr = "{n} kaynak", en = "{n} resources" } }
+terms = { name = { tr = "Terim", en = "Terms" }, one = { tr = "1 terim", en = "1 term" }, many = { tr = "{n} terim", en = "{n} terms" } }
+steps = { name = { tr = "Rehber adımı", en = "Guide steps" }, one = { tr = "1 rehber adımı", en = "1 guide step" }, many = { tr = "{n} rehber adımı", en = "{n} guide steps" } }
+tools = { name = { tr = "Araç", en = "Tools" }, one = { tr = "1 araç", en = "1 tool" }, many = { tr = "{n} araç", en = "{n} tools" } }
+notes = { name = { tr = "Yöntem notu", en = "Method notes" }, one = { tr = "1 yöntem notu", en = "1 method note" }, many = { tr = "{n} yöntem notu", en = "{n} method notes" } }
+stages = { name = { tr = "Uygulama aşaması", en = "Practice stages" }, one = { tr = "1 uygulama aşaması", en = "1 practice stage" }, many = { tr = "{n} uygulama aşaması", en = "{n} practice stages" } }
 
 [a11y]
 skip = { tr = "İçeriğe geç", en = "Skip to content" }
@@ -74,7 +97,7 @@ site_heading = { tr = "Site", en = "Site" }
 nav_label = { tr = "Site haritası", en = "Site map" }
 lang_heading = { tr = "Dil", en = "Language" }
 privacy = { tr = "Çerez yok, izleme yok.", en = "No cookies, no tracking." }
-reviewed_label = { tr = "Son gözden geçirme:", en = "Last reviewed:" }
+updated_label = { tr = "Son güncelleme:", en = "Last updated:" }
 source = { tr = "Kaynak kod (GitHub)", en = "Source code (GitHub)" }
 
 # Tarayıcının dili sayfanın dilinden farklıysa sayfanın üstünde görünen şerit.

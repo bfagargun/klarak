@@ -54,6 +54,8 @@ text = { tr = "Veri çözümlenir; sonuç eksiksiz ve dürüst biçimde paylaş�
 phase = 1
 id = "soru"
 id_en = "question"
+domain = 1
+level = 1
 short = { tr = "Soru", en = "Question" }
 title = { tr = "Soruyu kurun", en = "Frame the question" }
 text = { tr = "Her şey sorudan başlar. İyi bir soru tek cümleyle yazılabilir ve yanıtı bir kararı değiştirir. Soruyu PICO kalıbıyla yazın: hasta grubu (P), girişim ya da maruziyet (I), karşılaştırma (C) ve sonuç (O).", en = "Everything starts with the question. A good question fits in one sentence, and its answer changes a decision. Write it in the PICO format: population (P), intervention or exposure (I), comparison (C) and outcome (O)." }
@@ -86,6 +88,8 @@ en = [
 phase = 1
 id = "literatur"
 id_en = "literature"
+domain = 1
+level = 1
 short = { tr = "Literatür", en = "Literature" }
 title = { tr = "Literatürü ve kayıtları tarayın", en = "Search the literature and the registries" }
 text = { tr = "Sorunuz daha önce yanıtlanmış ya da şu anda başka bir ekip tarafından yanıtlanıyor olabilir. Yayımlanmış çalışmalarla birlikte süren çalışmaları da tarayın.", en = "Your question may already have been answered, or another team may be answering it right now. Search ongoing studies as well as published ones." }
@@ -120,9 +124,11 @@ en = [
 phase = 1
 id = "tasarim"
 id_en = "design"
+domain = 1
+level = 2
 short = { tr = "Tasarım", en = "Design" }
 title = { tr = "Tasarımı seçin", en = "Choose the design" }
-text = { tr = "Tasarımı soru belirler. Bir tedavinin etkisi sorulduğunda en güçlü yanıtı [randomize kontrollü çalışma](term:randomize-kontrollu-calisma) verir. Randomizasyonun mümkün ya da etik olmadığı durumlarda [gözlemsel tasarımlar](term:gozlemsel-calisma) kullanılır.", en = "The question determines the design. When the question is about the effect of a treatment, a [randomized controlled trial](term:randomize-kontrollu-calisma) gives the strongest answer. Where randomization is not possible or not ethical, [observational designs](term:gozlemsel-calisma) are used." }
+text = { tr = "Tasarımı soru belirler. Bir tedavinin etkisi sorulduğunda en güçlü yanıtı [randomize kontrollü çalışma](term:randomize-kontrollu-calisma) verir. Randomizasyonun mümkün ya da etik olmadığı durumlarda [gözlemsel tasarımlar](term:gozlemsel-calisma) kullanılır.", en = "The question determines the design. When the question is about the effect of a treatment, a [randomised controlled trial](term:randomize-kontrollu-calisma) gives the strongest answer. Where randomisation is not possible or not ethical, [observational designs](term:gozlemsel-calisma) are used." }
 
 [step.do]
 tr = [
@@ -133,7 +139,7 @@ tr = [
 ]
 en = [
   "Find the design that fits your question in the table [which question, which design](page:guide#design-choice).",
-  "Think about sources of [bias](term:yanlilik) at the design stage: [randomization](term:randomizasyon), [allocation concealment](term:tahsisin-gizlenmesi) and [blinding](term:korleme).",
+  "Think about sources of [bias](term:yanlilik) at the design stage: [randomisation](term:randomizasyon), [allocation concealment](term:tahsisin-gizlenmesi) and [blinding](term:korleme).",
   "Choose the comparison group and justify it: [placebo](term:plasebo), usual care or an active treatment.",
   "Before a large study, test feasibility in a [pilot study](term:pilot-calisma).",
 ]
@@ -154,6 +160,8 @@ en = [
 phase = 1
 id = "sonlanim-ve-orneklem"
 id_en = "endpoints-and-sample-size"
+domain = 1
+level = 2
 short = { tr = "Sonlanım ve örneklem", en = "Endpoints and sample" }
 title = { tr = "Sonlanım noktalarını ve örneklem büyüklüğünü belirleyin", en = "Set the endpoints and the sample size" }
 text = { tr = "[Birincil sonlanım noktası](term:birincil-sonlanim-noktasi), araştırmanın ana sorusunu yanıtlayan tek ölçümdür. [Örneklem büyüklüğü](term:orneklem-buyuklugu) bu ölçüme göre hesaplanır.", en = "The [primary endpoint](term:birincil-sonlanim-noktasi) is the single measurement that answers the main question of the study. The [sample size](term:orneklem-buyuklugu) is calculated from it." }
@@ -190,6 +198,8 @@ en = [
 phase = 2
 id = "protokol"
 id_en = "protocol"
+domain = 1
+level = 2
 short = { tr = "Protokol", en = "Protocol" }
 title = { tr = "Protokolü ve analiz planını yazın", en = "Write the protocol and the analysis plan" }
 text = { tr = "[Protokol](term:arastirma-protokolu), araştırmanın nasıl yapılacağını önceden ve ayrıntısıyla anlatan belgedir. İyi bir protokol, araştırmayı sizin yerinize başka birinin yürütebileceği kadar açıktır.", en = "The [protocol](term:arastirma-protokolu) is the document that describes in advance and in detail how the study will be done. A good protocol is clear enough for someone else to run the study in your place." }
@@ -224,6 +234,8 @@ en = [
 phase = 2
 id = "etik-kurul"
 id_en = "ethics-committee"
+domain = 2
+level = 1
 short = { tr = "Etik kurul", en = "Ethics committee" }
 title = { tr = "Etik kurul onayını ve gereken izinleri alın", en = "Obtain ethics approval and the necessary permissions" }
 text = { tr = "İnsanlar üzerinde yapılan hiçbir araştırma etik kurul onayı olmadan başlamaz. İlaç ve tıbbi cihaz araştırmalarında ayrıca [TİTCK](term:titck) izni gerekir. Ayrıntılar [Etik kurul](page:ethics) sayfasındadır.", en = "No study involving people starts without ethics committee approval. In Türkiye, trials of medicines and medical devices also need authorisation from [TİTCK](term:titck). The details are on the [Ethics committee](page:ethics) page." }
@@ -258,6 +270,8 @@ en = [
 phase = 2
 id = "kayit"
 id_en = "registration"
+domain = 3
+level = 1
 short = { tr = "Kayıt", en = "Registration" }
 title = { tr = "Araştırmayı kaydedin", en = "Register the study" }
 text = { tr = "Klinik araştırmalar, ilk gönüllü alınmadan önce herkese açık bir [kayıt sistemine](term:arastirma-kaydi) kaydedilir. Kayıt, planlananla raporlananın karşılaştırılabilmesini sağlar. Helsinki Bildirgesi bunu ister; dergilerin çoğu da yayın koşulu sayar.", en = "Clinical studies are entered in a public [registry](term:arastirma-kaydi) before the first participant is enrolled. Registration makes it possible to compare what was planned with what is reported. The Declaration of Helsinki requires it, and most journals make it a condition of publication." }
@@ -294,6 +308,8 @@ en = [
 phase = 3
 id = "olur-ve-alim"
 id_en = "consent-and-recruitment"
+domain = 2
+level = 2
 short = { tr = "Olur ve alım", en = "Consent and recruitment" }
 title = { tr = "Oluru alın ve gönüllüleri araştırmaya dahil edin", en = "Take consent and enrol participants" }
 text = { tr = "Olur bir imza değil, bir süreçtir. Gönüllü araştırmayı anlamış ve sorularını sorabilmiş olmalıdır. Araştırmaya özgü hiçbir işlem olurdan önce yapılmaz.", en = "Consent is a process, not a signature. The participant must have understood the study and been able to ask questions. No study-specific procedure is done before consent." }
@@ -309,7 +325,7 @@ en = [
   "Give the information in a quiet setting and allow time for the decision.",
   "Give the participant a copy of the signed form.",
   "Record everyone who is screened, included and excluded, with the reasons. The [CONSORT](term:consort) flow diagram is drawn from this record.",
-  "Keep the [randomization](term:randomizasyon) sequence where the person enrolling participants cannot see it in advance.",
+  "Keep the [randomisation](term:randomizasyon) sequence where the person enrolling participants cannot see it in advance.",
 ]
 
 [step.avoid]
@@ -328,6 +344,8 @@ en = [
 phase = 3
 id = "veri"
 id_en = "data"
+domain = 6
+level = 2
 short = { tr = "Veri", en = "Data" }
 title = { tr = "Veriyi toplayın ve yönetin", en = "Collect and manage the data" }
 text = { tr = "Verinin kalitesi toplanırken belirlenir; sonradan düzeltilemez. Her veri [kaynak belgesine](term:kaynak-belge) kadar izlenebilmelidir. Sağlık verisi özel nitelikli kişisel veridir; toplanması ve saklanması Kişisel Verilerin Korunması Kanunu'na uygun olmalıdır.", en = "Data quality is decided while the data are being collected; it cannot be repaired afterwards. Every item must be traceable to its [source document](term:kaynak-belge). In Türkiye, health data are a special category of personal data, and collecting and storing them must comply with the Personal Data Protection Law." }
@@ -362,6 +380,8 @@ en = [
 phase = 3
 id = "guvenlilik"
 id_en = "safety"
+domain = 4
+level = 2
 short = { tr = "Güvenlilik", en = "Safety" }
 title = { tr = "Güvenliliği izleyin, sapmaları kaydedin", en = "Monitor safety and record deviations" }
 text = { tr = "Gönüllünün güvenliği her şeyden önce gelir. [Advers olaylar](term:advers-olay), araştırmayla ilişkili görünmese de kaydedilir. Protokolden her ayrılma da kayda geçer.", en = "The safety of the participant comes before everything else. [Adverse events](term:advers-olay) are recorded even when they do not seem related to the study. Every departure from the protocol is recorded as well." }
@@ -398,6 +418,8 @@ en = [
 phase = 4
 id = "analiz"
 id_en = "analysis"
+domain = 1
+level = 2
 short = { tr = "Analiz", en = "Analysis" }
 title = { tr = "Analiz edin", en = "Analyse" }
 text = { tr = "Analiz, önceden yazılmış [plana](term:istatistiksel-analiz-plani) göre yapılır. Plandan ayrılmanız gerekirse bunu ve nedenini raporda belirtin.", en = "The analysis follows the [plan](term:istatistiksel-analiz-plani) written in advance. If you have to depart from the plan, say so in the report and give the reason." }
@@ -410,7 +432,7 @@ tr = [
   "Analiz kodunu ve yazılım sürümünü saklayın. Ücretsiz araçlar: [R](https://www.r-project.org/), [jamovi](https://www.jamovi.org/) ve [JASP](https://jasp-stats.org/).",
 ]
 en = [
-  "In randomized trials, run the main analysis by [intention to treat](term:tedavi-amacina-gore-analiz); present the others as sensitivity analyses.",
+  "In randomised trials, run the main analysis by [intention to treat](term:tedavi-amacina-gore-analiz); present the others as sensitivity analyses.",
   "Report results with an [effect size](term:etki-buyuklugu) and a [confidence interval](term:guven-araligi); do not stop at the [p-value](term:p-degeri).",
   "Label analyses that were not in the plan as exploratory.",
   "Keep the analysis code and the software version. Free tools: [R](https://www.r-project.org/), [jamovi](https://www.jamovi.org/) and [JASP](https://jasp-stats.org/).",
@@ -432,6 +454,8 @@ en = [
 phase = 4
 id = "yayin"
 id_en = "publication"
+domain = 8
+level = 2
 short = { tr = "Rapor ve yayın", en = "Report and publication" }
 title = { tr = "Raporlayın ve yayımlayın", en = "Report and publish" }
 text = { tr = "Bir araştırma, sonuçları paylaşıldığında tamamlanır. Sonuç beklediğiniz gibi çıkmasa da yayımlayın; gönüllülere ve sizden sonraki araştırmacılara borcunuz budur.", en = "A study is complete when its results are shared. Publish even if the result is not what you expected; you owe it to the participants and to the researchers who come after you." }
@@ -473,11 +497,11 @@ caption = { tr = "Soru türüne göre tasarım ve raporlama kılavuzu", en = "De
 col_question = { tr = "Sorunuz", en = "Your question" }
 col_design = { tr = "Uygun tasarım", en = "Suitable design" }
 col_report = { tr = "Raporlama kılavuzu", en = "Reporting guideline" }
-note = { tr = "Bütün raporlama kılavuzları [EQUATOR Network](https://www.equator-network.org/) kitaplığında toplanmıştır. Randomize çalışmaların protokolü için [SPIRIT](https://www.consort-spirit.org/) kullanılır.", en = "All reporting guidelines are collected in the [EQUATOR Network](https://www.equator-network.org/) library. For the protocol of a randomized trial, use [SPIRIT](https://www.consort-spirit.org/)." }
+note = { tr = "Bütün raporlama kılavuzları [EQUATOR Network](https://www.equator-network.org/) kitaplığında toplanmıştır. Randomize çalışmaların protokolü için [SPIRIT](https://www.consort-spirit.org/) kullanılır.", en = "All reporting guidelines are collected in the [EQUATOR Network](https://www.equator-network.org/) library. For the protocol of a randomised trial, use [SPIRIT](https://www.consort-spirit.org/)." }
 
 [[table.row]]
 question = { tr = "Bu tedavi işe yarıyor mu?", en = "Does this treatment work?" }
-design = { tr = "[Randomize kontrollü çalışma](term:randomize-kontrollu-calisma)", en = "[Randomized controlled trial](term:randomize-kontrollu-calisma)" }
+design = { tr = "[Randomize kontrollü çalışma](term:randomize-kontrollu-calisma)", en = "[Randomised controlled trial](term:randomize-kontrollu-calisma)" }
 report = { tr = "[CONSORT](https://www.consort-spirit.org/)", en = "[CONSORT](https://www.consort-spirit.org/)" }
 
 [[table.row]]

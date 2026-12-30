@@ -1,0 +1,262 @@
+# Yöntem notu: Pragmatik çalışmalar. Taslak; öğretim üyesi onayından geçmedi.
+# PRECIS-2 puanları (1 çok açıklayıcı, 5 çok pragmatik) Klarak'ın değerlendirmesidir; şekil ve çizelge
+# aşağıdaki [[example.block.domain]] kayıtlarından çizilir.
+
+id = "pragmatic"
+order = 3
+slug = { tr = "pragmatik-calismalar", en = "pragmatic-trials" }
+domain = 1
+level = 2
+art = "wheel"
+short = { tr = "Pragmatik çalışmalar", en = "Pragmatic trials" }
+title = { tr = "Pragmatik çalışmalar: tedavi olağan bakımda işe yarıyor mu", en = "Pragmatic trials: does the treatment work in usual care" }
+summary = { tr = "Pragmatik çalışma bir tedavinin olağan bakım koşullarında işe yarayıp yaramadığını, açıklayıcı çalışma ise ideal koşullarda işe yarayıp yarayamayacağını sorar. İkisi karşıt türler değil, bir yelpazenin iki ucudur.", en = "A pragmatic trial asks whether a treatment works under the conditions of usual care; an explanatory trial asks whether it can work under ideal conditions. They are not opposite types but the two ends of a continuum." }
+outcomes = { tr = [
+  "Açıklayıcı ve pragmatik tutumu, araştırmanın sorusundan yola çıkarak ayırt edebilirsiniz.",
+  "Bir tasarımı PRECIS-2'nin dokuz alanında puanlayabilirsiniz.",
+  "Pragmatik bir tasarımın getirdiği yöntem, etik ve veri sorunlarını sayabilirsiniz.",
+], en = [
+  "You can tell the explanatory attitude from the pragmatic one, starting from the trial's question.",
+  "You can score a design on the nine domains of PRECIS-2.",
+  "You can list the methodological, ethical and data problems a pragmatic design brings.",
+] }
+
+[why]
+text = { tr = [
+  "Schwartz ve Lellouch 1967'de iki tutumu ayırdı. Açıklayıcı çalışma bir bilgi sorusunu yanıtlar: bu tedavi etki ediyor mu? Pragmatik çalışma bir karara yardım eder: iki seçenekten hangisi uygulanmalı? Tasarımın bütün ayrıntıları bu ayrımdan çıkar.",
+  "Ruhsat öncesi araştırmaların çoğu açıklayıcı uca yakındır: seçilmiş hastalar, deneyimli merkezler, sıkı izlem. Hekimin sorusu ise çoğu kez öbür uçtadır: bu tedavi benim hastalarımda, benim koşullarımda işe yarar mı? İki uç arasındaki uzaklık büyüdükçe sonuç pratiğe taşınamaz.",
+  "Hiçbir çalışma tümüyle pragmatik ya da tümüyle açıklayıcı değildir. PRECIS-2 aracı tasarımı dokuz alanda 1 (çok açıklayıcı) ile 5 (çok pragmatik) arasında puanlar. Amaç yüksek puan değil, tasarımın soruyla uyumunu görmektir.",
+], en = [
+  "Schwartz and Lellouch separated the two attitudes in 1967. An explanatory trial answers a question of knowledge: does this treatment have an effect? A pragmatic trial helps with a decision: which of two options should be used? Every detail of the design follows from that distinction.",
+  "Most pre-licensing trials sit near the explanatory end: selected patients, experienced centres, close follow-up. The doctor's question is usually at the other end: will this treatment work in my patients, under my conditions? The further apart the two ends are, the less the result can be carried into practice.",
+  "No trial is wholly pragmatic or wholly explanatory. The PRECIS-2 tool scores a design on nine domains from 1 (very explanatory) to 5 (very pragmatic). The aim is not a high score but to see whether the design fits the question.",
+] }
+
+[concepts]
+text = { tr = [
+  "PRECIS-2'nin her alanı tek bir soru sorar ve yanıtı olağan bakımla karşılaştırır. Aşağıdaki sorular aracın alan tanımlarının özetidir.",
+], en = [
+  "Each PRECIS-2 domain asks one question and compares the answer with usual care. The questions below summarise the tool's domain definitions.",
+] }
+
+[[concepts.block]]
+kind = "table"
+title = { tr = "PRECIS-2'nin dokuz alanı", en = "The nine domains of PRECIS-2" }
+heads = { tr = ["Alan", "Sorduğu soru"], en = ["Domain", "The question it asks"] }
+
+[[concepts.block.row]]
+tr = ["1. Uygunluk", "Katılımcılar, tedaviyi olağan bakımda alacak kişilere ne kadar benziyor?"]
+en = ["1. Eligibility", "How similar are the participants to the people who would receive the treatment in usual care?"]
+
+[[concepts.block.row]]
+tr = ["2. Alım", "Katılımcıları bulmak için olağan bakımın ötesinde ne kadar çaba harcanıyor?"]
+en = ["2. Recruitment", "How much extra effort, beyond usual care, goes into finding participants?"]
+
+[[concepts.block.row]]
+tr = ["3. Ortam", "Araştırmanın yapıldığı yer olağan bakım ortamından ne kadar farklı?"]
+en = ["3. Setting", "How different is the trial setting from the usual care setting?"]
+
+[[concepts.block.row]]
+tr = ["4. Organizasyon", "Tedaviyi vermek için gereken kaynak, uzmanlık ve düzen olağan bakımdakinden ne kadar farklı?"]
+en = ["4. Organisation", "How different are the resources, expertise and organisation needed to deliver the treatment from those of usual care?"]
+
+[[concepts.block.row]]
+tr = ["5. Uygulamada esneklik", "Tedavinin nasıl verileceği, olağan bakıma göre ne kadar serbest?"]
+en = ["5. Flexibility in delivery", "How much freedom is there in how the treatment is delivered, compared with usual care?"]
+
+[[concepts.block.row]]
+tr = ["6. Uyunçta esneklik", "Katılımcının tedaviye uyması için olağan bakımın ötesinde ne kadar önlem alınıyor?"]
+en = ["6. Flexibility in adherence", "How much is done, beyond usual care, to make participants adhere to the treatment?"]
+
+[[concepts.block.row]]
+tr = ["7. İzlem", "Ölçümlerin ve izlemin yoğunluğu olağan bakımdan ne kadar farklı?"]
+en = ["7. Follow-up", "How different is the intensity of measurement and follow-up from usual care?"]
+
+[[concepts.block.row]]
+tr = ["8. Birincil sonlanım", "Birincil sonlanım noktası katılımcı için ne kadar doğrudan anlamlı?"]
+en = ["8. Primary outcome", "How directly relevant is the primary outcome to participants?"]
+
+[[concepts.block.row]]
+tr = ["9. Birincil analiz", "Birincil analize verinin tümü ne ölçüde giriyor?"]
+en = ["9. Primary analysis", "To what extent are all the data included in the primary analysis?"]
+
+[[concepts.block]]
+kind = "defs"
+
+[[concepts.block.item]]
+term = { tr = "İdeal ve olağan koşullardaki etki", en = "Efficacy and effectiveness" }
+text = { tr = "İngilizcede ilki efficacy, ikincisi effectiveness sözcüğüyle anılır. Açıklayıcı çalışma ilkini, pragmatik çalışma ikincisini kestirir.", en = "Efficacy is the effect under ideal conditions, effectiveness the effect under usual conditions. An explanatory trial estimates the first, a pragmatic trial the second." }
+
+[[concepts.block.item]]
+term = { tr = "Olağan bakım", en = "Usual care" }
+text = { tr = "Katılımcının araştırma dışında alacağı bakım. Pragmatik çalışmada çoğu kez karşılaştırma kolu budur; yerden yere değişebildiği için tanımlanması gerekir.", en = "The care a participant would receive outside the trial. In a pragmatic trial it is often the comparator; because it varies from place to place it has to be defined." }
+
+[[concepts.block.item]]
+term = { tr = "Küme randomizasyonu", en = "Cluster randomisation" }
+text = { tr = "Bireylerin değil, merkezlerin ya da hekimlerin randomize edilmesi. Tedavi kurum düzeyinde uygulandığında pragmatik çalışmalarda sık kullanılır; örneklem ve analiz kümelenmeyi hesaba katar.", en = "Randomising centres or doctors rather than individuals. It is common in pragmatic trials when the treatment is delivered at the level of the institution; sample size and analysis take the clustering into account." }
+
+[[concepts.block.item]]
+term = { tr = "Gerçek yaşam verisi", en = "Real-world data" }
+text = { tr = "Araştırma için değil, bakım ya da geri ödeme için toplanmış veri. Pragmatik çalışmalar sonlanım noktalarını çoğu kez bu kayıtlardan alır.", en = "Data collected for care or reimbursement rather than for research. Pragmatic trials often take their outcomes from these records." }
+
+[example]
+text = { tr = [
+  "KURGU-1 bilerek açıklayıcı uca yakın tasarlandı. Faz II'de soru, Ürün K'nin kan basıncını düşürüp düşürmediğidir; yanıtı bulanıklaştıracak her şey denetim altına alınır.",
+  "Pragmatik biçim başka bir zamana ve başka bir soruya aittir. Ürün K ruhsat aldıktan sonra şu sorulabilir: tedaviye Ürün K ile başlamak, olağan ilk seçenekle başlamaya göre bir yılda kan basıncı kontrolünü artırıyor mu? Aşağıda iki tasarım dokuz alanda yan yana durur. Puanlar bizim değerlendirmemizdir; oturumda kendi puanlarınızı verin ve farkları tartışın.",
+], en = [
+  "KURGU-1 was deliberately designed near the explanatory end. In Phase II the question is whether Product K lowers blood pressure; anything that could blur the answer is brought under control.",
+  "The pragmatic version belongs to another time and another question. Once Product K is licensed one could ask: does starting treatment with Product K, compared with starting with the usual first choice, improve blood pressure control at one year? Below, the two designs stand side by side on the nine domains. The scores are our own assessment; give your own in the session and discuss the differences.",
+] }
+
+[[example.block]]
+kind = "precis"
+label = { tr = "Şekil 1", en = "Figure 1" }
+caption = { tr = "KURGU-1'in ve aynı ürün için düşünülen pragmatik bir çalışmanın PRECIS-2 çarkı. Merkeze yakın nokta açıklayıcı, çevreye yakın nokta pragmatik tasarımı gösterir. Puanlar Klarak'ın değerlendirmesidir; kurgusal araştırma.", en = "The PRECIS-2 wheel for KURGU-1 and for a pragmatic trial imagined for the same product. A point near the centre shows an explanatory design, a point near the rim a pragmatic one. The scores are Klarak's assessment; fictional trial." }
+aria = { tr = "Dokuz kollu çark grafiği. KURGU-1 bütün alanlarda 1 ile 3 arasında, pragmatik biçim 4 ile 5 arasında puan alır. Puanlar aşağıdaki çizelgededir.", en = "Wheel chart with nine spokes. KURGU-1 scores between 1 and 3 on every domain, the pragmatic version between 4 and 5. The scores are in the table below." }
+title = { tr = "İki tasarım, dokuz alan", en = "Two designs, nine domains" }
+heads = { tr = ["Alan", "KURGU-1", "Puan", "Pragmatik biçimi", "Puan"], en = ["Domain", "KURGU-1", "Score", "The pragmatic version", "Score"] }
+now = { tr = "KURGU-1", en = "KURGU-1" }
+alt = { tr = "Pragmatik biçimi", en = "Pragmatic version" }
+note = { tr = "Puanlar PRECIS-2 ölçeğindedir: 1 çok açıklayıcı, 5 çok pragmatik.", en = "Scores are on the PRECIS-2 scale: 1 very explanatory, 5 very pragmatic." }
+
+[[example.block.domain]]
+name = { tr = "Uygunluk", en = "Eligibility" }
+now = { tr = "18-65 yaş, 140-159 mmHg, ilaç kullanmayan; diyabet, böbrek ve kalp hastalığı dışarıda", en = "Age 18-65, 140-159 mmHg, untreated; diabetes, kidney and heart disease excluded" }
+now_score = 2
+alt = { tr = "Hekimin ilaç başlamaya karar verdiği her erişkin", en = "Any adult for whom the doctor decides to start a medicine" }
+alt_score = 5
+
+[[example.block.domain]]
+name = { tr = "Alım", en = "Recruitment" }
+now = { tr = "Merkezlerin kayıt taraması ve duyuruları", en = "Record searches and announcements by the centres" }
+now_score = 2
+alt = { tr = "Olağan başvuru sırasında hekim önerir", en = "Offered by the doctor during a routine visit" }
+alt_score = 4
+
+[[example.block.domain]]
+name = { tr = "Ortam", en = "Setting" }
+now = { tr = "Üç araştırma merkezi", en = "Three research centres" }
+now_score = 2
+alt = { tr = "Aile sağlığı merkezleri", en = "Family health centres" }
+alt_score = 5
+
+[[example.block.domain]]
+name = { tr = "Organizasyon", en = "Organisation" }
+now = { tr = "Araştırma koordinatörü, eğitimli ölçüm ekibi, ek kaynak", en = "A study coordinator, trained measurement staff, extra resources" }
+now_score = 1
+alt = { tr = "Var olan kadro; kısa bir bilgilendirme", en = "Existing staff; a short briefing" }
+alt_score = 4
+
+[[example.block.domain]]
+name = { tr = "Uygulamada esneklik", en = "Flexibility in delivery" }
+now = { tr = "Sabit doz, kısıtlı eş tedavi, yazılı kurtarma ölçütü", en = "Fixed dose, restricted co-medication, a written rescue criterion" }
+now_score = 1
+alt = { tr = "Doz ve ek tedavi hekime bırakılır", en = "Dose and additional treatment left to the doctor" }
+alt_score = 5
+
+[[example.block.domain]]
+name = { tr = "Uyunçta esneklik", en = "Flexibility in adherence" }
+now = { tr = "Ziyaretlerde tablet sayımı; düşük uyunç sapma sayılır", en = "Tablet counts at visits; low adherence counts as a deviation" }
+now_score = 2
+alt = { tr = "Uyunç için ek önlem yok; reçete kaydından okunur", en = "No extra measures for adherence; read from prescription records" }
+alt_score = 5
+
+[[example.block.domain]]
+name = { tr = "İzlem", en = "Follow-up" }
+now = { tr = "On haftada dört merkez ziyareti ve iki telefon görüşmesi", en = "Four centre visits and two telephone calls in ten weeks" }
+now_score = 1
+alt = { tr = "Olağan kontroller; veri kayıtlardan alınır", en = "Routine check-ups; data taken from records" }
+alt_score = 5
+
+[[example.block.domain]]
+name = { tr = "Birincil sonlanım", en = "Primary outcome" }
+now = { tr = "8. haftada ofis sistolik kan basıncı; vekil bir ölçüt", en = "Office systolic blood pressure at week 8; a surrogate measure" }
+now_score = 2
+alt = { tr = "Bir yılda kan basıncı kontrolü; ikincil olarak kalp ve damar olayları", en = "Blood pressure control at one year; cardiovascular events as secondary" }
+alt_score = 4
+
+[[example.block.domain]]
+name = { tr = "Birincil analiz", en = "Primary analysis" }
+now = { tr = "Yalnızca 8. hafta ölçümü olanlar; ayrılanlar dışarıda", en = "Only those with a week 8 measurement; those who left are excluded" }
+now_score = 3
+alt = { tr = "Randomize edilen herkes, kayıtlardaki tüm veriyle", en = "Everyone randomised, with all the data in the records" }
+alt_score = 5
+
+[[example.block]]
+kind = "list"
+items = { tr = [
+  "**Körleme çoğu kez bırakılır.** Olağan bakımda plasebo yoktur. Sonlanım noktası nesnel olmalı ya da kolu bilmeyen biri değerlendirmelidir.",
+  "**Etki küçülür, değişkenlik büyür.** Uyunç düşer, hastalar çeşitlenir. Aynı güç için örneklem büyür.",
+  "**Olur süreci basitleşmez.** İki olağan tedaviyi karşılaştıran bir çalışmada da bilgilendirilmiş gönüllü oluru alınır; sürecin nasıl yürütüleceğine etik kurul karar verir.",
+  "**Veri başka türlü denetlenir.** Kayıt verisi araştırma için toplanmamıştır; eksikleri ve tanım farkları vardır. Veri yönetim planı kaynağın kalitesini baştan sınar.",
+  "**KURGU-1 yanlış tasarlanmış değildir.** Faz II'de açıklayıcı olmak doğrudur. Yanlış olan, açıklayıcı bir araştırmanın sonucunu olağan bakımın tümüne genellemektir.",
+], en = [
+  "**Blinding is usually given up.** There is no placebo in usual care. The outcome has to be objective, or assessed by someone who does not know the arm.",
+  "**The effect shrinks and the variability grows.** Adherence falls and patients become more varied. The sample has to be larger for the same power.",
+  "**Consent does not become simpler.** A trial comparing two usual treatments still takes informed consent; the ethics committee decides how the process is to be run.",
+  "**The data are checked in a different way.** Record data were not collected for research; they have gaps and differences in definition. The data management plan tests the quality of the source at the outset.",
+  "**KURGU-1 is not badly designed.** Being explanatory is right for Phase II. What is wrong is generalising the result of an explanatory trial to the whole of usual care.",
+] }
+
+[[mistake]]
+title = { tr = "Pragmatiği özensiz sanmak", en = "Thinking pragmatic means careless" }
+text = { tr = "Pragmatik tasarım randomizasyondan, tahsisin gizlenmesinden ve önceden yazılmış analizden vazgeçmez. Gevşetilen, hasta seçimi ve uygulamadır; yöntem değil.", en = "A pragmatic design does not give up randomisation, allocation concealment or a pre-specified analysis. What is relaxed is patient selection and delivery, not the method." }
+
+[[mistake]]
+title = { tr = "Gözlemsel çalışmayla karıştırmak", en = "Confusing it with an observational study" }
+text = { tr = "Pragmatik çalışma randomizedir. Gerçek yaşam verisi kullanan gözlemsel bir analiz, veri kaynağı aynı olsa da pragmatik çalışma değildir.", en = "A pragmatic trial is randomised. An observational analysis of real-world data is not a pragmatic trial, even when the data source is the same." }
+
+[[mistake]]
+title = { tr = "Bütün alanlarda 5 hedeflemek", en = "Aiming for 5 on every domain" }
+text = { tr = "Puan bir kalite ölçüsü değildir. Soruya uymayan pragmatiklik yanıtı bulanıklaştırır; soruya uymayan açıklayıcılık yanıtı kullanılmaz kılar.", en = "The score is not a measure of quality. Pragmatism that does not fit the question blurs the answer; explanatory rigour that does not fit it makes the answer unusable." }
+
+[[mistake]]
+title = { tr = "Fark çıkmayınca tedaviyi etkisiz saymak", en = "Calling the treatment ineffective when no difference is found" }
+text = { tr = "Pragmatik çalışmada fark bulunmaması, tedavinin ideal koşullarda da etkisiz olduğunu göstermez. Uyunç ve uygulama sorunları etkiyi silebilir.", en = "No difference in a pragmatic trial does not show that the treatment has no effect under ideal conditions. Problems of adherence and delivery can wipe the effect out." }
+
+[[mistake]]
+title = { tr = "Olağan bakımı tanımsız bırakmak", en = "Leaving usual care undefined" }
+text = { tr = "Karşılaştırma kolu olağan bakımsa ne olduğu yazılmalı ve araştırma boyunca kaydedilmelidir. Yoksa neyle karşılaştırma yapıldığı bilinmez.", en = "If the comparator is usual care, what it is has to be written down and recorded throughout the trial. Otherwise nobody knows what the comparison was with." }
+
+[questions]
+items = { tr = [
+  "KURGU-1'in dokuz alanını kendiniz puanlayın. Bizim puanlarımızdan en çok hangi alanda ayrıldınız, neden?",
+  "Faz II bir araştırmada hangi alanları pragmatik uca kaydırmak soruya zarar vermez?",
+  "Pragmatik biçimde körleme yoksa hangi sonlanım noktaları güvenilir kalır?",
+  "Aile sağlığı merkezlerinde yürütülen bir çalışmada bireyi mi, merkezi mi randomize ederdiniz? Her birinin bedeli nedir?",
+  "Sonlanım verisi sağlık kayıtlarından alınacaksa veri yönetim planında neler değişir?",
+], en = [
+  "Score the nine domains of KURGU-1 yourself. On which domain did you differ most from our scores, and why?",
+  "In a Phase II trial, which domains could be moved towards the pragmatic end without harming the question?",
+  "If the pragmatic version has no blinding, which outcomes remain trustworthy?",
+  "In a trial run in family health centres, would you randomise individuals or centres? What does each cost?",
+  "If the outcome data are to come from health records, what changes in the data management plan?",
+] }
+
+[[source]]
+url = "https://doi.org/10.1136/bmj.h2147"
+title = { tr = "Loudon ve ark. The PRECIS-2 tool: designing trials that are fit for purpose. BMJ 2015", en = "Loudon et al. The PRECIS-2 tool: designing trials that are fit for purpose. BMJ 2015" }
+text = { tr = "Dokuz alanın tanımı, puanlama ve çark.", en = "The definition of the nine domains, the scoring and the wheel." }
+
+[[source]]
+url = "https://doi.org/10.1056/NEJMra1510059"
+title = { tr = "Ford ve Norrie. Pragmatic trials. NEJM 2016", en = "Ford and Norrie. Pragmatic trials. NEJM 2016" }
+text = { tr = "Klinisyenler için derleme: tasarım seçimleri ve güçlükler.", en = "A review for clinicians: design choices and difficulties." }
+
+[[source]]
+url = "https://doi.org/10.1016/0021-9681%2867%2990041-0"
+title = { tr = "Schwartz ve Lellouch. Explanatory and pragmatic attitudes in therapeutical trials. J Chronic Dis 1967", en = "Schwartz and Lellouch. Explanatory and pragmatic attitudes in therapeutical trials. J Chronic Dis 1967" }
+text = { tr = "İki tutumu ilk kez ayıran makale.", en = "The paper that first separated the two attitudes." }
+
+[related]
+items = { tr = [
+  "[Uygulama dosyası, aşama 1: Tasarım kararları](page:practice-1#d-design-choices)",
+  "[Araştırmacı rehberi: Tasarım](page:guide#tasarim)",
+  "[Raporlama kılavuzu bulucu](page:reporting)",
+  "Sözlük: [pragmatik çalışma](term:pragmatik-calisma), [küme randomizasyonu](term:kume-randomizasyonu), [gerçek yaşam verisi](term:gercek-yasam-verisi), [vekil sonlanım noktası](term:vekil-sonlanim-noktasi)",
+], en = [
+  "[Practice dossier, stage 1: Design decisions](page:practice-1#d-design-choices)",
+  "[Researcher's guide: Design](page:guide#design)",
+  "[Reporting guideline finder](page:reporting)",
+  "Glossary: [pragmatic trial](term:pragmatik-calisma), [cluster randomisation](term:kume-randomizasyonu), [real-world data](term:gercek-yasam-verisi), [surrogate endpoint](term:vekil-sonlanim-noktasi)",
+] }

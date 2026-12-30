@@ -1,0 +1,222 @@
+# Yöntem notu: Uyarlanabilir tasarımlar. Taslak; öğretim üyesi onayından geçmedi.
+# Ara analiz örneğindeki sayılar ({int_est}, {poc_z}, {obf_z1} ...) site üretilirken hesaplanır:
+# ara analiz src/practicecalc.py (interim), sınırlar src/stats.py (two_look_boundaries).
+# Metin "Pocock sınırı aşılır, O'Brien-Fleming sınırı aşılmaz" der; veri değişir de bu doğru
+# olmaktan çıkarsa site üretilmez (src/notepages.py, validate).
+
+id = "adaptive"
+order = 2
+slug = { tr = "uyarlanabilir-tasarimlar", en = "adaptive-designs" }
+domain = 1
+level = 3
+art = "boundaries"
+short = { tr = "Uyarlanabilir tasarımlar", en = "Adaptive designs" }
+title = { tr = "Uyarlanabilir tasarımlar: araştırma sürerken ne değiştirilebilir", en = "Adaptive designs: what may change while the trial is running" }
+summary = { tr = "Uyarlanabilir tasarım, birikmekte olan veriye bakarak araştırmayı önceden yazılmış kurallara göre değiştirmeye izin verir. Hangi değişikliğin yapılabileceği ve tip 1 hatanın nasıl korunacağı ilk gönüllüden önce protokolde belirlenir.", en = "An adaptive design allows a trial to be changed on the basis of accumulating data, according to rules written in advance. Which changes are allowed, and how the type 1 error is protected, are fixed in the protocol before the first participant." }
+outcomes = { tr = [
+  "Önceden planlanmış bir uyarlamayı sonradan yapılan protokol değişikliğinden ayırt edebilirsiniz.",
+  "Başlıca uyarlama türlerini ve her birinin bedelini sayabilirsiniz.",
+  "Ara analizde erken durdurma sınırının neden 0,05 olmadığını açıklayabilirsiniz.",
+], en = [
+  "You can tell a pre-planned adaptation from a protocol amendment made after the fact.",
+  "You can list the main types of adaptation and what each one costs.",
+  "You can explain why the boundary for stopping early at an interim analysis is not 0.05.",
+] }
+
+[why]
+text = { tr = [
+  "Bir araştırma planlanırken etki büyüklüğü, standart sapma ve olay hızı gibi sayılar varsayılır. Varsayım yanlışsa sabit tasarımlı araştırma ya gereğinden büyük olur ya da sorusunu yanıtlayamaz. Uyarlanabilir tasarım bu belirsizliğin bir bölümünü araştırma sürerken, kuralları önceden yazarak giderir.",
+  "Bedeli vardır: tasarım ve benzetim için daha uzun hazırlık, ara analiz için hızlı ve temiz veri, ara sonucu gören bağımsız bir komite ve daha ayrıntılı bir rapor. Kazanç da güvence altında değildir; alım hızlıysa ara analiz sonuçlanana kadar gönüllülerin çoğu alınmış olur.",
+  "ICH bu alan için E20 kılavuzunu hazırlıyor. Taslak Haziran 2025'te görüşe açıldı; güncel durumu ICH ve EMA sayfalarından denetleyin. Raporlama için CONSORT'un uyarlanabilir tasarım eki (ACE) kullanılır.",
+], en = [
+  "When a trial is planned, numbers such as the effect size, the standard deviation and the event rate are assumed. If an assumption is wrong, a fixed design is either larger than it needed to be or cannot answer its question. An adaptive design resolves part of that uncertainty while the trial is running, with the rules written beforehand.",
+  "It has a cost: longer preparation for design and simulation, fast and clean data for the interim analysis, an independent committee that sees the interim result, and a more detailed report. Nor is the gain guaranteed; if recruitment is fast, most participants have been enrolled by the time the interim analysis is ready.",
+  "ICH is preparing the E20 guideline for this area. The draft was released for consultation in June 2025; check the ICH and EMA pages for its current status. For reporting, the adaptive designs extension of CONSORT (ACE) is used.",
+] }
+
+[concepts]
+text = { tr = [
+  "Uyarlama tek bir yöntem değil, bir ailedir. Ortak koşulları aynıdır: değişiklik ve onu tetikleyen kural önceden yazılır, tip 1 hata korunur ve ara sonuç araştırmayı yürütenlerden gizli tutulur.",
+], en = [
+  "Adaptation is not one method but a family. The shared conditions are the same: the change and the rule that triggers it are written in advance, the type 1 error is protected, and the interim result is kept from those running the trial.",
+] }
+
+[[concepts.block]]
+kind = "table"
+title = { tr = "Başlıca uyarlama türleri", en = "The main types of adaptation" }
+heads = { tr = ["Uyarlama", "Ne değişir", "Başlıca bedel ya da risk"], en = ["Adaptation", "What changes", "Main cost or risk"] }
+
+[[concepts.block.row]]
+tr = ["Grup ardışık tasarım", "Ara analizde etkililik ya da yararsızlık nedeniyle erken durdurma", "Erken duran araştırma etkiyi olduğundan büyük gösterebilir; güvenlilik verisi azalır"]
+en = ["Group sequential design", "Stopping early at an interim analysis for efficacy or futility", "A trial that stops early can overstate the effect; there are fewer safety data"]
+
+[[concepts.block.row]]
+tr = ["Örneklem büyüklüğünün yeniden hesaplanması", "Körlük açılmadan toplam varyansa ya da körlük açılarak ara etkiye bakılır ve örneklem artırılır", "Körlük açılarak yapılırsa tip 1 hata ancak özel yöntemlerle korunur; yeni sayı ara sonucu ele verebilir"]
+en = ["Sample size re-estimation", "The sample is increased after looking at the pooled variance without unblinding, or at the interim effect with unblinding", "If done unblinded, the type 1 error is protected only by special methods; the new number can give the interim result away"]
+
+[[concepts.block.row]]
+tr = ["Kol düşürme, çok kollu çok aşamalı tasarım", "Yetersiz görünen kollar ya da dozlar bırakılır", "Seçilen kolun etkisi yukarı yanlı kestirilir; çokluk düzeltmesi gerekir"]
+en = ["Dropping arms, multi-arm multi-stage design", "Arms or doses that look inadequate are dropped", "The effect of the selected arm is biased upwards; a correction for multiplicity is needed"]
+
+[[concepts.block.row]]
+tr = ["Yanıta göre uyarlanan randomizasyon", "Daha iyi görünen kola atanma olasılığı artar", "Zaman içindeki değişimler yanlılık yaratabilir; güç her zaman artmaz"]
+en = ["Response-adaptive randomisation", "The probability of assignment to the arm that looks better goes up", "Changes over time can introduce bias; power does not always improve"]
+
+[[concepts.block.row]]
+tr = ["Popülasyonun zenginleştirilmesi", "Alım, yarar görmesi beklenen alt gruba daraltılır", "Alt grubun tanımı ve eşiği önceden yazılmalıdır; genellenebilirlik daralır"]
+en = ["Adaptive enrichment", "Recruitment is narrowed to the subgroup expected to benefit", "The subgroup and its threshold must be defined in advance; generalisability narrows"]
+
+[[concepts.block.row]]
+tr = ["Kesintisiz Faz II/III", "Doz seçimi ile doğrulama tek protokolde birleşir", "İki aşamanın verisi birleştirilirken tip 1 hatanın korunması gerekir"]
+en = ["Seamless Phase II/III", "Dose selection and confirmation are combined in one protocol", "The type 1 error has to be protected when the data of the two stages are combined"]
+
+[[concepts.block]]
+kind = "defs"
+
+[[concepts.block.item]]
+term = { tr = "Ara analiz", en = "Interim analysis" }
+text = { tr = "Araştırma bitmeden, protokolde yazılı bir anda yapılan analiz.", en = "An analysis made before the trial ends, at a time written in the protocol." }
+
+[[concepts.block.item]]
+term = { tr = "Bilgi oranı", en = "Information fraction" }
+text = { tr = "Ara analiz anında, planlanan toplam bilginin ne kadarının biriktiği. Sürekli bir sonlanım noktasında yaklaşık olarak çözümlenen gönüllülerin oranıdır.", en = "How much of the planned total information has accumulated at the time of the interim analysis. For a continuous endpoint it is roughly the proportion of participants analysed." }
+
+[[concepts.block.item]]
+term = { tr = "Durdurma sınırı", en = "Stopping boundary" }
+text = { tr = "Ara analizde test istatistiğinin aşması gereken değer. İki bakışta da 0,05 kullanılırsa toplam tip 1 hata yaklaşık %{naive_alpha} olur; sınırlar toplam %5 kalacak biçimde seçilir.", en = "The value the test statistic has to exceed at the interim analysis. If 0.05 is used at both looks, the overall type 1 error is about {naive_alpha}%; boundaries are chosen so that the total stays at 5%." }
+
+[[concepts.block.item]]
+term = { tr = "Alfa harcama", en = "Alpha spending" }
+text = { tr = "Toplam tip 1 hatanın bakışlar arasında nasıl paylaştırılacağını belirleyen işlev. Bakışların sayısı ve zamanı önceden kesin bilinmediğinde kullanılır.", en = "A function that sets how the overall type 1 error is divided among the looks. It is used when the number and timing of looks are not known exactly in advance." }
+
+[[concepts.block.item]]
+term = { tr = "Bağımsız veri izleme komitesi", en = "Independent data monitoring committee" }
+text = { tr = "Kol bazındaki ara sonucu gören tek kurul. Destekleyici ve araştırmacılar bu sonucu görmez.", en = "The only body that sees the interim result by arm. The sponsor and the investigators do not see it." }
+
+[[concepts.block.item]]
+term = { tr = "Operasyonel yanlılık", en = "Operational bias" }
+text = { tr = "Ara sonucun sızmasıyla araştırmacıların ya da gönüllülerin davranışının değişmesi.", en = "A change in the behaviour of investigators or participants because the interim result has leaked." }
+
+[example]
+text = { tr = [
+  "KURGU-1 sabit tasarımlıydı; ara analiz yoktu. Aşağıdaki örnek, protokole yarı yolda tek bir etkililik ara analizi yazılmış olsaydı ne olacağını gösterir. Ara analiz, ilk randomize edilen {int_count} gönüllünün 8. hafta ziyaretleri tamamlandığında yapılır.",
+  "İki yaygın sınır karşılaştırılıyor. Pocock sınırı iki bakışta da aynıdır. O'Brien-Fleming sınırı başta çok yüksektir, sonda sabit tasarımın sınırına yaklaşır; erken durmayı zorlaştırır, son analizi neredeyse olduğu gibi bırakır.",
+], en = [
+  "KURGU-1 had a fixed design; there was no interim analysis. The example below shows what would have happened if the protocol had included a single interim analysis for efficacy at the halfway point. The interim analysis is made when the first {int_count} participants randomised have completed their week 8 visits.",
+  "Two common boundaries are compared. The Pocock boundary is the same at both looks. The O'Brien-Fleming boundary is very high at the start and close to the fixed-design boundary at the end; it makes stopping early hard and leaves the final analysis almost as it was.",
+] }
+
+[[example.block]]
+kind = "figure"
+figure = "boundaries"
+label = { tr = "Şekil 1", en = "Figure 1" }
+caption = { tr = "Bir ara analizli tasarımda iki durdurma sınırı ve KURGU-1'de gözlenen test istatistiği. Ara analizde gözlenen değer Pocock sınırının üstünde, O'Brien-Fleming sınırının altındadır. Kurgusal araştırma.", en = "Two stopping boundaries for a design with one interim analysis, and the test statistic observed in KURGU-1. At the interim analysis the observed value is above the Pocock boundary and below the O'Brien-Fleming boundary. Fictional trial." }
+aria = { tr = "Çizgi grafik. Yatay eksen bilgi oranı, dikey eksen test istatistiğinin mutlak değeri. Pocock sınırı iki bakışta {poc_z}. O'Brien-Fleming sınırı ara analizde {obf_z1}, son analizde {obf_z2}. KURGU-1'de gözlenen değer ara analizde {int_z}, son analizde {fin_z}.", en = "Line chart. The horizontal axis is the information fraction, the vertical axis the absolute value of the test statistic. The Pocock boundary is {poc_z} at both looks. The O'Brien-Fleming boundary is {obf_z1} at the interim and {obf_z2} at the final analysis. The value observed in KURGU-1 is {int_z} at the interim and {fin_z} at the final analysis." }
+axis_x = { tr = "Bilgi oranı", en = "Information fraction" }
+axis_y = { tr = "Test istatistiği, mutlak değer", en = "Test statistic, absolute value" }
+interim = { tr = "Ara analiz", en = "Interim analysis" }
+final = { tr = "Son analiz", en = "Final analysis" }
+pocock = { tr = "Pocock", en = "Pocock" }
+obf = { tr = "O'Brien-Fleming", en = "O'Brien-Fleming" }
+fixed = { tr = "Sabit tasarım", en = "Fixed design" }
+observed = { tr = "KURGU-1'de gözlenen", en = "Observed in KURGU-1" }
+
+[[example.block]]
+kind = "table"
+title = { tr = "İki sınır, aynı veri", en = "Two boundaries, the same data" }
+heads = { tr = ["Sınır", "Ara analizde", "Son analizde", "KURGU-1'de ne olurdu"], en = ["Boundary", "At the interim analysis", "At the final analysis", "What would have happened in KURGU-1"] }
+note = { tr = "Sınırlar iki yönlü toplam %5 tip 1 hata ve bilgi oranı 0,5 için, normal dağılıma göre hesaplanmıştır. Karşılaştırma p değerleri üzerinden yapılmıştır; şekildeki gözlenen değerler, kovaryans analizinin p değerinin normal dağılımdaki karşılığıdır (ara analizde {int_z}, son analizde {fin_z}).", en = "The boundaries are computed from the normal distribution for a two-sided overall type 1 error of 5% and an information fraction of 0.5. The comparison is made on p values; the observed values in the figure are the normal-distribution equivalents of the p value from the analysis of covariance ({int_z} at the interim and {fin_z} at the final analysis)." }
+
+[[example.block.row]]
+tr = ["Pocock", "z\u00A0≥\u00A0{poc_z} (p\u00A0<\u00A0{poc_p})", "z\u00A0≥\u00A0{poc_z} (p\u00A0<\u00A0{poc_p})", "Ara analizde p\u00A0=\u00A0{int_p}. Sınır aşılır; araştırma erken durur."]
+en = ["Pocock", "z\u00A0≥\u00A0{poc_z} (p\u00A0<\u00A0{poc_p})", "z\u00A0≥\u00A0{poc_z} (p\u00A0<\u00A0{poc_p})", "At the interim analysis p\u00A0=\u00A0{int_p}. The boundary is crossed; the trial stops early."]
+
+[[example.block.row]]
+tr = ["O'Brien-Fleming", "z\u00A0≥\u00A0{obf_z1} (p\u00A0<\u00A0{obf_p1})", "z\u00A0≥\u00A0{obf_z2} (p\u00A0<\u00A0{obf_p2})", "Ara analizde sınır aşılmaz; araştırma sürer. Son analizde p\u00A0=\u00A0{p} ile sınır aşılır."]
+en = ["O'Brien-Fleming", "z\u00A0≥\u00A0{obf_z1} (p\u00A0<\u00A0{obf_p1})", "z\u00A0≥\u00A0{obf_z2} (p\u00A0<\u00A0{obf_p2})", "The boundary is not crossed at the interim analysis; the trial continues. At the final analysis it is crossed, with p\u00A0=\u00A0{p}."]
+
+[[example.block]]
+kind = "list"
+items = { tr = [
+  "**Aynı veri, iki karar.** Ara analizde fark {int_est} mmHg idi ({int_lo} ile {int_hi}; {int_n} gönüllü). Hangi sınırın kullanılacağı sonuca bakılarak seçilemez; protokolde yazılı olan uygulanır.",
+  "**Erken durmanın kazancı küçük kalır.** Ara analiz verisi {int_day}. günde tamamlandı. O güne dek {int_randomised} gönüllü randomize edilmişti; karar en çok {int_saved} gönüllünün alınmasını önlerdi.",
+  "**Bedeli kesinliktir.** Güven aralığı ara analizde {int_lo} ile {int_hi}, tam araştırmada {lo} ile {hi} arasındadır. Ürün K'yi alan gönüllü sayısı da azalır; Faz II'nin güvenlilik sorusu yarım kalır.",
+  "**Örneklem de uyarlanabilirdi.** Protokol standart sapmayı 10 mmHg varsaydı. Körlük açılmadan yapılan bir ara değerlendirmede 12 mmHg bulunsaydı aynı güç için kol başına 64 yerine 92 gönüllü gerekirdi ([hesaplayıcı](page:samplesize)). Kollar arasındaki farka bakmayan bu yeniden hesaplamanın tip 1 hatayı kayda değer ölçüde artırmadığı kabul edilir; yine de önceden yazılmalıdır.",
+], en = [
+  "**The same data, two decisions.** At the interim analysis the difference was {int_est} mmHg ({int_lo} to {int_hi}; {int_n} participants). The boundary cannot be chosen by looking at the result; the one written in the protocol is applied.",
+  "**The gain from stopping early stays small.** The interim data were complete on day {int_day}. By then {int_randomised} participants had been randomised; the decision would have saved at most {int_saved} from being enrolled.",
+  "**The price is precision.** The confidence interval runs from {int_lo} to {int_hi} at the interim analysis and from {lo} to {hi} in the full trial. Fewer participants receive Product K as well, so the safety question of Phase II is left half answered.",
+  "**The sample could have been adapted too.** The protocol assumed a standard deviation of 10 mmHg. If a blinded interim review had found 12 mmHg, the same power would have needed 92 participants per arm rather than 64 ([calculator](page:samplesize)). This kind of re-estimation, which does not look at the difference between arms, is accepted as not inflating the type 1 error to any material degree; it still has to be written in advance.",
+] }
+
+[[mistake]]
+title = { tr = "Her bakışta 0,05 kullanmak", en = "Using 0.05 at every look" }
+text = { tr = "Veriye iki kez bakıp her seferinde 0,05 ile sınamak toplam tip 1 hatayı yaklaşık %{naive_alpha} yapar. Bakış sayısı arttıkça hata büyür.", en = "Looking at the data twice and testing at 0.05 each time makes the overall type 1 error about {naive_alpha}%. The more looks, the larger the error." }
+
+[[mistake]]
+title = { tr = "Plansız değişikliği uyarlama saymak", en = "Calling an unplanned change an adaptation" }
+text = { tr = "Sonuca bakıp örneklemi artırmak ya da sonlanım noktasını değiştirmek uyarlanabilir tasarım değildir. Protokol değişikliğidir ve sonucu tartışmalı kılar.", en = "Increasing the sample or changing the endpoint after seeing the result is not an adaptive design. It is a protocol amendment, and it puts the result in doubt." }
+
+[[mistake]]
+title = { tr = "Ara sonucu ekiple paylaşmak", en = "Sharing the interim result with the team" }
+text = { tr = "Kol bazındaki sonucu yalnızca bağımsız komite görür. Sonucu bilen araştırmacı alımı ve değerlendirmeyi farkında olmadan değiştirir.", en = "Only the independent committee sees the result by arm. An investigator who knows it changes recruitment and assessment without meaning to." }
+
+[[mistake]]
+title = { tr = "Erken duran araştırmanın kestirimini olduğu gibi okumak", en = "Reading the estimate of an early-stopped trial at face value" }
+text = { tr = "Sınırı aşan ara sonuç, şans eseri büyük çıkmış bir sonuç olabilir. Erken durdurulan araştırmalarda etki ortalamada olduğundan büyük görünür.", en = "An interim result that crosses the boundary may be one that came out large by chance. In trials stopped early, the effect looks larger on average than it is." }
+
+[[mistake]]
+title = { tr = "Yararsızlık için durmayı unutmak", en = "Forgetting to stop for futility" }
+text = { tr = "Uyarlama yalnızca erken başarı için değildir. İşe yaramadığı anlaşılan bir ürünle gönüllüyü gereksiz yere riske atmamak da bir amaçtır.", en = "Adaptation is not only for early success. Not exposing participants to a product that is clearly not working is also a purpose." }
+
+[[mistake]]
+title = { tr = "Raporda uyarlamayı yazmamak", en = "Leaving the adaptation out of the report" }
+text = { tr = "Planlanan ve gerçekleşen uyarlamalar, ara analizin sonucuyla birlikte raporlanır. Okur hangi kararın hangi veriyle verildiğini görebilmelidir.", en = "Planned and actual adaptations are reported together with the result of the interim analysis. The reader has to be able to see which decision was made on which data." }
+
+[questions]
+items = { tr = [
+  "KURGU-1 bir Faz II araştırması. Etkililik için erken durmak mı, yararsızlık için erken durmak mı daha anlamlı olurdu?",
+  "Pocock sınırıyla {int_count} gönüllüde duran bir araştırmanın sonucuna Faz III kararını dayandırır mıydınız?",
+  "Ara analizi kim yapar, sonucu kim görür, kararı kim verir? Destekleyicinin istatistikçisi bu zincirin neresindedir?",
+  "Sekiz haftalık bir sonlanım noktası ve altı aylık alım süresiyle ara analiz en erken ne zaman yapılabilir? Alım hızlandıkça ara analizin değeri neden düşer?",
+  "Standart sapma ara değerlendirmede 8 mmHg çıksaydı örneklemi küçültür müydünüz?",
+], en = [
+  "KURGU-1 is a Phase II trial. Would stopping early for efficacy or stopping early for futility have made more sense?",
+  "Would you base a Phase III decision on a trial that stopped at {int_count} participants under the Pocock boundary?",
+  "Who performs the interim analysis, who sees the result, who decides? Where does the sponsor's statistician sit in that chain?",
+  "With an endpoint at eight weeks and six months of recruitment, when is the earliest an interim analysis can be made? Why does the value of an interim analysis fall as recruitment speeds up?",
+  "If the blinded review had found a standard deviation of 8 mmHg, would you have reduced the sample?",
+] }
+
+[[source]]
+url = "https://doi.org/10.1186/s12916-018-1017-7"
+title = { tr = "Pallmann ve ark. Adaptive designs in clinical trials: why use them, and how to run and report them. BMC Medicine 2018", en = "Pallmann et al. Adaptive designs in clinical trials: why use them, and how to run and report them. BMC Medicine 2018" }
+text = { tr = "Açık erişimli, örnekli bir giriş: türler, yürütme ve raporlama.", en = "An open-access introduction with examples: types, conduct and reporting." }
+
+[[source]]
+url = "https://doi.org/10.1136/bmj.m115"
+title = { tr = "Dimairo ve ark. The Adaptive designs CONSORT Extension (ACE) statement. BMJ 2020", en = "Dimairo et al. The Adaptive designs CONSORT Extension (ACE) statement. BMJ 2020" }
+text = { tr = "Uyarlanabilir tasarımlı randomize araştırmaların raporlama kılavuzu.", en = "The reporting guideline for randomised trials with an adaptive design." }
+
+[[source]]
+url = "https://doi.org/10.1056/NEJMra1510061"
+title = { tr = "Bhatt ve Mehta. Adaptive designs for clinical trials. NEJM 2016", en = "Bhatt and Mehta. Adaptive designs for clinical trials. NEJM 2016" }
+text = { tr = "Klinisyenler için derleme: grup ardışık tasarımdan zenginleştirmeye.", en = "A review for clinicians, from group sequential designs to enrichment." }
+
+[[source]]
+url = "https://www.ema.europa.eu/en/ich-e20-adaptive-designs-clinical-trials-scientific-guideline"
+title = { tr = "ICH E20: Klinik araştırmalarda uyarlanabilir tasarımlar (taslak)", en = "ICH E20: Adaptive designs for clinical trials (draft)" }
+text = { tr = "Taslak Haziran 2025'te görüşe açıldı. Güncel durumu bu sayfadan denetleyin.", en = "The draft was released for consultation in June 2025. Check this page for its current status." }
+
+[related]
+items = { tr = [
+  "[Örneklem büyüklüğü hesaplayıcısı](page:samplesize)",
+  "[Uygulama dosyası, aşama 2: Örneklem büyüklüğünün gerekçesi](page:practice-2#d-sample-size)",
+  "[Uygulama dosyası, aşama 4: Güvenlilik verisi, kol kodlarıyla](page:practice-4#d-safety-blind)",
+  "Sözlük: [ara analiz](term:ara-analiz), [bağımsız veri izleme komitesi](term:bagimsiz-veri-izleme-komitesi), [tip 1 hata](term:tip-1-hata), [çoklu karşılaştırma](term:coklu-karsilastirma)",
+], en = [
+  "[Sample size calculator](page:samplesize)",
+  "[Practice dossier, stage 2: Sample size justification](page:practice-2#d-sample-size)",
+  "[Practice dossier, stage 4: Safety data by arm code](page:practice-4#d-safety-blind)",
+  "Glossary: [interim analysis](term:ara-analiz), [independent data monitoring committee](term:bagimsiz-veri-izleme-komitesi), [type I error](term:tip-1-hata), [multiple comparisons](term:coklu-karsilastirma)",
+] }

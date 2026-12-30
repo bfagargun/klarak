@@ -1,0 +1,183 @@
+# Yöntem notu: Estimand. Taslak; öğretim üyesi onayından geçmedi.
+# Sayılar elle yazılmaz: {est}, {wot_est}, {comp_diff} gibi yer tutucular site üretilirken
+# src/assets/data/kurgu-1-kilitli.csv dosyasından hesaplanır (bkz. src/learnpages.py, values).
+
+id = "estimand"
+order = 1
+slug = { tr = "estimand", en = "estimands" }
+domain = 1
+level = 2
+art = "strategies"
+short = { tr = "Estimand", en = "Estimands" }
+title = { tr = "Estimand: araştırma tam olarak neyi kestiriyor", en = "Estimands: what exactly is the trial estimating" }
+summary = { tr = "Estimand, araştırmanın kestirmeyi amaçladığı tedavi etkisinin kesin tanımıdır. Analiz yöntemi bu tanımdan sonra seçilir, önce değil.", en = "An estimand is the precise definition of the treatment effect a trial sets out to estimate. The method of analysis is chosen after this definition, not before it." }
+outcomes = { tr = [
+  "Bir estimand'ı beş ögesiyle yazabilirsiniz.",
+  "Araya giren bir olay için beş stratejiden hangisinin hangi soruyu yanıtladığını ayırt edebilirsiniz.",
+  "Bir protokolde estimand ile veri toplama planının uyuşup uyuşmadığını denetleyebilirsiniz.",
+], en = [
+  "You can write an estimand with its five attributes.",
+  "You can tell which of the five strategies for an intercurrent event answers which question.",
+  "You can check whether the estimand and the data collection plan in a protocol agree.",
+] }
+
+[why]
+text = { tr = [
+  "İki araştırma aynı ilacı, aynı hastalıkta, aynı sonlanım noktasıyla inceleyip farklı sonuç bildirebilir. Çoğu kez neden istatistik değil, sorudur: biri tedaviyi bırakanları da ölçmüş, öbürü yalnızca tedaviyi sürdürenleri çözümlemiştir. İkisi de doğru hesaplamış, ama başka şeyleri kestirmiştir.",
+  "ICH E9(R1) eki bu belirsizliği gidermek için 2019'da estimand çerçevesini getirdi. Çerçeve sırayı tersine çevirir: önce araştırmanın amacı, sonra estimand, sonra bu estimand'ı kestirecek tasarım, veri toplama planı ve analiz yöntemi gelir.",
+  "Sıra önemlidir, çünkü hangi verinin toplanacağını estimand belirler. Ürünü bırakan gönüllünün ölçülmeye devam edip etmeyeceği bir analiz kararı değil, bir tasarım kararıdır. Analiz planı yazılırken artık geç kalınmıştır.",
+], en = [
+  "Two trials can study the same medicine, in the same disease, with the same endpoint, and report different results. Often the reason is not the statistics but the question: one measured the participants who stopped treatment, the other analysed only those who stayed on it. Both calculated correctly, but they estimated different things.",
+  "The ICH E9(R1) addendum introduced the estimand framework in 2019 to remove this ambiguity. The framework reverses the usual order: first the objective of the trial, then the estimand, then the design, the data collection plan and the method of analysis that will estimate it.",
+  "The order matters because the estimand decides which data are collected. Whether a participant who stops the product goes on being measured is not an analysis decision but a design decision. By the time the analysis plan is written it is too late.",
+] }
+
+[concepts]
+text = { tr = [
+  "Bir estimand beş ögeyle yazılır: popülasyon, karşılaştırılan tedaviler, değişken, araya giren olayların ele alınışı ve popülasyon düzeyindeki özet ölçü. Aşağıdaki terimler çerçevenin geri kalanını oluşturur.",
+], en = [
+  "An estimand is written with five attributes: the population, the treatments being compared, the variable, the handling of intercurrent events and the population-level summary. The terms below make up the rest of the framework.",
+] }
+
+[[concepts.block]]
+kind = "defs"
+
+[[concepts.block.item]]
+term = { tr = "Estimand", en = "Estimand" }
+text = { tr = "Kestirilmek istenen büyüklüğün tanımı. Veriden önce yazılır.", en = "The definition of the quantity to be estimated. It is written before there are any data." }
+
+[[concepts.block.item]]
+term = { tr = "Kestirici", en = "Estimator" }
+text = { tr = "Estimand'ı veriden hesaplayan yöntem; örneğin kovaryans analizi.", en = "The method that computes the estimand from data; an analysis of covariance, for example." }
+
+[[concepts.block.item]]
+term = { tr = "Kestirim", en = "Estimate" }
+text = { tr = "Kestiricinin bu araştırmanın verisinde verdiği sayı.", en = "The number the estimator gives on the data of this trial." }
+
+[[concepts.block.item]]
+term = { tr = "Araya giren olay", en = "Intercurrent event" }
+text = { tr = "Tedavi başladıktan sonra ortaya çıkan ve sonlanım ölçümünün varlığını ya da yorumunu etkileyen olay: ürünün bırakılması, kurtarma tedavisine geçilmesi, başka bir ilaca başlanması, ölüm.", en = "An event that occurs after treatment starts and affects either the existence or the interpretation of the endpoint measurement: stopping the product, starting rescue treatment, starting another medicine, death." }
+
+[[concepts.block.item]]
+term = { tr = "Eksik veri", en = "Missing data" }
+text = { tr = "Toplanması planlanan ama toplanamayan veri. Araya giren olayla aynı şey değildir: gönüllü ürünü bırakıp ziyaretlere gelmeyi sürdürebilir. O zaman araya giren olay vardır, eksik veri yoktur.", en = "Data that were planned but could not be collected. This is not the same as an intercurrent event: a participant can stop the product and keep coming to visits. Then there is an intercurrent event but no missing data." }
+
+[[concepts.block.item]]
+term = { tr = "Duyarlılık analizi", en = "Sensitivity analysis" }
+text = { tr = "Aynı estimand'ı, kestiricinin varsayımlarını değiştirerek yeniden kestiren analiz. Başka bir estimand'ı kestiren analiz duyarlılık analizi değil, tamamlayıcı analizdir.", en = "An analysis that estimates the same estimand again under different assumptions. An analysis that estimates a different estimand is not a sensitivity analysis but a supplementary one." }
+
+[example]
+text = { tr = [
+  "KURGU-1 protokolü birincil estimand için tedavi politikası stratejisini seçti: ürünü bırakan ya da kurtarma tedavisine geçen gönüllünün de 8. haftada ölçülmesi gerekiyordu. Aynı protokolün [değerlendirme çizelgesi](page:practice-2#d-schedule) ise bu gönüllüleri araştırmadan çıkarıyor, geriye yalnızca 10. hafta telefon görüşmesini bırakıyordu. Soru ile veri toplama planı birbirini tutmuyordu.",
+  "Sonuç: {left} gönüllü (%{left_pct}) 8. haftada ölçülmedi. Plasebo kolundan kurtarma ölçütüyle ayrılan {rescue_p} gönüllü, kan basıncı en çok yükselenlerdi. Aşağıdaki çizelge aynı veride beş stratejinin neyi yanıtladığını ve hangi sayıyı verdiğini gösterir.",
+], en = [
+  "The KURGU-1 protocol chose the treatment policy strategy for its primary estimand: participants who stopped the product or started rescue treatment still had to be measured at week 8. The [schedule of assessments](page:practice-2#d-schedule) in the same protocol withdrew those participants from the study and left only the telephone call at week 10. The question and the data collection plan did not match.",
+  "The result: {left} participants ({left_pct}%) were not measured at week 8. The {rescue_p} who left the placebo arm under the rescue criterion were the ones whose blood pressure had risen most. The table below shows what each of the five strategies answers on the same data, and the number it gives.",
+] }
+
+[[example.block]]
+kind = "table"
+title = { tr = "Aynı veri, beş soru", en = "The same data, five questions" }
+heads = { tr = ["Strateji", "Yanıtladığı soru", "KURGU-1'de karşılığı"], en = ["Strategy", "The question it answers", "In KURGU-1"] }
+note = { tr = "Farklar Ürün K eksi plasebo olarak, sistolik kan basıncı için mmHg cinsinden ve %95 güven aralığıyla verilmiştir. Stratejilerin adları ICH E9(R1) ekindeki adlardır.", en = "Differences are Product K minus placebo, in mmHg of systolic blood pressure, with 95% confidence intervals. The strategy names are those of the ICH E9(R1) addendum." }
+
+[[example.block.row]]
+tr = ["Tedavi politikası", "Araya giren olay olsa da olmasa da, tedaviye atanmanın etkisi nedir? Olaydan sonraki ölçümler de kullanılır.", "Protokolün seçtiği strateji. Ayrılan {left} gönüllünün 8. hafta ölçümü olmadığı için bu soru eldeki veriyle yanıtlanamıyor."]
+en = ["Treatment policy", "What is the effect of being assigned to treatment, whether or not the event occurs? Measurements after the event are used.", "The strategy the protocol chose. Because the {left} participants who left have no week 8 measurement, the data in hand cannot answer this question."]
+
+[[example.block.row]]
+tr = ["Varsayımsal", "Araya giren olay hiç olmasaydı etki ne olurdu? Olaydan sonraki veri kullanılmaz; yerine model konuşur.", "Gözlenen veriyle kovaryans analizi buna yakın bir soruyu yanıtlar ve ayrılanların, kalanlara benzediğini varsayar: **{est}** ({lo} ile {hi}); {n_primary} gönüllü."]
+en = ["Hypothetical", "What would the effect have been if the event had not occurred? Data after the event are not used; a model speaks in their place.", "The analysis of covariance on observed data answers something close to this, assuming that those who left resemble those who stayed: **{est}** ({lo} to {hi}); {n_primary} participants."]
+
+[[example.block.row]]
+tr = ["Bileşik", "Araya giren olay sonucun parçası sayılırsa etki nedir? Olayı yaşayan başarısız kabul edilir.", "8. haftada 140 mmHg'nin altına inenler; ayrılan herkes yanıtsız sayılır: Ürün K %{comp_a}, plasebo %{comp_p}; fark **{comp_diff}** yüzde puanı ({comp_lo} ile {comp_hi})."]
+en = ["Composite", "What is the effect if the event is counted as part of the outcome? Anyone with the event is treated as a failure.", "Those below 140 mmHg at week 8, with everyone who left counted as a non-responder: Product K {comp_a}%, placebo {comp_p}%; difference **{comp_diff}** percentage points ({comp_lo} to {comp_hi})."]
+
+[[example.block.row]]
+tr = ["Tedavi sürerken", "Olaya kadar geçen sürede etki nedir? Olaydan önceki son ölçüm kullanılır.", "Ayrılanlarda 4. hafta, tamamlayanlarda 8. hafta ölçümüyle: **{wot_est}** ({wot_lo} ile {wot_hi}); {wot_n} gönüllü. Başlangıçtan sonra hiç ölçülmeyen {wot_out} gönüllü burada da yoktur."]
+en = ["While on treatment", "What is the effect up to the time of the event? The last measurement before the event is used.", "With the week 4 measurement for those who left and week 8 for those who completed: **{wot_est}** ({wot_lo} to {wot_hi}); {wot_n} participants. The {wot_out} who were never measured after baseline are missing here too."]
+
+[[example.block.row]]
+tr = ["Ana tabaka", "Olayı hangi kola atanırsa atansın yaşamayacak kişilerde etki nedir?", "Bu kişilerin kim olduğu gözlenemez; kestirim güçlü varsayımlar ister. Protokole uygun küme ({pp_est}) bu sorunun yanıtı değildir."]
+en = ["Principal stratum", "What is the effect in the people who would not have the event whichever arm they were assigned to?", "Who these people are cannot be observed; estimation needs strong assumptions. The per-protocol set ({pp_est}) is not the answer to this question."]
+
+[[example.block]]
+kind = "list"
+items = { tr = [
+  "**Sayılar yakın ama aynı değil.** Her biri başka bir sorunun yanıtıdır. Hangisinin birincil olacağı veriye bakılmadan, protokolde seçilir.",
+  "**Tedaviyi bırakmak, araştırmayı bırakmak değildir.** Tedavi politikası seçildiyse ürünü bırakan gönüllü ölçülmeye devam eder. Olur formu ve değerlendirme çizelgesi bu ayrımı yapmalıdır.",
+  "**Kayıp tasarımdan kaynaklandı.** Kurtarma tedavisine geçen gönüllü 8. haftada ölçülebilirdi. Veriyi kaybettiren gönüllü değil, çizelgeydi.",
+  "**Düzeltme küçüktür.** Çizelgeye tek bir satır eklenir: ürünü bırakan gönüllü 4. ve 8. hafta ziyaretlerine çağrılır. Altıncı aşamadaki tartışmanın büyük bölümü bu satırla ortadan kalkardı.",
+], en = [
+  "**The numbers are close but not the same.** Each answers a different question. Which one is primary is chosen in the protocol, without looking at the data.",
+  "**Stopping treatment is not leaving the study.** If the treatment policy strategy is chosen, a participant who stops the product goes on being measured. The consent form and the schedule of assessments have to make that distinction.",
+  "**The loss came from the design.** A participant who moved to rescue treatment could have been measured at week 8. It was the schedule, not the participant, that lost the data.",
+  "**The fix is small.** One line is added to the schedule: a participant who stops the product is still invited to the week 4 and week 8 visits. Most of the discussion in stage six would disappear with that line.",
+] }
+
+[[mistake]]
+title = { tr = "Analiz kümesini estimand sanmak", en = "Taking the analysis set for the estimand" }
+text = { tr = "Tedavi amacına göre analiz, kimin çözümleneceğini söyleyen bir ilkedir. Ayrılanların verisi yoksa tek başına tedavi politikası estimand'ını kestirmez.", en = "Intention to treat is a principle about who is analysed. If those who left have no data, it does not by itself estimate a treatment policy estimand." }
+
+[[mistake]]
+title = { tr = "Araya giren olayı eksik veriyle karıştırmak", en = "Confusing an intercurrent event with missing data" }
+text = { tr = "Ürünü bırakan gönüllünün verisi eksik olmak zorunda değildir. Eksik veri yöntemi seçilmeden önce olayın hangi stratejiyle ele alınacağı yazılır.", en = "The data of a participant who stops the product need not be missing. The strategy for the event is written down before a method for missing data is chosen." }
+
+[[mistake]]
+title = { tr = "Protokole uygun analizi ana tabaka sanmak", en = "Taking the per-protocol analysis for a principal stratum" }
+text = { tr = "Protokole uyanlar randomizasyondan sonra oluşan bir alt gruptur. İki koldaki uyanlar birbirine benzemek zorunda değildir.", en = "Those who follow the protocol are a subgroup formed after randomisation. The compliers in the two arms need not resemble each other." }
+
+[[mistake]]
+title = { tr = "Estimand'ı analiz planına bırakmak", en = "Leaving the estimand to the analysis plan" }
+text = { tr = "Estimand protokolde, veri toplama planından önce yazılır; çünkü hangi verinin toplanacağını o belirler.", en = "The estimand is written in the protocol, before the data collection plan, because it decides which data are collected." }
+
+[[mistake]]
+title = { tr = "Bütün olaylara aynı stratejiyi uygulamak", en = "Using one strategy for every event" }
+text = { tr = "Ölümden sonra ölçüm olmaz; tedavi politikası orada işlemez. Kurtarma tedavisi ile ürünün yan etki nedeniyle bırakılması da farklı stratejiler gerektirebilir.", en = "There are no measurements after death, so treatment policy does not work there. Rescue treatment and stopping the product because of an adverse effect may also call for different strategies." }
+
+[[mistake]]
+title = { tr = "Her ek analize duyarlılık analizi demek", en = "Calling every extra analysis a sensitivity analysis" }
+text = { tr = "Protokole uygun küme ya da yanıt veren oranı başka bir estimand'ı kestirir. Bunlar tamamlayıcı analizlerdir; birincil sonucun sağlamlığını göstermezler.", en = "The per-protocol set or the proportion of responders estimates a different estimand. These are supplementary analyses; they do not show that the primary result is robust." }
+
+[questions]
+items = { tr = [
+  "KURGU-1'in sonucuna bakan üç kişi düşünün: düzenleyici kurumdaki değerlendirici, ilacı yazacak hekim ve ilacı kullanacak hasta. Her biri çizelgedeki hangi satırı görmek ister?",
+  "Kurtarma tedavisine geçen gönüllünün 8. hafta ölçümü, tedavi politikası estimand'ında hangi kolun etkisini yansıtır?",
+  "Varsayımsal strateji hangi durumda savunulabilir bir soru sorar, hangi durumda var olmayan bir dünya kurar?",
+  "Değerlendirme çizelgesini tedavi politikası estimand'ına uyacak biçimde yeniden yazın. Olur formunda ne değişir?",
+  "Araya giren olay ölüm olsaydı beş stratejiden hangileri kullanılabilirdi?",
+], en = [
+  "Think of three people reading the KURGU-1 result: an assessor at the regulator, the doctor who will prescribe the medicine and the patient who will take it. Which row of the table does each want to see?",
+  "In a treatment policy estimand, whose effect does the week 8 measurement of a participant on rescue treatment reflect?",
+  "When does the hypothetical strategy ask a defensible question, and when does it build a world that does not exist?",
+  "Rewrite the schedule of assessments so that it fits a treatment policy estimand. What changes in the consent form?",
+  "If the intercurrent event were death, which of the five strategies could be used?",
+] }
+
+[[source]]
+url = "https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf"
+title = { tr = "ICH E9(R1): Estimand'lar ve duyarlılık analizi eki (2019)", en = "ICH E9(R1): Addendum on estimands and sensitivity analysis (2019)" }
+text = { tr = "Çerçevenin kendisi: beş öge, beş strateji ve duyarlılık analizinin tanımı.", en = "The framework itself: five attributes, five strategies and the definition of sensitivity analysis." }
+
+[[source]]
+url = "https://doi.org/10.1136/bmj-2023-076316"
+title = { tr = "Kahan ve ark. Estimands in clinical trials: a primer. BMJ 2024", en = "Kahan et al. Estimands in clinical trials: a primer. BMJ 2024" }
+text = { tr = "Klinisyenler için yazılmış, örnekli bir giriş.", en = "An introduction with examples, written for clinicians." }
+
+[[source]]
+url = "https://doi.org/10.1056/NEJMsr1203730"
+title = { tr = "Little ve ark. The prevention and treatment of missing data in clinical trials. NEJM 2012", en = "Little et al. The prevention and treatment of missing data in clinical trials. NEJM 2012" }
+text = { tr = "Eksik veriyi önlemenin, sonradan düzeltmekten önce geldiğini anlatan rapor.", en = "The report that argues preventing missing data comes before treating it." }
+
+[related]
+items = { tr = [
+  "[Uygulama dosyası, aşama 1: Birincil estimand](page:practice-1#d-estimand)",
+  "[Uygulama dosyası, aşama 6: Duyarlılık analizleri](page:practice-6#d-sensitivity)",
+  "[Araştırmacı rehberi: Analiz](page:guide#analiz)",
+  "Sözlük: [estimand](term:estimand), [kayıp veri](term:kayip-veri), [tedavi amacına göre analiz](term:tedavi-amacina-gore-analiz), [protokole uygun analiz](term:protokole-uygun-analiz)",
+], en = [
+  "[Practice dossier, stage 1: The primary estimand](page:practice-1#d-estimand)",
+  "[Practice dossier, stage 6: Sensitivity analyses](page:practice-6#d-sensitivity)",
+  "[Researcher's guide: Analysis](page:guide#analysis)",
+  "Glossary: [estimand](term:estimand), [missing data](term:kayip-veri), [intention-to-treat analysis](term:tedavi-amacina-gore-analiz), [per-protocol analysis](term:protokole-uygun-analiz)",
+] }

@@ -1,4 +1,5 @@
-/* Sitenin küçük etkileşimleri: tema, menü, dil şeridi, arama ve süzgeç, açılır yanıtlar, günün terimi, öneri formu.
+/* Sitenin küçük etkileşimleri: tema, menü, dil şeridi, arama ve süzgeç, açılır yanıtlar, günün terimi, yazdırma,
+   içindekiler işareti, öneri formu.
    Betik çalışmasa da bütün içerik okunur. Çerez kullanılmaz; yalnızca tema ve dil şeridi tercihi
    tarayıcının kendi belleğinde (localStorage) saklanır. */
 (function () {
@@ -138,7 +139,16 @@
     var items = list.querySelectorAll("[data-text]");
     var boxes = list.querySelectorAll(".res-group, [data-letter]");
     var letters = scope.querySelectorAll(".az a");
+    // Yeterlilik alanı ve düzey seçimleri: her öğe data-domain ve data-level taşır.
+    var facets = Array.prototype.slice.call(bar.querySelectorAll("[data-facet]"));
+    var clear = bar.querySelector("[data-facet-clear]");
     var group = "all";
+
+    function facetsOk(item) {
+      return facets.every(function (select) {
+        return !select.value || item.getAttribute("data-" + select.getAttribute("data-facet")) === select.value;
+      });
+    }
 
     function groupOf(item) {
       var holder = item.closest("[data-group]");
@@ -150,7 +160,7 @@
       var shown = 0;
       items.forEach(function (item) {
         var text = item.getAttribute("data-text");
-        var ok = (group === "all" || groupOf(item) === group) &&
+        var ok = (group === "all" || groupOf(item) === group) && facetsOk(item) &&
           words.every(function (word) { return text.indexOf(word) !== -1; });
         item.hidden = !ok;
         if (ok) { shown += 1; }
@@ -165,6 +175,8 @@
         if (off) { link.setAttribute("aria-disabled", "true"); link.tabIndex = -1; }
         else { link.removeAttribute("aria-disabled"); link.removeAttribute("tabindex"); }
       });
+      facets.forEach(function (select) { select.classList.toggle("is-set", !!select.value); });
+      if (clear) { clear.hidden = !facets.some(function (select) { return select.value; }); }
       if (empty) { empty.hidden = shown !== 0; }
       if (count) {
         count.textContent = shown === 1 ? bar.getAttribute("data-count-one")
@@ -188,6 +200,19 @@
       });
     });
     input.addEventListener("input", apply);
+    facets.forEach(function (select) { select.addEventListener("change", apply); });
+
+    function clearFacets() {
+      facets.forEach(function (select) { select.value = ""; });
+    }
+
+    if (clear) {
+      clear.addEventListener("click", function () {
+        clearFacets();
+        apply();
+        if (facets[0]) { facets[0].focus(); }
+      });
+    }
 
     // Süzgeç açıkken gizli kalan bir terime bağlantı verilirse süzgeci kaldır ve terime git.
     function reveal() {
@@ -196,16 +221,27 @@
       if (target && list.contains(target) && (target.hidden || target.closest("[hidden]"))) {
         input.value = "";
         setFilter("all");
+        clearFacets();
         apply();
         target.scrollIntoView();
       }
     }
     window.addEventListener("hashchange", reveal);
 
-    var query = null;
-    try { query = new URLSearchParams(window.location.search).get("q"); } catch (e) { /* eski tarayıcı */ }
-    if (query) { input.value = query; }
+    // Adres süzgeci taşıyabilir: ?q=sözcük, ?d=alan (1-8), ?l=düzey (1-3). Yeterlilik haritasındaki sayılar böyle bağlanır.
+    var params = null;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { /* eski tarayıcı */ }
+    if (params) {
+      if (params.get("q")) { input.value = params.get("q"); }
+      facets.forEach(function (select) {
+        var value = params.get(select.getAttribute("data-param")) || "";
+        if (!/^[1-9]$/.test(value)) { return; }
+        var option = select.querySelector('option[value="' + value + '"]');
+        if (option && !option.disabled) { select.value = value; }
+      });
+    }
     apply();
+    reveal();
   });
 
   // ---------------------------------------------------------------- açılır yanıtlar
@@ -280,6 +316,67 @@
           show(next);
         });
       }
+    }
+  }
+
+  // ---------------------------------------------------------------- yazdırma düğmeleri
+  doc.addEventListener("click", function (event) {
+    var target = event.target;
+    if (target && target.closest && target.closest("[data-print]")) { window.print(); }
+  });
+
+  // ---------------------------------------------------------------- içindekiler
+  // Uzun sayfalardaki içindekiler listesinde, o an okunan bölümün bağlantısını işaretler.
+  var spy = doc.querySelector("[data-spy]");
+  if (spy && "IntersectionObserver" in window) {
+    var spyLinks = {};
+    var spyOrder = [];
+    var spySeen = {};
+    spy.querySelectorAll('a[href^="#"]').forEach(function (link) {
+      var id = link.getAttribute("href").slice(1);
+      if (doc.getElementById(id)) { spyLinks[id] = link; spyOrder.push(id); }
+    });
+    var spyWatch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { spySeen[entry.target.id] = entry.isIntersecting; });
+      var current = spyOrder.filter(function (id) { return spySeen[id]; })[0];
+      if (!current) { return; }
+      spyOrder.forEach(function (id) {
+        if (id === current) { spyLinks[id].setAttribute("aria-current", "location"); }
+        else { spyLinks[id].removeAttribute("aria-current"); }
+      });
+    }, { rootMargin: "-18% 0px -62% 0px" });
+    spyOrder.forEach(function (id) { spyWatch.observe(doc.getElementById(id)); });
+  }
+
+  // ---------------------------------------------------------------- kayan çizelgeler
+  // Yatay kayan çizelge kutusu klavyeyle kaydırılabilsin diye odaklanabilir gelir (tabindex, rol, ad).
+  // Kutu taşmıyorsa bu özellikler kaldırılır; böylece Tab tuşu gereksiz yere çizelgelerde durmaz.
+  var scrollers = Array.prototype.slice.call(doc.querySelectorAll("[data-scroll]"));
+  function syncScrollers() {
+    scrollers.forEach(function (box) {
+      var over = box.scrollWidth > box.clientWidth + 1;
+      if (over === box.hasAttribute("tabindex")) { return; }
+      if (over) {
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", box.getAttribute("data-scroll"));
+      } else {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  if (scrollers.length) {
+    syncScrollers();
+    if ("ResizeObserver" in window) {
+      var scrollWatch = new ResizeObserver(syncScrollers);
+      scrollers.forEach(function (box) {
+        scrollWatch.observe(box);
+        if (box.firstElementChild) { scrollWatch.observe(box.firstElementChild); }
+      });
+    } else {
+      window.addEventListener("resize", syncScrollers);
     }
   }
 

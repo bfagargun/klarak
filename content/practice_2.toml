@@ -1,0 +1,278 @@
+# Uygulama dosyası, 2. aşama: protokol ve örneklem. Araştırma KURGUSALDIR.
+# Örneklem çizelgesindeki sayılar sitenin hesaplayıcısından gelir ve tools/test_calc.mjs içinde sınanır.
+
+n = 2
+id = "protokol-ve-orneklem"
+id_en = "protocol-and-sample-size"
+domains = [1, 4]
+level = 2
+short = { tr = "Protokol ve örneklem", en = "Protocol and sample size" }
+title = { tr = "Protokol ve örneklem", en = "Protocol and sample size" }
+lead = { tr = "Bir sayfalık özet protokole dönüşür: uygunluk ölçütleri, değerlendirme çizelgesi, ölçüm yönergesi, randomizasyon ve örneklem büyüklüğünün gerekçesi yazılır.", en = "The one-page synopsis becomes a protocol: eligibility criteria, the schedule of assessments, the measurement procedure, randomisation and the justification of the sample size are written down." }
+story = { tr = [
+  "Özet onaylandı. Şimdi her cümlenin bir merkezde, bir sabah, bir hemşire ve bir gönüllüyle nasıl uygulanacağını yazmak gerekiyor. [Protokol](term:arastirma-protokolu) bu yüzden uzundur: yoruma yer bırakmamalıdır.",
+  "İstatistikçi örneklem büyüklüğünü hesaplar. Hesabın kendisi bir dakika sürer; asıl iş, hesaba giren iki sayıyı savunmaktır: hedeflenen fark ve standart sapma.",
+  "Araştırma koordinatörü değerlendirme çizelgesini okur ve bir gönüllünün merkezde kaç kez, kaçar dakika bulunacağını hesaplar. Çizelgedeki her işaret bir iş, bir form alanı ve bir hata olasılığıdır.",
+], en = [
+  "The synopsis is approved. Now someone has to write down how each sentence will be carried out at a centre, on a given morning, by a nurse with a participant. That is why a [protocol](term:arastirma-protokolu) is long: it must leave no room for interpretation.",
+  "The statistician calculates the sample size. The calculation itself takes a minute; the real work is defending the two numbers that go into it: the target difference and the standard deviation.",
+  "The study coordinator reads the schedule of assessments and works out how many times, and for how long, a participant will be at the centre. Every mark in the schedule is a task, a form field and a chance of error.",
+] }
+output = { tr = ["Protokol özeti, sürüm 1.0", "Değerlendirme çizelgesi ve ölçüm yönergesi", "Örneklem büyüklüğü gerekçesi: bir paragraf ve duyarlılık çizelgesi"], en = ["Protocol synopsis, version 1.0", "Schedule of assessments and measurement procedure", "Sample size justification: one paragraph and a sensitivity table"] }
+questions = { tr = [
+  "Standart sapma için 10 mmHg varsayıldı. Bu sayı gerçek bir protokolde nereden gelir? Yanlış çıkarsa ne olur?",
+  "Yüzde 10 kayıp varsayımı örneklemi büyütür. Kayıp, güçten başka neyi etkiler?",
+  "Blok büyüklüğü 4 ve sabittir. Çift kör bir araştırmada bu neden yine de bir risk olabilir? Nasıl azaltılır?",
+  "Ürünü bırakan gönüllü araştırmadan çıkıyor. Bu kural birinci aşamadaki estimand'la bağdaşıyor mu? Çizelgeyi nasıl değiştirirdiniz?",
+  "Dört ikincil sonlanım noktası var. Bunlar için çoklu karşılaştırma düzeltmesi gerekir mi?",
+  "Kurtarma eşiği 180/110 mmHg. Eşik 170/105 olsaydı güvenlilik ve analiz açısından ne değişirdi?",
+], en = [
+  "A standard deviation of 10 mmHg was assumed. Where does that number come from in a real protocol? What happens if it is wrong?",
+  "The assumed 10% loss inflates the sample. What does loss affect apart from power?",
+  "The block size is 4 and fixed. Why can that still be a risk in a double-blind trial? How can it be reduced?",
+  "A participant who stops the product leaves the study. Is that rule compatible with the estimand of stage one? How would you change the schedule?",
+  "There are four secondary endpoints. Do they need an adjustment for multiple comparisons?",
+  "The rescue threshold is 180/110 mmHg. What would change for safety and for the analysis if it were 170/105?",
+] }
+related = { tr = [
+  "[Örneklem büyüklüğü hesaplayıcısı](page:samplesize)",
+  "[Araştırmacı rehberi: Sonlanım ve örneklem](page:guide#sonlanim-ve-orneklem)",
+  "[Araştırmacı rehberi: Protokol](page:guide#protokol)",
+  "[İstatistiksel test seçici](page:stattest)",
+  "Sözlük: [tabakalı randomizasyon](term:tabakali-randomizasyon), [tahsisin gizlenmesi](term:tahsisin-gizlenmesi), [körleme](term:korleme), [istatistiksel güç](term:istatistiksel-guc), [SPIRIT](term:spirit)",
+], en = [
+  "[Sample size calculator](page:samplesize)",
+  "[Researcher's guide: Endpoints and sample size](page:guide#endpoints-and-sample-size)",
+  "[Researcher's guide: Protocol](page:guide#protocol)",
+  "[Statistical test chooser](page:stattest)",
+  "Glossary: [stratified randomisation](term:tabakali-randomizasyon), [allocation concealment](term:tahsisin-gizlenmesi), [blinding](term:korleme), [statistical power](term:istatistiksel-guc), [SPIRIT](term:spirit)",
+] }
+
+[[task]]
+role = "sponsor"
+text = { tr = "Protokol özetini gözden geçirir, sürüm 1.0 olarak onaylar ve hangi kararın kime ait olduğunu gösteren imza sayfasını hazırlar.", en = "Reviews the protocol synopsis, approves it as version 1.0 and prepares the signature page showing who owns which decision." }
+
+[[task]]
+role = "investigator"
+text = { tr = "Ölçüm yönergesini bir arkadaşı üzerinde dener ve merkezde uygulanması güç olan adımı bildirir.", en = "Tries the measurement procedure on a colleague and reports the step that would be hard to follow at a centre." }
+
+[[task]]
+role = "coordinator"
+text = { tr = "Değerlendirme çizelgesinden bir gönüllünün takvimini çıkarır: hangi gün, kaç dakika. Merkezin haftada kaç ziyaret kaldırabileceğini hesaplar.", en = "Derives one participant's calendar from the schedule of assessments: which day, how many minutes. Works out how many visits a week the centre can handle." }
+
+[[task]]
+role = "monitor"
+text = { tr = "Protokolde merkezlerin en çok hata yapacağı üç noktayı bulur ve her biri için bir denetim sorusu yazar.", en = "Finds the three places in the protocol where centres are most likely to make mistakes and writes a check question for each." }
+
+[[task]]
+role = "ethics"
+text = { tr = "Değerlendirme çizelgesini gönüllünün yükü açısından okur: ziyaret sayısı, süre ve tedavisiz geçen zaman.", en = "Reads the schedule of assessments for the burden on participants: number of visits, time, and time spent without treatment." }
+
+[[task]]
+role = "data"
+text = { tr = "Çizelgedeki her işaret için olgu rapor formunda hangi alanın gerekeceğini listeler.", en = "Lists which case report form field each mark in the schedule will need." }
+
+[[task]]
+role = "statistician"
+text = { tr = "Örneklem büyüklüğünü sitedeki hesaplayıcıyla yeniden hesaplar, duyarlılık çizelgesini doğrular ve gerekçe paragrafını kendi sözleriyle yazar.", en = "Recalculates the sample size with the site's calculator, verifies the sensitivity table and writes the justification paragraph in their own words." }
+
+# ------------------------------------------------------------------ belgeler
+
+[[doc]]
+id = "synopsis"
+kind = "kv"
+title = { tr = "Protokol özeti", en = "Protocol synopsis" }
+intro = { tr = "Protokol kodu KURGU-1, sürüm 1.0. Başlıklar SPIRIT 2025 maddelerine göre sıralanmıştır.", en = "Protocol code KURGU-1, version 1.0. The headings follow the order of the SPIRIT 2025 items." }
+rows = [
+  { k = { tr = "Birincil amaç", en = "Primary objective" }, v = { tr = "Ürün K'nin sistolik kan basıncına 8 haftadaki etkisini plaseboyla karşılaştırmak", en = "To compare the effect of Product K on systolic blood pressure over 8 weeks with that of placebo" } },
+  { k = { tr = "İkincil amaçlar", en = "Secondary objectives" }, v = { tr = "Diyastolik kan basıncına etkiyi, 4. haftadaki etkiyi, hedef kan basıncına ulaşan gönüllülerin oranını, güvenliliği ve tolere edilebilirliği değerlendirmek", en = "To assess the effect on diastolic blood pressure, the effect at week 4, the proportion of participants reaching target blood pressure, and safety and tolerability" } },
+  { k = { tr = "Tasarım", en = "Design" }, v = { tr = "Randomize, çift kör, plasebo kontrollü, paralel gruplu, üç merkezli Faz II araştırma", en = "Randomised, double-blind, placebo-controlled, parallel-group Phase II trial at three centres" } },
+  { k = { tr = "Tedaviler", en = "Treatments" }, v = { tr = "Ürün K ya da plasebo; sabahları ağızdan bir tablet, 8 hafta. Her iki kolda yaşam biçimi önerileri.", en = "Product K or placebo; one tablet by mouth each morning for 8 weeks. Lifestyle advice in both arms." } },
+  { k = { tr = "Birincil sonlanım noktası", en = "Primary endpoint" }, v = { tr = "Oturur durumda ölçülen ofis sistolik kan basıncının başlangıçtan 8. haftaya değişimi", en = "Change in seated office systolic blood pressure from baseline to week 8" } },
+  { k = { tr = "İkincil sonlanım noktaları", en = "Secondary endpoints" }, v = { tr = "Diyastolik kan basıncının 8. haftaya değişimi; sistolik kan basıncının 4. haftaya değişimi; 8. haftada sistolik kan basıncı 140 mmHg'nin altında olanların oranı; advers olaylar", en = "Change in diastolic blood pressure to week 8; change in systolic blood pressure to week 4; proportion with a systolic blood pressure below 140 mmHg at week 8; adverse events" } },
+  { k = { tr = "Örneklem", en = "Sample size" }, v = { tr = "144 gönüllü (kol başına 72)", en = "144 participants (72 per arm)" } },
+  { k = { tr = "Birincil analiz", en = "Primary analysis" }, v = { tr = "Kovaryans analizi: değişim, kol, başlangıç sistolik kan basıncı ve merkez. 8. haftada ölçümü olan gönüllülerle yapılır. İki yönlü anlamlılık düzeyi %5.", en = "Analysis of covariance: change on arm, baseline systolic blood pressure and centre. It includes participants with a week 8 measurement. Two-sided significance level 5%." } },
+  { k = { tr = "Duyarlılık analizleri", en = "Sensitivity analyses" }, v = { tr = "Eksik 8. hafta değerinin yerine başlangıç değerinin konması; protokole uygun kümede analiz", en = "Missing week 8 values replaced by the baseline value; analysis in the per-protocol set" } },
+  { k = { tr = "Ara analiz", en = "Interim analysis" }, v = { tr = "Planlanmamıştır.", en = "None planned." } },
+]
+
+[[doc]]
+id = "eligibility"
+kind = "cols"
+title = { tr = "Uygunluk ölçütleri", en = "Eligibility criteria" }
+intro = { tr = "[Uygunluk ölçütleri](term:uygunluk-olcutleri) iki işi birden görür: araştırmanın sorusuna uygun kişileri tanımlar ve plaseboda kalması sakıncalı olanları korur.", en = "[Eligibility criteria](term:uygunluk-olcutleri) do two jobs at once: they define the people the question is about, and they protect those for whom staying on placebo would be unsafe." }
+
+[[doc.col]]
+mark = "tick"
+title = { tr = "Dahil edilme ölçütleri", en = "Inclusion criteria" }
+items = { tr = [
+  "18-65 yaş",
+  "Tarama ve başlangıç ziyaretlerinde ofis sistolik kan basıncı 140-159 mmHg",
+  "Diyastolik kan basıncı 100 mmHg'nin altında",
+  "Son dört haftada kan basıncı ilacı kullanmamış olmak",
+  "Yazılı bilgilendirilmiş olur",
+], en = [
+  "Age 18-65",
+  "Office systolic blood pressure of 140-159 mmHg at the screening and baseline visits",
+  "Diastolic blood pressure below 100 mmHg",
+  "No blood pressure medicine in the last four weeks",
+  "Written informed consent",
+] }
+
+[[doc.col]]
+mark = "cross"
+title = { tr = "Dışlanma ölçütleri", en = "Exclusion criteria" }
+items = { tr = [
+  "Bilinen ikincil hipertansiyon",
+  "Kalp krizi, inme, kalp yetmezliği, diyabet ya da kronik böbrek hastalığı öyküsü",
+  "Randomizasyon öncesi herhangi bir ölçümde sistolik 160 ya da diyastolik 100 mmHg ve üzeri",
+  "Gebelik, emzirme ya da etkili bir doğum kontrol yöntemi kullanmamak",
+  "Kan basıncını etkileyen ilaçların düzenli kullanımı",
+  "Son 30 günde başka bir klinik araştırmaya katılmış olmak",
+], en = [
+  "Known secondary hypertension",
+  "History of heart attack, stroke, heart failure, diabetes or chronic kidney disease",
+  "Systolic 160 or diastolic 100 mmHg or above at any measurement before randomisation",
+  "Pregnancy, breastfeeding, or not using an effective method of contraception",
+  "Regular use of medicines that affect blood pressure",
+  "Participation in another clinical trial in the last 30 days",
+] }
+
+[[doc]]
+id = "schedule"
+kind = "schedule"
+title = { tr = "Değerlendirme çizelgesi", en = "Schedule of assessments" }
+intro = { tr = "SPIRIT, her protokolde hangi işlemin hangi ziyarette yapılacağını gösteren bir çizelge ister. Ziyaret pencereleri gün olarak verilmiştir; 0. gün randomizasyon günüdür.", en = "SPIRIT asks every protocol for a diagram of which procedure happens at which visit. Visit windows are given in days; day 0 is the day of randomisation." }
+cols = { tr = ["Tarama", "Başlangıç", "2. hafta", "4. hafta", "8. hafta", "10. hafta"], en = ["Screening", "Baseline", "Week 2", "Week 4", "Week 8", "Week 10"] }
+sub = { tr = ["−14 ile −1. gün", "0. gün", "14 ± 3, telefon", "28 ± 3", "56 ± 7", "70 ± 3, telefon"], en = ["Day −14 to −1", "Day 0", "14 ± 3, phone", "28 ± 3", "56 ± 7", "70 ± 3, phone"] }
+mark = { tr = "yapılır", en = "done" }
+first = { tr = "İşlem", en = "Procedure" }
+note = { tr = "Ürünü bırakan ya da kurtarma tedavisine geçen gönüllü araştırmadan çıkar; yalnızca 10. hafta telefon görüşmesi yapılır.", en = "A participant who stops the product or starts rescue treatment leaves the study; only the week 10 telephone call is made." }
+
+[[doc.row]]
+label = { tr = "Bilgilendirilmiş olur", en = "Informed consent" }
+marks = [1, 0, 0, 0, 0, 0]
+
+[[doc.row]]
+label = { tr = "Uygunluk ölçütleri", en = "Eligibility criteria" }
+marks = [1, 1, 0, 0, 0, 0]
+
+[[doc.row]]
+label = { tr = "Tıbbi öykü ve fizik muayene", en = "Medical history and physical examination" }
+marks = [1, 0, 0, 0, 1, 0]
+
+[[doc.row]]
+label = { tr = "Gebelik testi (doğurganlık çağındaki kadınlar)", en = "Pregnancy test (women of childbearing potential)" }
+marks = [1, 0, 0, 0, 1, 0]
+
+[[doc.row]]
+label = { tr = "Ofis kan basıncı ve nabız", en = "Office blood pressure and pulse" }
+marks = [1, 1, 0, 1, 1, 0]
+
+[[doc.row]]
+label = { tr = "Randomizasyon", en = "Randomisation" }
+marks = [0, 1, 0, 0, 0, 0]
+
+[[doc.row]]
+label = { tr = "Araştırma ürününün verilmesi", en = "Dispensing of study product" }
+marks = [0, 1, 0, 1, 0, 0]
+
+[[doc.row]]
+label = { tr = "Tablet sayımı", en = "Tablet count" }
+marks = [0, 0, 0, 1, 1, 0]
+
+[[doc.row]]
+label = { tr = "Advers olayların sorgulanması", en = "Adverse event review" }
+marks = [0, 1, 1, 1, 1, 1]
+
+[[doc.row]]
+label = { tr = "Birlikte kullanılan ilaçlar", en = "Concomitant medication" }
+marks = [1, 1, 1, 1, 1, 1]
+
+[[doc]]
+id = "measurement"
+kind = "list"
+ordered = true
+title = { tr = "Kan basıncı ölçüm yönergesi", en = "Blood pressure measurement procedure" }
+intro = { tr = "Birincil sonlanım noktası bir ölçümdür. Üç merkezde aynı biçimde yapılmazsa, merkezler arasındaki fark tedavi etkisine karışır.", en = "The primary endpoint is a measurement. If it is not made the same way at all three centres, the difference between centres gets mixed into the treatment effect." }
+items = { tr = [
+  "Gönüllü son 30 dakikada sigara ve kafein kullanmamış, egzersiz yapmamış olmalıdır.",
+  "Sessiz bir odada en az 5 dakika oturur: sırtı destekli, ayakları yerde, kolu kalp düzeyinde.",
+  "Merkeze verilen otomatik cihazla ve kola uygun manşonla, birer dakika arayla üç ölçüm yapılır.",
+  "Son iki ölçümün ortalaması olgu rapor formuna yazılır; üç ölçümün dökümü kaynak belgede kalır.",
+  "Ölçüm her ziyarette aynı koldan, sabah saatlerinde ve o günün tableti alınmadan önce yapılır.",
+], en = [
+  "The participant should not have smoked, taken caffeine or exercised in the last 30 minutes.",
+  "They sit in a quiet room for at least 5 minutes: back supported, feet on the floor, arm at heart level.",
+  "Three readings are taken one minute apart with the automatic device supplied to the centre and a cuff that fits the arm.",
+  "The mean of the last two readings is entered in the case report form; the printout of all three stays in the source documents.",
+  "At every visit the measurement is made on the same arm, in the morning and before that day's tablet.",
+] }
+
+[[doc]]
+id = "sample-size"
+kind = "table"
+title = { tr = "Örneklem büyüklüğünün gerekçesi", en = "Sample size justification" }
+text = { tr = [
+  "**Hedeflenen fark.** Sistolik kan basıncında plaseboya göre 5 mmHg'lik ek düşüş. Dayanak: 48 randomize araştırmanın bireysel verisinde 5 mmHg'lik düşüş, majör kalp damar olaylarında yaklaşık yüzde 10 azalmayla ilişkiliydi ([Lancet 2021](https://doi.org/10.1016/S0140-6736%2821%2900590-0)).",
+  "**Standart sapma.** Değişim için 10 mmHg varsayılmıştır. Dosyada bu sayının dayanağı yazılı değildir; gerçek bir protokolde önceki araştırmalara ya da pilot veriye dayandırılır.",
+  "**Hesap.** İki grup arasında 5 mmHg'lik ortalama farkı (standart sapma 10; etki büyüklüğü d = 0,5), iki yönlü %5 anlamlılık düzeyinde ve %80 güçle bağımsız gruplarda t testiyle saptayabilmek için her grupta en az 64 gönüllü (toplam 128) gerekir. %10 kayıp öngörülerek toplam 144 gönüllünün araştırmaya alınması planlanmıştır.",
+  "Cümle sitedeki [hesaplayıcının](page:samplesize) ürettiği biçimdedir. Aşağıdaki çizelge, standart sapma varsayımı değişirse sonucun ne kadar değişeceğini gösterir.",
+], en = [
+  "**Target difference.** An additional fall of 5 mmHg in systolic blood pressure compared with placebo. Basis: in individual data from 48 randomised trials, a 5 mmHg reduction was associated with about a 10% reduction in major cardiovascular events ([Lancet 2021](https://doi.org/10.1016/S0140-6736%2821%2900590-0)).",
+  "**Standard deviation.** 10 mmHg is assumed for the change. The dossier gives no basis for this number; a real protocol would base it on earlier trials or pilot data.",
+  "**Calculation.** To detect a mean difference of 5 mmHg between two groups (standard deviation 10; effect size d = 0.5) with an independent-samples t test at a two-sided significance level of 5% and 80% power, at least 64 participants are needed per group (128 in total). Allowing for 10% loss, 144 participants are to be enrolled.",
+  "The sentence follows the wording produced by the site's [calculator](page:samplesize). The table below shows how much the answer moves if the assumed standard deviation changes.",
+] }
+heads = { tr = ["Standart sapma (mmHg)", "Etki büyüklüğü d", "Kol başına", "%10 kayıpla kol başına", "Toplam"], en = ["Standard deviation (mmHg)", "Effect size d", "Per arm", "Per arm with 10% loss", "Total"] }
+numeric = true
+highlight = 2
+note = { tr = "Standart sapma gerçekte 12 mmHg ise, kol başına 64 gönüllüyle güç %80 değil, %65 olur.", en = "If the standard deviation is really 12 mmHg, the power with 64 participants per arm is 65%, not 80%." }
+
+[[doc.row]]
+tr = ["8", "0,63", "42", "47", "94"]
+en = ["8", "0.63", "42", "47", "94"]
+
+[[doc.row]]
+tr = ["10", "0,50", "64", "72", "144"]
+en = ["10", "0.50", "64", "72", "144"]
+
+[[doc.row]]
+tr = ["12", "0,42", "92", "103", "206"]
+en = ["12", "0.42", "92", "103", "206"]
+
+[[doc.row]]
+tr = ["14", "0,36", "125", "139", "278"]
+en = ["14", "0.36", "125", "139", "278"]
+
+[[doc]]
+id = "randomisation"
+kind = "kv"
+title = { tr = "Randomizasyon ve körleme", en = "Randomisation and blinding" }
+rows = [
+  { k = { tr = "Oran", en = "Ratio" }, v = { tr = "1:1", en = "1:1" } },
+  { k = { tr = "Yöntem", en = "Method" }, v = { tr = "Merkeze göre [tabakalı](term:tabakali-randomizasyon), dörtlü bloklarla permütasyon. Liste, araştırma ekibinden bağımsız bir istatistikçi tarafından üretilir.", en = "Permuted blocks of four, [stratified](term:tabakali-randomizasyon) by centre. The list is generated by a statistician independent of the study team." } },
+  { k = { tr = "Tahsisin gizlenmesi", en = "Allocation concealment" }, v = { tr = "Merkez, uygunluğu doğrulanan gönüllüyü çevrim içi sisteme girer; sistem bir kutu numarası verir. Sıradaki tahsisi kimse önceden göremez.", en = "The centre enters a participant whose eligibility is confirmed into the online system, which returns a kit number. No one can see the next allocation in advance." } },
+  { k = { tr = "Körleme", en = "Blinding" }, v = { tr = "Gönüllüler, araştırmacılar, merkez ekibi, izleyiciler ve istatistikçi kördür. Tabletler ve kutular görünüşte aynıdır.", en = "Participants, investigators, site staff, monitors and the statistician are blinded. Tablets and kits look identical." } },
+  { k = { tr = "Veri dosyasında", en = "In the data file" }, v = { tr = "Kollar A ve B olarak kodlanır. Anahtar, veri tabanı kilitlendikten sonra açılır.", en = "The arms are coded A and B. The key is revealed after the database is locked." } },
+  { k = { tr = "Acil durumda körlüğün açılması", en = "Emergency unblinding" }, v = { tr = "Sorumlu araştırmacı, gönüllünün tedavisi için bilgi gerekliyse sistem üzerinden yalnızca o gönüllünün kolunu öğrenebilir. Her açılış gerekçesiyle kaydedilir.", en = "If the information is needed to treat a participant, the principal investigator can learn that participant's arm, and only theirs, through the system. Each unblinding is recorded with its reason." } },
+]
+
+[[doc]]
+id = "discontinuation"
+kind = "list"
+title = { tr = "Kurtarma ölçütü ve ürünün kesilmesi", en = "Rescue criterion and stopping the product" }
+intro = { tr = "Plasebo kontrollü bir araştırmada gönüllüyü koruyan asıl kural budur.", en = "In a placebo-controlled trial this is the rule that actually protects the participant." }
+items = { tr = [
+  "**Kurtarma ölçütü.** Herhangi bir ziyarette sistolik kan basıncı 180 mmHg ya da diyastolik kan basıncı 110 mmHg ve üzerindeyse ölçüm 15 dakika sonra yinelenir. Doğrulanırsa araştırma ürünü kesilir ve standart tedaviye başlanır.",
+  "**Olurun geri çekilmesi.** Gönüllü gerekçe göstermeden, istediği an ayrılabilir.",
+  "**Araştırmacının kararı.** Sorumlu araştırmacı, gönüllünün yararına gördüğünde ürünü keser; örneğin bir advers olay nedeniyle.",
+  "**Gebelik.** Ürün kesilir, gebelik sonuna kadar izlenir.",
+  "**Sonrası.** Ürünü bırakan gönüllü araştırmadan çıkar. Güvenlilik için 10. hafta telefon görüşmesi yapılır.",
+], en = [
+  "**Rescue criterion.** If systolic blood pressure is 180 mmHg or above, or diastolic 110 mmHg or above, at any visit, the measurement is repeated after 15 minutes. If confirmed, the study product is stopped and standard treatment is started.",
+  "**Withdrawal of consent.** A participant may leave at any time without giving a reason.",
+  "**Investigator's decision.** The principal investigator stops the product when it is in the participant's interest, for example because of an adverse event.",
+  "**Pregnancy.** The product is stopped and the pregnancy is followed to its outcome.",
+  "**Afterwards.** A participant who stops the product leaves the study. The week 10 telephone call is made for safety.",
+] }

@@ -1,0 +1,303 @@
+# Uygulama dosyası, 5. aşama: veri yönetimi. Araştırma KURGUSALDIR.
+# [[query]] girdileri ham dosya ile kilitli dosya arasındaki farkların tümünü ve yalnızca onları içermelidir;
+# site üretilirken ve tools/test_practice.py içinde iki dosya karşılaştırılarak sınanır. Denetim kuralları
+# (K01-K08) src/practicecalc.py içindeki edit_checks işlevinde de tanımlıdır; ikisi birlikte değiştirilir.
+
+n = 5
+id = "veri-yonetimi"
+id_en = "data-management"
+domains = [6]
+level = 2
+short = { tr = "Veri yönetimi", en = "Data management" }
+title = { tr = "Veri yönetimi", en = "Data management" }
+lead = { tr = "Son gönüllünün son ziyareti yapıldı. Veri sorumlusu ham dosyayı denetler, sorguları yazar ve veri tabanını kilitler. Ham dosyayı indirip sorunları siz bulursunuz.", en = "The last participant has had the last visit. The data manager checks the raw file, writes the queries and locks the database. You download the raw file and find the problems yourself." }
+story = { tr = [
+  "Veri girişi bitti. Ham dosyada {n_raw} satır var; oysa {n} gönüllü randomize edilmişti. Daha ilk bakışta bir sorun görünüyor.",
+  "Veri sorumlusunun işi veriyi güzelleştirmek değildir. İşi, veri tabanındaki her değerin kaynak belgedeki değerle aynı olduğunu gösterebilmektir. Bunun için kural yazar, kurala takılan değeri merkeze sorar ve yanıtı bekler.",
+  "Bu aşamada da herkes kördür. Analiz kümeleri, yani kimin hangi analize gireceği, körlük açılmadan önce kararlaştırılır. Sonuçları gördükten sonra verilen kararlara kimse güvenmez.",
+], en = [
+  "Data entry is finished. The raw file has {n_raw} rows, although {n} participants were randomised. A problem is visible at first glance.",
+  "The data manager's job is not to make the data look good. It is to be able to show that every value in the database is the same as the value in the source documents. To do that they write rules, send the values that trip a rule back to the centre as questions, and wait for the answers.",
+  "Everyone is still blinded at this stage. The analysis sets, that is, who goes into which analysis, are agreed before the blind is broken. Nobody trusts decisions taken after seeing the results.",
+] }
+output = { tr = ["Denetim kuralları listesi", "Sorgu kütüğü: her sorgu, yanıtı ve yapılan düzeltme", "Analiz kümelerinin tanımı ve gönüllü sayıları", "İmzalı veri tabanı kilit formu"], en = ["List of edit checks", "Query log: each query, its answer and the correction made", "Definitions of the analysis sets and the numbers in each", "Signed database lock form"] }
+questions = { tr = [
+  "413 değerinin 143 olması gerektiği açık. Veri sorumlusu neden yine de kendisi düzeltmez?",
+  "3-011 numaralı gönüllünün ziyareti 71. günde yapılmış ve değer doğru. Bu ölçüm analizde kullanılmalı mı? Hangi kümede?",
+  "Olağan dışı değer ile hatalı değer arasındaki fark nedir? Kurallarınız hangisini yakalıyor?",
+  "Analiz kümeleri neden körlük açılmadan belirlenir?",
+  "143 yerine 134 girilmiş olsaydı hangi kural bulurdu? Kuralların bulamadığı hatayı ne bulur?",
+  "Bu veri dosyası araştırma bittikten sonra başka araştırmacılarla paylaşılabilir mi? Kimliği belirtebilecek hangi bilgiler var?",
+], en = [
+  "It is obvious that 413 should be 143. Why does the data manager still not correct it themselves?",
+  "Participant 3-011 had the visit on day 71 and the value is correct. Should this measurement be used in the analysis? In which set?",
+  "What is the difference between an unusual value and a wrong one? Which of them do your rules catch?",
+  "Why are the analysis sets defined before the blind is broken?",
+  "If 134 had been entered instead of 143, which rule would have found it? What finds the errors that rules cannot?",
+  "Could this data file be shared with other researchers after the study? Which information in it could identify someone?",
+] }
+related = { tr = [
+  "[Araştırmacı rehberi: Veri](page:guide#veri)",
+  "[Dosyanın veri sözlüğü](page:practice#veri)",
+  "Sözlük: [olgu rapor formu](term:olgu-rapor-formu), [kaynak belge](term:kaynak-belge), [veri yönetim planı](term:veri-yonetim-plani), [anonimleştirme](term:anonimlestirme), [protokole uygun analiz](term:protokole-uygun-analiz), [istatistiksel analiz planı](term:istatistiksel-analiz-plani)",
+], en = [
+  "[Researcher's guide: Data](page:guide#data)",
+  "[The dossier's data dictionary](page:practice#data)",
+  "Glossary: [case report form](term:olgu-rapor-formu), [source document](term:kaynak-belge), [data management plan](term:veri-yonetim-plani), [anonymisation](term:anonimlestirme), [per-protocol analysis](term:protokole-uygun-analiz), [statistical analysis plan](term:istatistiksel-analiz-plani)",
+] }
+
+[[task]]
+role = "sponsor"
+text = { tr = "Kilit formunu imzalamadan önce görmek istediği belgeleri listeler ve eksik olan varsa kilidi erteler.", en = "Lists the documents to be seen before signing the lock form, and postpones the lock if any is missing." }
+
+[[task]]
+role = "investigator"
+text = { tr = "Merkezin sorgu yanıtlarını gözden geçirir ve olgu rapor formlarını imzalar.", en = "Reviews the centre's answers to queries and signs the case report forms." }
+
+[[task]]
+role = "coordinator"
+text = { tr = "Sorguları kaynak belgeye bakarak yanıtlar. Bu oturumda kaynak belge kilitli dosyadır ve yalnızca koordinatörde bulunur.", en = "Answers the queries from the source documents. In this session the locked file plays the part of the source documents and only the coordinator has it." }
+
+[[task]]
+role = "monitor"
+text = { tr = "Yanıtlanan sorgulardan üçünü seçer ve yanıtı kaynak belgeyle karşılaştırır.", en = "Picks three of the answered queries and compares each answer with the source documents." }
+
+[[task]]
+role = "ethics"
+text = { tr = "Veri dosyasını kişisel verilerin korunması açısından inceler: kimliği belirtebilecek ne var, paylaşılmadan önce ne yapılmalı.", en = "Examines the data file from the point of view of data protection: what could identify a person, and what must be done before it is shared." }
+
+[[task]]
+role = "data"
+text = { tr = "Ham dosyaya denetim kurallarını uygular, sorguları yazar, yanıtları işler ve dosyayı kilitler.", en = "Applies the edit checks to the raw file, writes the queries, enters the answers and locks the file." }
+
+[[task]]
+role = "statistician"
+text = { tr = "İstatistiksel analiz planını kilitten önce tamamlar ve kör veriyle analiz kümelerini belirler.", en = "Completes the statistical analysis plan before the lock and defines the analysis sets on blinded data." }
+
+# ------------------------------------------------------------------ sorgu kütüğü
+
+[[query]]
+id = "1-003"
+rule = "K04"
+changes = [{ field = "sbp_8", raw = "413", fixed = "143" }]
+text = { tr = "8. hafta sistolik kan basıncı 413 mmHg olarak girilmiş. Lütfen kaynak belgeyle doğrulayın.", en = "Week 8 systolic blood pressure is entered as 413 mmHg. Please verify against the source documents." }
+answer = { tr = "Cihaz dökümünde 143. Yazım hatası.", en = "The device printout shows 143. Typing error." }
+
+[[query]]
+id = "1-026"
+rule = "K07"
+changes = [{ field = "completed", raw = "1", fixed = "0" }]
+text = { tr = "Gönüllü tamamladı olarak işaretlenmiş; ancak 4. ve 8. hafta verisi yok ve ayrılma nedeni dolu. Lütfen durumu doğrulayın.", en = "The participant is marked as completed, but there are no week 4 or week 8 data and a reason for leaving is given. Please verify the status." }
+answer = { tr = "Gönüllü başlangıç ziyaretinden sonra gelmedi. Üç kez arandı, ulaşılamadı. Tamamlamadı.", en = "The participant did not return after the baseline visit. Three telephone calls went unanswered. Did not complete." }
+
+[[query]]
+id = "1-029"
+rule = "K02"
+changes = [{ field = "age", raw = "", fixed = "58" }]
+text = { tr = "Yaş boş bırakılmış. Lütfen kaynak belgeden tamamlayın.", en = "Age is blank. Please complete it from the source documents." }
+answer = { tr = "58.", en = "58." }
+
+[[query]]
+id = "2-024"
+rule = "K05"
+changes = [{ field = "sbp_0", raw = "86", fixed = "147" }, { field = "dbp_0", raw = "147", fixed = "86" }]
+text = { tr = "Başlangıçta sistolik 86, diyastolik 147 mmHg girilmiş. Lütfen iki değeri kaynak belgeyle doğrulayın.", en = "At baseline systolic is entered as 86 and diastolic as 147 mmHg. Please verify both values against the source documents." }
+answer = { tr = "Değerler yer değiştirmiş. Sistolik 147, diyastolik 86.", en = "The values were transposed. Systolic 147, diastolic 86." }
+
+[[query]]
+id = "2-044"
+rule = "K03"
+changes = [{ field = "sex", raw = "K", fixed = "F" }]
+text = { tr = "Cinsiyet K olarak girilmiş; kod listesinde F ve M var. Lütfen doğrulayın.", en = "Sex is entered as K; the code list has F and M. Please verify." }
+answer = { tr = "Kadın. Doğru kod F.", en = "Female (K stands for kadın, Turkish for woman). The correct code is F." }
+
+[[query]]
+id = "3-014"
+rule = "K01"
+changes = [{ field = "(kayıt)", raw = "2", fixed = "1" }]
+text = { tr = "Bu gönüllünün kaydı iki kez girilmiş; iki satır aynı. Lütfen birinin silinmesini onaylayın.", en = "This participant's record has been entered twice; the two rows are identical. Please confirm that one may be deleted." }
+answer = { tr = "Onaylandı. Çift giriş.", en = "Confirmed. Double entry." }
+
+[[query]]
+id = "3-032"
+rule = "K06"
+changes = [{ field = "day_8", raw = "41", fixed = "241" }]
+text = { tr = "8. hafta ziyaret günü 41, randomizasyon günü 186. Ziyaret randomizasyondan önce görünüyor. Lütfen doğrulayın.", en = "The week 8 visit day is 41 and the randomisation day is 186. The visit appears to precede randomisation. Please verify." }
+answer = { tr = "Doğrusu 241. Baştaki rakam yazılmamış.", en = "It should be 241. The first digit was left out." }
+
+[[query]]
+id = "3-011"
+rule = "K06"
+changes = []
+text = { tr = "8. hafta ziyareti randomizasyondan 71 gün sonra görünüyor; pencere 49-63 gün. Lütfen doğrulayın.", en = "The week 8 visit appears to be 71 days after randomisation; the window is 49-63 days. Please verify." }
+answer = { tr = "Doğru. Gönüllü şehir dışındaydı. Protokol sapması olarak kaydedildi.", en = "Correct. The participant was out of town. Recorded as a protocol deviation." }
+
+[[query]]
+id = "2-021"
+rule = "K08"
+changes = []
+text = { tr = "Başlangıç sistolik kan basıncı 138 mmHg; uygunluk alt sınırı 140. Lütfen doğrulayın.", en = "Baseline systolic blood pressure is 138 mmHg; the lower eligibility limit is 140. Please verify." }
+answer = { tr = "Doğru, değer 138. Protokol sapması olarak kaydedildi.", en = "Correct, the value is 138. Recorded as a protocol deviation." }
+
+# ------------------------------------------------------------------ belgeler
+
+[[doc]]
+id = "flow"
+kind = "list"
+ordered = true
+title = { tr = "Bir değerin yolu", en = "The journey of a value" }
+intro = { tr = "Bir kan basıncı değeri, ölçüldüğü andan analiz dosyasına girene kadar yedi durakta durur. Her durak bir hata olasılığı ve bir denetim noktasıdır.", en = "From the moment it is measured until it reaches the analysis file, a blood pressure value stops at seven stations. Each is a chance of error and a point of control." }
+items = { tr = [
+  "**Ölçüm.** Cihaz üç değer verir; döküm [kaynak belgedir](term:kaynak-belge).",
+  "**Olgu rapor formu.** Koordinatör son iki ölçümün ortalamasını forma girer.",
+  "**Veri tabanı.** Değer, gönüllü numarası ve ziyaretle birlikte saklanır.",
+  "**Denetim kuralları.** Program, değeri kurallara göre sınar.",
+  "**Sorgu.** Kurala takılan değer için merkeze soru gider.",
+  "**Yanıt ve düzeltme.** Merkez kaynak belgeye bakar ve yanıtlar. Düzeltme denetim izinde kalır: eski değer, yeni değer, kim, ne zaman, neden.",
+  "**Kilit.** Bütün sorgular kapandığında veri tabanı salt okunur olur.",
+], en = [
+  "**Measurement.** The device gives three readings; the printout is the [source document](term:kaynak-belge).",
+  "**Case report form.** The coordinator enters the mean of the last two readings.",
+  "**Database.** The value is stored with the participant number and the visit.",
+  "**Edit checks.** The software tests the value against the rules.",
+  "**Query.** A question goes to the centre about any value that trips a rule.",
+  "**Answer and correction.** The centre looks at the source document and answers. The correction stays in the audit trail: old value, new value, who, when and why.",
+  "**Lock.** When all queries are closed the database becomes read-only.",
+] }
+
+[[doc]]
+id = "edit-checks"
+kind = "table"
+title = { tr = "Denetim kuralları", en = "Edit checks" }
+intro = { tr = "Kurallar veri yönetim planında, ilk gönüllü alınmadan önce yazılır. Değişken adları [veri sözlüğündeki](page:practice#veri) adlardır.", en = "The rules are written in the data management plan before the first participant is enrolled. The variable names are those of the [data dictionary](page:practice#data)." }
+heads = { tr = ["Kural", "Değişken", "Denetim", "Tür"], en = ["Rule", "Variable", "Check", "Type"] }
+
+[[doc.row]]
+tr = ["K01", "id", "Her gönüllü numarası yalnızca bir kez bulunur.", "Yineleme"]
+en = ["K01", "id", "Each participant number occurs only once.", "Duplicate"]
+
+[[doc.row]]
+tr = ["K02", "age", "Boş olamaz; 18-65 arasındadır.", "Eksik veri, aralık"]
+en = ["K02", "age", "Not blank; between 18 and 65.", "Missing data, range"]
+
+[[doc.row]]
+tr = ["K03", "sex", "F ya da M.", "Kod listesi"]
+en = ["K03", "sex", "F or M.", "Code list"]
+
+[[doc.row]]
+tr = ["K04", "sbp_0, sbp_4, sbp_8", "80-250 mmHg arasındadır.", "Aralık"]
+en = ["K04", "sbp_0, sbp_4, sbp_8", "Between 80 and 250 mmHg.", "Range"]
+
+[[doc.row]]
+tr = ["K05", "sbp_0 ve dbp_0, sbp_8 ve dbp_8", "Sistolik değer diyastolikten büyüktür.", "Tutarlılık"]
+en = ["K05", "sbp_0 and dbp_0, sbp_8 and dbp_8", "Systolic is greater than diastolic.", "Consistency"]
+
+[[doc.row]]
+tr = ["K06", "rand_day, day_8", "8. hafta ziyareti randomizasyondan 49-63 gün sonradır.", "Tutarlılık, pencere"]
+en = ["K06", "rand_day, day_8", "The week 8 visit is 49-63 days after randomisation.", "Consistency, window"]
+
+[[doc.row]]
+tr = ["K07", "completed, sbp_8, reason", "Tamamladıysa 8. hafta değeri vardır ve ayrılma nedeni boştur; tamamlamadıysa neden doludur.", "Tutarlılık"]
+en = ["K07", "completed, sbp_8, reason", "If completed, a week 8 value exists and the reason for leaving is blank; if not completed, a reason is given.", "Consistency"]
+
+[[doc.row]]
+tr = ["K08", "sbp_0", "140-159 mmHg arasındadır.", "Uygunluk ölçütü"]
+en = ["K08", "sbp_0", "Between 140 and 159 mmHg.", "Eligibility criterion"]
+
+[[doc]]
+id = "exercise"
+kind = "list"
+ordered = true
+download = true
+title = { tr = "Alıştırma: ham dosyayı denetleyin", en = "Exercise: check the raw file" }
+intro = { tr = "Ham dosyada bilerek bırakılmış sorunlar vardır. Sorgu kütüğüne bakmadan önce kendiniz bulun.", en = "The raw file contains problems left in on purpose. Find them yourself before looking at the query log." }
+items = { tr = [
+  "Ham dosyayı indirin ve jamovi, R ya da bir hesap tablosuyla açın.",
+  "Sekiz kuralı sırayla uygulayın. Kurala takılan her değeri gönüllü numarasıyla not edin.",
+  "Her biri için bir sorgu yazın. Sorgu yanıtı önermez: “143 mü olmalı” diye sormayın, “lütfen kaynak belgeyle doğrulayın” deyin.",
+  "Sorgularınızı koordinatöre verin. Yanıtları aldıktan sonra aşağıdaki kütükle karşılaştırın.",
+], en = [
+  "Download the raw file and open it in jamovi, R or a spreadsheet.",
+  "Apply the eight rules in turn. Note every value that trips a rule, with its participant number.",
+  "Write a query for each. A query does not suggest the answer: do not ask “should this be 143”, say “please verify against the source documents”.",
+  "Hand your queries to the coordinator. When you have the answers, compare them with the log below.",
+] }
+
+[[doc]]
+id = "queries"
+kind = "queries"
+folded = true
+title = { tr = "Sorgu kütüğü", en = "Query log" }
+intro = { tr = "Kurallar {n_queries} sorgu üretti. Bunların {n_query_fixes} tanesi bir düzeltmeyle, {n_query_confirmed} tanesi değerin doğrulanmasıyla kapandı. Her sorgu bir düzeltmeyle bitmez.", en = "The rules produced {n_queries} queries. {n_query_fixes} of them closed with a correction and {n_query_confirmed} with the value being confirmed. Not every query ends in a correction." }
+summary = { tr = "Sorgu kütüğünü göster ({n_queries} sorgu)", en = "Show the query log ({n_queries} queries)" }
+heads = { tr = ["Gönüllü", "Kural", "Sorgu", "Merkezin yanıtı", "Düzeltme"], en = ["Participant", "Rule", "Query", "Centre's answer", "Correction"] }
+none = { tr = "Değişiklik yok", en = "No change" }
+record = { tr = "kayıt sayısı", en = "number of records" }
+blank = { tr = "boş", en = "blank" }
+
+[[doc]]
+id = "rules"
+kind = "list"
+title = { tr = "Veri temizliğinin kuralları", en = "Rules of data cleaning" }
+items = { tr = [
+  "Veri sorumlusu değeri kendisi düzeltmez; merkeze sorar. Yanıt kaynak belgeye dayanır.",
+  "Sorgu yanıtı önermez. Yönlendiren soru, yanlış bir değerin onaylanmasına yol açabilir.",
+  "Her değişiklik iz bırakır: eski değer, yeni değer, kim, ne zaman, neden.",
+  "Olağan dışı ama doğru değer düzeltilmez. Doğrulanır ve olduğu gibi kalır.",
+  "Sorgular körlük korunarak yürütülür. Bir değerin sorgulanıp sorgulanmayacağı, gönüllünün koluna bağlı olamaz.",
+], en = [
+  "The data manager does not correct a value themselves; they ask the centre. The answer rests on the source documents.",
+  "A query does not suggest the answer. A leading question can end in a wrong value being confirmed.",
+  "Every change leaves a trace: old value, new value, who, when and why.",
+  "An unusual but correct value is not corrected. It is verified and left as it is.",
+  "Queries are handled under blinding. Whether a value is queried cannot depend on the participant's arm.",
+] }
+
+[[doc]]
+id = "sets"
+kind = "table"
+title = { tr = "Analiz kümeleri", en = "Analysis sets" }
+intro = { tr = "Kümeler, körlük açılmadan önce yapılan kör veri gözden geçirme toplantısında kesinleşti.", en = "The sets were finalised at the blind data review meeting, held before the blind was broken." }
+heads = { tr = ["Küme", "Tanım", "Gönüllü"], en = ["Set", "Definition", "Participants"] }
+numeric_last = true
+note = { tr = "Protokole uygun kümenin dışında kalan tamamlayıcılar: uygunluk sapması olan 2-021, ziyareti pencere dışında kalan 3-011 ve uyuncu %80'in altında olan beş gönüllü ({low_adherence_ids}).", en = "Completers left out of the per-protocol set: 2-021 with the eligibility deviation, 3-011 with the visit outside the window, and the five participants with adherence below 80% ({low_adherence_ids})." }
+
+[[doc.row]]
+tr = ["Randomize edilenler", "Randomize edilen herkes", "{n}"]
+en = ["Randomised", "Everyone who was randomised", "{n}"]
+
+[[doc.row]]
+tr = ["Güvenlilik kümesi", "En az bir tablet almış olan herkes", "{n}"]
+en = ["Safety set", "Everyone who took at least one tablet", "{n}"]
+
+[[doc.row]]
+tr = ["Birincil analiz kümesi", "8. hafta ölçümü olan gönüllüler, randomize edildikleri kolda", "{n_primary}"]
+en = ["Primary analysis set", "Participants with a week 8 measurement, in the arm to which they were randomised", "{n_primary}"]
+
+[[doc.row]]
+tr = ["Protokole uygun küme", "Tamamlayan, 8. hafta ziyareti pencerede olan, uyuncu %80 ve üzerinde olan ve uygunluk sapması bulunmayan gönüllüler", "{pp_n}"]
+en = ["Per-protocol set", "Participants who completed, had the week 8 visit within its window, had adherence of 80% or more and no eligibility deviation", "{pp_n}"]
+
+[[doc]]
+id = "lock"
+kind = "list"
+ordered = true
+title = { tr = "Veri tabanı kilidinden önce", en = "Before database lock" }
+intro = { tr = "Kilit geri alınması güç bir karardır. Destekleyici formu, aşağıdaki maddelerin her biri belgelendiğinde imzalar.", en = "Locking is a decision that is hard to undo. The sponsor signs the form once each of the points below is documented." }
+items = { tr = [
+  "Bütün sorgular yanıtlandı ve kapatıldı.",
+  "Ciddi advers olaylar, güvenlilik kayıtlarıyla tek tek karşılaştırıldı.",
+  "Protokol sapmaları sınıflandı ve analiz kümeleri belirlendi.",
+  "İstatistiksel analiz planı imzalandı.",
+  "Sorumlu araştırmacılar olgu rapor formlarını imzaladı.",
+  "Kilit formu imzalandı, veri tabanı salt okunur yapıldı ve tarih kaydedildi.",
+  "Körlük ancak bundan sonra açılır.",
+], en = [
+  "All queries are answered and closed.",
+  "Serious adverse events have been reconciled one by one with the safety records.",
+  "Protocol deviations are classified and the analysis sets are defined.",
+  "The statistical analysis plan is signed.",
+  "The principal investigators have signed the case report forms.",
+  "The lock form is signed, the database is made read-only and the date is recorded.",
+  "Only then is the blind broken.",
+] }

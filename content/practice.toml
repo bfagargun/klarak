@@ -1,0 +1,360 @@
+# Uygulama dosyası: kurgusal KURGU-1 araştırmasının genel sayfası.
+#
+# Dosyadaki araştırma KURGUSALDIR; bu uyarıyı sayfalardan kaldırmayın. Aşamaların metinleri
+# content/practice_stages.toml içindedir. Sayılar (akış, sonuçlar, alım) metne elle yazılmaz:
+# site üretilirken src/assets/data/kurgu-1-kilitli.csv dosyasından hesaplanır (src/practicecalc.py)
+# ve metindeki {est}, {done_a} gibi yer tutuculara konur. Yer tutucuların listesi README'dedir.
+# Metin içinde sözlüğe [terim](term:kimlik), başka sayfaya [metin](page:anahtar) ile bağlantı verilir.
+
+notice = { tr = "Bu dosyadaki araştırma kurgusaldır. Ürün K diye bir ürün, KURGU-1 diye bir araştırma yoktur; merkezler, gönüllüler ve sayıların tümü öğretim amacıyla üretilmiştir. Dosya gerçek bir başvuru için şablon değildir ve rotasyonun yerini tutmaz; rotasyona hazırlar. Taslaktır: öğretim üyesi görüşünden henüz geçmemiştir.", en = "The study in this dossier is fictional. There is no Product K and no KURGU-1 trial; the centres, participants and numbers were all generated for teaching. The dossier is not a template for a real application and does not replace a rotation; it prepares for one. It is a draft and has not yet been reviewed by faculty." }
+# Aşama sayfalarının başında görünen kısa uyarı.
+notice_short = { tr = "Kurgusal araştırma: ürün, merkezler, gönüllüler ve sayılar gerçek değildir. Taslaktır; öğretim üyesi görüşünden henüz geçmemiştir.", en = "A fictional study: the product, centres, participants and numbers are not real. This is a draft and has not yet been reviewed by faculty." }
+
+[meta]
+title = { tr = "Uygulama dosyası", en = "Practice dossier" }
+description = { tr = "Kurgusal bir klinik araştırmayı protokolden rapora altı aşamada ve yedi rolde yürütün: örneklem hesabı, etik kurul soruları, izleme bulguları, veri temizliği ve analiz. Kurgusal veri kümesiyle birlikte.", en = "Run a fictional clinical trial from protocol to report in six stages and seven roles: sample size, ethics committee questions, monitoring findings, data cleaning and analysis. Comes with a fictional data set." }
+
+[head]
+eyebrow = { tr = "Uygulama dosyası", en = "Practice dossier" }
+title = { tr = "Kurgusal bir araştırmayı protokolden rapora yürütün", en = "Run a fictional trial from protocol to report" }
+lead = { tr = "Operasyon okuyarak değil, yaparak öğrenilir. Bu dosyada bir grup öğrenci kurgusal KURGU-1 araştırmasını altı oturumda ve yedi rolde yürütür: soruyu kurar, örneklemi hesaplar, etik kurulun sorularını yanıtlar, izleme bulgularını sınıflar, veriyi temizler ve sonucu raporlar.", en = "Operations are learned by doing, not by reading. In this dossier a group of students runs the fictional KURGU-1 trial in six sessions and seven roles: they frame the question, calculate the sample size, answer the ethics committee, classify monitoring findings, clean the data and report the result." }
+
+[labels]
+status = { tr = "Taslak", en = "Draft" }
+stage = { tr = "Aşama", en = "Stage" }
+stage_of = { tr = "Aşama {no} / {all}", en = "Stage {no} of {all}" }
+stages_nav = { tr = "Dosyanın aşamaları", en = "Stages of the dossier" }
+overview = { tr = "Dosyanın genel sayfası", en = "Dossier overview" }
+open_stage = { tr = "Aşamayı aç", en = "Open the stage" }
+domains = { tr = "Yeterlilik alanı", en = "Competency domain" }
+level = { tr = "Düzey", en = "Level" }
+story = { tr = "Durum", en = "The situation" }
+docs = { tr = "Dosyadaki belgeler", en = "Documents in the dossier" }
+docs_intro = { tr = "Aşağıdaki belgeler KURGU-1 için doldurulmuştur. Oturumda bunları okur, eleştirir ve kendi sürümünüzü yazarsınız.", en = "The documents below are filled in for KURGU-1. In the session you read them, criticise them and write your own versions." }
+doc = { tr = "Belge", en = "Document" }
+tasks = { tr = "Kim ne yapar", en = "Who does what" }
+tasks_intro = { tr = "Her rol bu oturumda bir iş üstlenir ve sonunda bir sayfalık bir belge teslim eder.", en = "Each role takes on one job in this session and hands in a one-page document at the end." }
+questions = { tr = "Tartışma soruları", en = "Questions for discussion" }
+questions_intro = { tr = "Soruların tek bir doğru yanıtı yoktur. Kararı ve gerekçesini dosyaya yazın.", en = "The questions have no single right answer. Write the decision and its reasons into the dossier." }
+output = { tr = "Oturumun çıktısı", en = "What the session produces" }
+related = { tr = "Sitede ilgili sayfalar", en = "Related pages on this site" }
+prev = { tr = "Önceki aşama", en = "Previous stage" }
+next = { tr = "Sonraki aşama", en = "Next stage" }
+back = { tr = "Dosyanın genel sayfasına dön", en = "Back to the dossier overview" }
+fold_hint = { tr = "Tartışmadan sonra açın", en = "Open after the discussion" }
+computed = { tr = "Sayılar veri dosyasından hesaplanır", en = "Numbers are computed from the data file" }
+print = { tr = "Bu aşamayı yazdır", en = "Print this stage" }
+pager = { tr = "Önceki ve sonraki aşama", en = "Previous and next stage" }
+arm_active = { tr = "Ürün K", en = "Product K" }
+arm_placebo = { tr = "Plasebo", en = "Placebo" }
+ci = { tr = "%95 GA", en = "95% CI" }
+to = { tr = "ile", en = "to" }
+mean_sd = { tr = "ortalama (SS)", en = "mean (SD)" }
+download = { tr = "İndir", en = "Download" }
+centre = { tr = "Merkez", en = "Centre" }
+rows = { tr = "{count} satır", en = "{count} rows" }
+
+# ------------------------------------------------------------------ araştırma bir bakışta
+
+[jump]
+label = { tr = "Bu sayfada", en = "On this page" }
+study = { tr = "Araştırma", en = "The trial" }
+stages = { tr = "Altı aşama", en = "Six stages" }
+roles = { tr = "Roller", en = "Roles" }
+how = { tr = "Oturum düzeni", en = "Session plan" }
+data = { tr = "Veri kümesi", en = "Data set" }
+objectives = { tr = "Rotasyon hedefleri", en = "Rotation objectives" }
+limits = { tr = "Sınırlar ve kaynaklar", en = "Limits and sources" }
+
+# Genel sayfadaki sayı kutuları. Sayılar içerikten ve veri dosyasından sayılır.
+# Ana sayfadaki panel. Aşama adları ve sayılar içerikten gelir.
+[home]
+kind = { tr = "Uygulama dosyası", en = "Practice dossier" }
+title = { tr = "Kurgusal bir araştırmayı sorudan rapora yürütün", en = "Run a fictional study from question to report" }
+text = { tr = "KURGU-1, öğretim için kurulmuş kurgusal bir kan basıncı araştırmasıdır. Altı oturumda soruyu kurar, protokolü yazar, etik kurul dosyasını hazırlar, araştırmayı izler, veriyi temizler ve analizi raporlarsınız. Her aşamada doldurulmuş belgeler, rol görevleri ve tartışma soruları vardır.", en = "KURGU-1 is a fictional blood pressure trial built for teaching. Over six sessions you frame the question, write the protocol, prepare the ethics committee dossier, monitor the study, clean the data and report the analysis. Each stage comes with completed documents, role tasks and discussion questions." }
+cta = { tr = "Dosyayı aç", en = "Open the dossier" }
+stages = { tr = "Dosyanın altı aşaması", en = "The six stages of the dossier" }
+tiles = ["volunteers", "docs", "questions"]
+
+[tiles]
+volunteers = { tr = "kurgusal gönüllü", en = "fictional participants" }
+centres = { tr = "merkez", en = "centres" }
+stages = { tr = "aşama, her biri bir oturum", en = "stages, one session each" }
+docs = { tr = "doldurulmuş belge", en = "completed documents" }
+roles = { tr = "rol", en = "roles" }
+questions = { tr = "tartışma sorusu", en = "discussion questions" }
+
+[study]
+title = { tr = "KURGU-1 bir bakışta", en = "KURGU-1 at a glance" }
+intro = { tr = "Dosyanın tümü tek bir araştırmanın çevresinde döner. Adı, kurgu sözcüğünden gelir.", en = "The whole dossier turns on a single study. Its name comes from kurgu, the Turkish word for fiction." }
+rows = [
+  { k = { tr = "Kısa ad", en = "Short name" }, v = { tr = "KURGU-1", en = "KURGU-1" } },
+  { k = { tr = "Başlık", en = "Title" }, v = { tr = "Tedavi almayan, sistolik kan basıncı 140-159 mmHg olan erişkinlerde Ürün K'nin sekiz haftalık etkililiği ve güvenliliği", en = "Efficacy and safety of Product K over eight weeks in untreated adults with a systolic blood pressure of 140-159 mmHg" } },
+  { k = { tr = "Tasarım", en = "Design" }, v = { tr = "Randomize, çift kör, plasebo kontrollü, paralel gruplu, çok merkezli Faz II araştırma", en = "Randomised, double-blind, placebo-controlled, parallel-group, multicentre Phase II trial" } },
+  { k = { tr = "Gönüllüler", en = "Participants" }, v = { tr = "18-65 yaş; ofiste ölçülen sistolik kan basıncı 140-159 mmHg; son dört haftada kan basıncı ilacı kullanmamış", en = "Aged 18-65; office systolic blood pressure 140-159 mmHg; no blood pressure medicine in the last four weeks" } },
+  { k = { tr = "Girişim", en = "Intervention" }, v = { tr = "Ürün K, ağızdan günde bir tablet, 8 hafta", en = "Product K, one tablet by mouth once a day for 8 weeks" } },
+  { k = { tr = "Karşılaştırma", en = "Comparator" }, v = { tr = "Görünüşü aynı plasebo tablet", en = "A matching placebo tablet" } },
+  { k = { tr = "Birincil sonlanım noktası", en = "Primary endpoint" }, v = { tr = "Oturur durumda ölçülen ofis sistolik kan basıncının başlangıçtan 8. haftaya değişimi (mmHg)", en = "Change in seated office systolic blood pressure from baseline to week 8 (mmHg)" } },
+  { k = { tr = "Örneklem", en = "Sample size" }, v = { tr = "144 gönüllü, her kolda 72; 1:1 randomizasyon, merkeze göre tabakalı", en = "144 participants, 72 per arm; 1:1 randomisation stratified by centre" } },
+  { k = { tr = "Merkezler", en = "Centres" }, v = { tr = "Üç merkez: Merkez 1, Merkez 2 ve Merkez 3", en = "Three centres: Centre 1, Centre 2 and Centre 3" } },
+  { k = { tr = "Süre", en = "Duration" }, v = { tr = "Gönüllü başına 10 hafta (8 hafta tedavi, 2 hafta izlem); alım için planlanan süre 6 ay", en = "10 weeks per participant (8 weeks of treatment, 2 weeks of follow-up); 6 months planned for recruitment" } },
+  { k = { tr = "Başvuru yolu", en = "Application route" }, v = { tr = "Klinik araştırmalar etik kurulu ve TİTCK (ilaç klinik araştırması)", en = "Clinical research ethics committee and TİTCK, the Turkish medicines agency (a clinical trial of a medicine)" } },
+]
+
+# Tasarım şeması (Şekil). Kollardaki gönüllü sayıları veri dosyasından gelir.
+[design]
+label = { tr = "Şekil 1", en = "Figure 1" }
+caption = { tr = "KURGU-1 araştırmasının tasarımı: tarama, randomizasyon, sekiz haftalık çift kör tedavi ve iki haftalık izlem.", en = "Design of the KURGU-1 trial: screening, randomisation, eight weeks of double-blind treatment and two weeks of follow-up." }
+note = { tr = "Kurgusal araştırma.", en = "A fictional study." }
+aria = { tr = "Tasarım şeması: {n} gönüllü tarama döneminden sonra randomize edilir; {n_a} gönüllü Ürün K, {n_p} gönüllü plasebo alır. Ziyaretler başlangıçta, 4. ve 8. haftada; telefon görüşmeleri 2. ve 10. haftadadır.", en = "Design diagram: after screening, {n} participants are randomised; {n_a} receive Product K and {n_p} placebo. Visits take place at baseline, week 4 and week 8; telephone calls at weeks 2 and 10." }
+screening = { tr = "Tarama", en = "Screening" }
+screening_sub = { tr = "en çok 14 gün", en = "up to 14 days" }
+randomisation = { tr = "Randomizasyon", en = "Randomisation" }
+treatment = { tr = "Çift kör tedavi, 8 hafta", en = "Double-blind treatment, 8 weeks" }
+followup = { tr = "İzlem", en = "Follow-up" }
+week = { tr = "Hafta", en = "Week" }
+visit = { tr = "Merkez ziyareti", en = "Site visit" }
+phone = { tr = "Telefon görüşmesi", en = "Telephone call" }
+primary = { tr = "Birincil sonlanım", en = "Primary endpoint" }
+
+# ------------------------------------------------------------------ aşamalar ve roller
+
+[stages]
+title = { tr = "Altı aşama", en = "Six stages" }
+intro = { tr = "Her aşama bir seminer oturumunda işlenecek biçimde yazıldı. Sırayla gitmek gerekir; her aşama bir öncekinin belgelerini kullanır.", en = "Each stage is written to fill one seminar session. They need to be taken in order; each uses the documents of the one before." }
+
+[roles]
+title = { tr = "Yedi rol", en = "Seven roles" }
+intro = { tr = "Bir klinik araştırma tek kişinin işi değildir. Her oturumda herkes bir rol üstlenir; roller oturumdan oturuma değişir.", en = "A clinical trial is never one person's work. Everyone takes a role in each session, and the roles rotate from session to session." }
+small = { tr = "Küçük gruplarda roller birleştirilebilir: sorumlu araştırmacı ile araştırma koordinatörü, veri sorumlusu ile istatistikçi. Altı oturumun sonunda herkesin en az üç ayrı rolde çalışmış olması önerilir.", en = "In small groups roles can be combined: principal investigator with study coordinator, data manager with statistician. By the end of the six sessions everyone should ideally have worked in at least three different roles." }
+
+[[role]]
+id = "sponsor"
+name = { tr = "Destekleyici", en = "Sponsor" }
+text = { tr = "Araştırmayı başlatır, finanse eder ve bütününün sorumluluğunu taşır. Protokolü, araştırma broşürünü ve sigortayı hazırlar; başvuruları yapar; izlemeyi ve güvenlilik bildirimlerini yönetir.", en = "Initiates and finances the trial and carries overall responsibility for it. Prepares the protocol, the investigator's brochure and the insurance; files the applications; manages monitoring and safety reporting." }
+domains = [3, 4]
+
+[[role]]
+id = "investigator"
+name = { tr = "Sorumlu araştırmacı", en = "Principal investigator" }
+text = { tr = "Merkezde araştırmanın yürütülmesinden ve gönüllülerin güvenliğinden sorumlu hekimdir. Oluru alır ya da alınmasını gözetir, uygunluğa karar verir, advers olayları değerlendirir.", en = "The physician responsible at a centre for the conduct of the trial and the safety of participants. Takes consent or oversees it, decides on eligibility and assesses adverse events." }
+domains = [2, 4]
+
+[[role]]
+id = "coordinator"
+name = { tr = "Araştırma koordinatörü", en = "Study coordinator" }
+text = { tr = "Merkezin gündelik işleyişini yürütür: ziyaretleri planlar, olgu rapor formunu doldurur, araştırma ürününü sayar, merkez dosyasını güncel tutar.", en = "Runs the centre day to day: schedules visits, completes the case report form, counts the investigational product and keeps the site file up to date." }
+domains = [5, 6]
+
+[[role]]
+id = "monitor"
+name = { tr = "İzleyici", en = "Monitor" }
+text = { tr = "Destekleyici adına merkezleri ziyaret eder ya da uzaktan izler. Olurları, uygunluğu, kaynak belgeyle olgu rapor formunun uyumunu ve ürün kayıtlarını denetler; bulgularını rapora yazar.", en = "Visits the centres, or monitors them remotely, on the sponsor's behalf. Checks consent, eligibility, agreement between source documents and case report forms, and product records, and writes up the findings." }
+domains = [4]
+
+[[role]]
+id = "ethics"
+name = { tr = "Etik kurul üyesi", en = "Ethics committee member" }
+text = { tr = "Dosyayı gönüllünün gözünden okur. Bilimsel gerekçeyi, yarar ve risk dengesini, olur formunu, sigortayı ve bütçeyi değerlendirir; kararını gerekçesiyle yazar.", en = "Reads the dossier through the participant's eyes. Weighs the scientific rationale, the balance of benefit and risk, the consent form, the insurance and the budget, and writes a reasoned decision." }
+domains = [2]
+
+[[role]]
+id = "data"
+name = { tr = "Veri sorumlusu", en = "Data manager" }
+text = { tr = "Verinin toplanmasını, denetlenmesini ve kilitlenmesini yönetir. Denetim kurallarını yazar, sorguları açar ve kapatır, veri tabanını kilitler.", en = "Manages the collection, checking and locking of the data. Writes the edit checks, raises and closes queries and locks the database." }
+domains = [6]
+
+[[role]]
+id = "statistician"
+name = { tr = "İstatistikçi", en = "Statistician" }
+text = { tr = "Örneklem büyüklüğünü hesaplar, randomizasyon listesini ve istatistiksel analiz planını hazırlar, kilitli veriyi körlük açılmadan önce planlandığı gibi çözümler.", en = "Calculates the sample size, prepares the randomisation list and the statistical analysis plan, and analyses the locked data as planned before the blind is broken." }
+domains = [1]
+
+[how]
+title = { tr = "Bir oturum nasıl işlenir", en = "How a session runs" }
+intro = { tr = "Aşağıdaki düzen bir öneridir; doksan dakikalık bir seminer saatine göre yazıldı.", en = "The pattern below is a suggestion, written for a ninety-minute seminar slot." }
+steps = { tr = ["Oturumdan önce herkes aşamanın sayfasını ve kendi rolünün görevini okur.", "İlk yarım saatte roller kendi belgelerini hazırlar: bir sayfayı geçmeyen, tarihli ve sürüm numaralı.", "İkinci yarım saatte roller karşılaşır: destekleyici etik kurula yanıt verir, izleyici bulgularını merkezle konuşur, veri sorumlusu sorgularını iletir.", "Son yarım saatte tartışma soruları ele alınır. Kararlar gerekçeleriyle birlikte dosyaya yazılır."], en = ["Before the session everyone reads the stage page and the task for their own role.", "In the first half hour each role prepares its document: no longer than a page, dated and with a version number.", "In the second half hour the roles meet: the sponsor answers the ethics committee, the monitor discusses findings with the centre, the data manager sends the queries.", "The last half hour goes to the discussion questions. Decisions are written into the dossier together with their reasons."] }
+
+# ------------------------------------------------------------------ veri kümesi
+
+[data]
+title = { tr = "Kurgusal veri kümesi", en = "The fictional data set" }
+intro = { tr = "Veri kümesi {n} kurgusal gönüllünün kayıtlarını içerir. Gerçek hiçbir kişiye ait değildir: sitenin deposundaki bir betikle, yazılı bir modelden ve sabit bir başlangıç değeriyle üretilmiştir. İki dosya vardır.", en = "The data set holds the records of {n} fictional participants. It belongs to no real person: it was generated by a script in the site's repository from a written model with a fixed seed. There are two files." }
+raw_title = { tr = "Ham dosya", en = "Raw file" }
+raw_text = { tr = "Veri girişinden çıktığı haliyle. İçinde bilerek bırakılmış veri sorunları vardır; beşinci aşamada bunları bulursunuz.", en = "As it came out of data entry. It contains data problems left in on purpose; you find them in stage five." }
+locked_title = { tr = "Kilitli dosya", en = "Locked file" }
+locked_text = { tr = "Sorgular kapatıldıktan sonra kilitlenen veri tabanı. Altıncı aşamadaki analiz bu dosyayla yapılır; sayfalardaki bütün sonuçlar site üretilirken bu dosyadan hesaplanır.", en = "The database as locked after the queries were closed. The analysis in stage six uses this file, and every result on these pages is computed from it when the site is built." }
+format = { tr = "Dosyalar virgülle ayrılmış metin (CSV) biçimindedir; jamovi, JASP ve R doğrudan açar. Excel her satırı tek sütunda gösterirse dosyayı Veri menüsündeki “Metinden/CSV'den” seçeneğiyle açın.", en = "The files are comma-separated text (CSV); jamovi, JASP and R open them directly. If Excel shows each row in a single column, open the file through “From Text/CSV” in the Data menu." }
+dict_title = { tr = "Veri sözlüğü", en = "Data dictionary" }
+dict_caption = { tr = "Veri dosyalarındaki değişkenler", en = "Variables in the data files" }
+col_var = { tr = "Değişken", en = "Variable" }
+col_type = { tr = "Tür", en = "Type" }
+col_text = { tr = "Açıklama", en = "Description" }
+model_title = { tr = "Veri nasıl üretildi", en = "How the data were generated" }
+model = { tr = "Her gönüllünün gerçek sistolik düzeyi bir normal dağılımdan çekilir; her ziyaretteki ölçüm bu düzeye ölçüm oynaklığı eklenerek elde edilir. Uygunluk ölçütlerini karşılamayanlar alınmaz. Plasebo kolunda küçük bir ziyaret etkisi, Ürün K kolunda kişiden kişiye değişen ek bir düşüş vardır. Sonra araştırmadan ayrılanlar, advers olaylar, protokol sapmaları ve ham dosyadaki veri sorunları eklenir. Betik depodadır: `tools/make_practice_data.py`.", en = "Each participant's true systolic level is drawn from a normal distribution; the reading at each visit is that level plus measurement variability. Those who do not meet the eligibility criteria are not enrolled. The placebo arm has a small visit effect and the Product K arm an additional fall that varies from person to person. Withdrawals, adverse events, protocol deviations and the data problems of the raw file are then added. The script is in the repository: `tools/make_practice_data.py`." }
+
+[[data.var]]
+name = "id"
+type = { tr = "metin", en = "text" }
+text = { tr = "Gönüllü numarası: merkez ve o merkezdeki sıra (ör. 2-017)", en = "Participant number: centre and sequence within the centre (e.g. 2-017)" }
+
+[[data.var]]
+name = "centre"
+type = { tr = "1, 2, 3", en = "1, 2, 3" }
+text = { tr = "Merkez", en = "Centre" }
+
+[[data.var]]
+name = "arm"
+type = { tr = "A, B", en = "A, B" }
+text = { tr = "Tedavi kolu, kör kodla. Anahtar altıncı aşamada açılır.", en = "Treatment arm, as a blinded code. The key is revealed in stage six." }
+
+[[data.var]]
+name = "age"
+type = { tr = "yıl", en = "years" }
+text = { tr = "Randomizasyondaki yaş", en = "Age at randomisation" }
+
+[[data.var]]
+name = "sex"
+type = { tr = "F, M", en = "F, M" }
+text = { tr = "Cinsiyet: F kadın, M erkek", en = "Sex: F female, M male" }
+
+[[data.var]]
+name = "rand_day"
+type = { tr = "gün", en = "day" }
+text = { tr = "Randomizasyonun yapıldığı araştırma günü (ilk merkezin açıldığı gün 1'dir)", en = "Study day of randomisation (day 1 is the day the first centre opened)" }
+
+[[data.var]]
+name = "sbp_0, dbp_0"
+type = { tr = "mmHg", en = "mmHg" }
+text = { tr = "Başlangıç ziyaretindeki sistolik ve diyastolik kan basıncı", en = "Systolic and diastolic blood pressure at the baseline visit" }
+
+[[data.var]]
+name = "sbp_4"
+type = { tr = "mmHg", en = "mmHg" }
+text = { tr = "4. haftadaki sistolik kan basıncı", en = "Systolic blood pressure at week 4" }
+
+[[data.var]]
+name = "sbp_8, dbp_8"
+type = { tr = "mmHg", en = "mmHg" }
+text = { tr = "8. haftadaki sistolik ve diyastolik kan basıncı", en = "Systolic and diastolic blood pressure at week 8" }
+
+[[data.var]]
+name = "day_8"
+type = { tr = "gün", en = "day" }
+text = { tr = "8. hafta ziyaretinin yapıldığı araştırma günü", en = "Study day of the week 8 visit" }
+
+[[data.var]]
+name = "completed"
+type = { tr = "0, 1", en = "0, 1" }
+text = { tr = "Araştırmayı tamamladı mı: 1 evet, 0 hayır", en = "Completed the study: 1 yes, 0 no" }
+
+[[data.var]]
+name = "reason"
+type = { tr = "kod", en = "code" }
+text = { tr = "Ayrılma nedeni: rescue (kurtarma ölçütü), ae (advers olay), consent (olurun geri çekilmesi), lost (takipten çıkma)", en = "Reason for leaving: rescue (rescue criterion), ae (adverse event), consent (withdrawal of consent), lost (loss to follow-up)" }
+
+[[data.var]]
+name = "adherence"
+type = { tr = "%", en = "%" }
+text = { tr = "Tablet sayımına göre uyunç", en = "Adherence by tablet count" }
+
+[[data.var]]
+name = "ae_n"
+type = { tr = "sayı", en = "count" }
+text = { tr = "Bildirilen advers olay sayısı", en = "Number of adverse events reported" }
+
+[[data.var]]
+name = "dizzy"
+type = { tr = "0, 1", en = "0, 1" }
+text = { tr = "Baş dönmesi bildirildi mi", en = "Dizziness reported" }
+
+[[data.var]]
+name = "sae"
+type = { tr = "0, 1", en = "0, 1" }
+text = { tr = "Ciddi advers olay bildirildi mi", en = "Serious adverse event reported" }
+
+[[data.var]]
+name = "pp"
+type = { tr = "0, 1", en = "0, 1" }
+text = { tr = "Protokole uygun kümede mi (yalnızca kilitli dosyada)", en = "In the per-protocol set (locked file only)" }
+
+# ------------------------------------------------------------------ rotasyon için öğrenme hedefleri
+
+[objectives]
+title = { tr = "Rotasyon için öğrenme hedefleri", en = "Learning objectives for the rotation" }
+tag = { tr = "Öneri", en = "Proposal" }
+intro = { tr = "Dosya rotasyonun yerini tutmaz. Aşağıdaki hedefler, dosyayı tamamlayan öğrencinin gerçek bir merkezde, destekleyicide ya da etik kurul sekreterliğinde neyi gözlemlemeye hazır olduğunu gösterir. Liste bir öneridir; rotasyonun kapsamını programın öğretim üyeleri belirler.", en = "The dossier does not replace a rotation. The objectives below show what a student who has completed it is ready to observe at a real centre, at a sponsor or in an ethics committee office. The list is a proposal; the scope of the rotation is for the programme's faculty to decide." }
+
+[[objectives.group]]
+domain = 2
+items = { tr = ["Bir olur görüşmesini baştan sona izler ve formun hangi sürümünün kullanıldığını denetler.", "Bir etik kurul sekreterliğinde bir dosyanın geliş, inceleme ve karar adımlarını izler.", "Bir ciddi advers olay bildiriminin merkezden destekleyiciye nasıl ulaştığını izler."], en = ["Follows a consent discussion from start to finish and checks which version of the form is used.", "Follows a dossier through receipt, review and decision in an ethics committee office.", "Follows how a serious adverse event report travels from the centre to the sponsor."] }
+
+[[objectives.group]]
+domain = 4
+items = { tr = ["Bir izleme ziyaretine eşlik eder; kaynak belge doğrulamasının nasıl yapıldığını görür.", "Araştırma ürününün teslim alma, saklama, verme ve iade kayıtlarını inceler.", "Merkez dosyasında görev dağılımı çizelgesini, eğitim kayıtlarını ve onay yazılarını bulur."], en = ["Accompanies a monitoring visit and sees how source data verification is done.", "Examines the receipt, storage, dispensing and return records of the investigational product.", "Finds the delegation log, the training records and the approval letters in the site file."] }
+
+[[objectives.group]]
+domain = 5
+items = { tr = ["Bir merkezin fizibilite formunu ve gönüllü alım planını inceler; planlanan ve gerçekleşen alımı karşılaştırır.", "Bir araştırmanın bütçe kalemlerini ve sözleşme adımlarını sorumlu kişiden dinler."], en = ["Examines a centre's feasibility form and recruitment plan, and compares planned with actual recruitment.", "Hears from the person responsible about the budget lines and contract steps of a trial."] }
+
+[[objectives.group]]
+domain = 6
+items = { tr = ["Elektronik olgu rapor formunda bir ziyaretin girişini, bir sorgunun açılıp kapanmasını ve denetim izini görür.", "Veri tabanı kilidinden önce yapılan denetimleri sorumlu kişiden dinler."], en = ["Sees a visit being entered in an electronic case report form, a query being raised and closed, and the audit trail.", "Hears from the person responsible about the checks made before database lock."] }
+
+[[objectives.group]]
+domain = 1
+items = { tr = ["Yürüyen bir araştırmanın protokolünde birincil sonlanım noktasını, örneklem gerekçesini ve analiz kümelerini bulur."], en = ["Finds the primary endpoint, the sample size justification and the analysis sets in the protocol of a running trial."] }
+
+[[objectives.group]]
+domain = 8
+items = { tr = ["Merkez, destekleyici ve sözleşmeli araştırma kuruluşu arasındaki bir yazışma zincirini okur; kimin neyi ne zaman bildirdiğini çıkarır."], en = ["Reads a chain of correspondence between centre, sponsor and contract research organisation, and works out who reported what and when."] }
+
+# ------------------------------------------------------------------ sınırlar ve kaynaklar
+
+[limits]
+title = { tr = "Dosyanın sınırları", en = "Limits of the dossier" }
+items = { tr = ["Araştırma öğrenme için sadeleştirilmiştir. Gerçek bir Faz II araştırmada doz seçimi, farmakokinetik örnekleme, laboratuvar güvenlilik izlemi ve daha ayrıntılı bir analiz planı bulunur.", "Mevzuata ilişkin bilgiler [Etik kurul](page:ethics) sayfasındaki özetlere dayanır ve Aralık 2026'da yürürlükte olan metinlere göredir. Gerçek bir başvuruda yürürlükteki metne ve kurulun kendi formlarına bakılır.", "Veri bir modelden üretilmiştir; gerçek hasta verisinin dağınıklığını taşımaz. Sonuçlar Ürün K hakkında değil, yöntem hakkında konuşmak içindir.", "Dosya gerçek bir başvuru için şablon değildir."], en = ["The study is simplified for learning. A real Phase II trial would include dose selection, pharmacokinetic sampling, laboratory safety monitoring and a more detailed analysis plan.", "Statements about regulation rest on the summaries on the [Ethics committee](page:ethics) page and reflect the Turkish texts in force in December 2026. A real application follows the text in force and the committee's own forms.", "The data come from a model and lack the messiness of real patient data. The results are there to talk about methods, not about Product K.", "The dossier is not a template for a real application."] }
+
+[sources]
+title = { tr = "Dayandığı kaynaklar", en = "Sources" }
+intro = { tr = "Dosyanın yöntemi aşağıdaki metinlere dayanır. Araştırmanın kendisi kurgusaldır; kaynaklar gerçektir.", en = "The method of the dossier rests on the texts below. The study itself is fictional; the sources are real." }
+
+[[sources.link]]
+url = "https://doi.org/10.1186/s12909-024-05455-6"
+title = { tr = "Huang ve ark. BMC Medical Education 2024", en = "Huang et al. BMC Medical Education 2024" }
+text = { tr = "Klinik araştırma simülasyonuna katılan 78 tıp öğrencisinde, beş puanlık ölçekte kendi bildirdikleri bilgi puanı 1,60, uygulama puanı 1,82 arttı.", en = "In 78 medical students who took part in a clinical trial simulation, self-reported scores on a five-point scale rose by 1.60 for knowledge and 1.82 for practice." }
+
+[[sources.link]]
+url = "https://ich.org/guidelines/e6/"
+title = { tr = "ICH E6(R3) İyi Klinik Uygulamaları", en = "ICH E6(R3) Good Clinical Practice" }
+text = { tr = "Rollerin sorumlulukları, riske dayalı izleme ve temel kayıtlar.", en = "Responsibilities of the roles, risk-based monitoring and essential records." }
+
+[[sources.link]]
+url = "https://database.ich.org/sites/default/files/E9-R1_Step4_Guideline_2019_1203.pdf"
+title = { tr = "ICH E9(R1) Estimand ve duyarlılık analizi", en = "ICH E9(R1) Estimands and Sensitivity Analysis" }
+text = { tr = "Birincil estimand'ın beş ögesi ve araya giren olaylar için stratejiler.", en = "The five attributes of the primary estimand and the strategies for intercurrent events." }
+
+[[sources.link]]
+url = "https://doi.org/10.1136/bmj-2024-081477"
+title = { tr = "SPIRIT 2025", en = "SPIRIT 2025" }
+text = { tr = "Protokolde bulunması gereken 34 madde ve değerlendirme çizelgesi.", en = "The 34 items a protocol should address, and the schedule of assessments." }
+
+[[sources.link]]
+url = "https://doi.org/10.1136/bmj-2024-081123"
+title = { tr = "CONSORT 2025", en = "CONSORT 2025" }
+text = { tr = "Sonuç raporunda bulunması gereken 30 madde ve gönüllü akış şeması.", en = "The 30 items a trial report should include, and the participant flow diagram." }
+
+[[sources.link]]
+url = "https://www.resmigazete.gov.tr/eskiler/2023/05/20230527-5.htm"
+title = { tr = "Beşeri Tıbbi Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik", en = "Regulation on Clinical Trials of Medicinal Products for Human Use" }
+text = { tr = "Resmî Gazete: 27.05.2023, 32203. Başvuru yolu, süreler ve bildirimler.", en = "Official Gazette of Türkiye, 27 May 2023, no. 32203. Application route, time limits and notifications." }
+
+[[sources.link]]
+url = "https://www.wma.net/policies-post/wma-declaration-of-helsinki/"
+title = { tr = "Helsinki Bildirgesi (2024)", en = "Declaration of Helsinki (2024)" }
+text = { tr = "Plasebo kullanımı (madde 33), araştırma sonrası düzenlemeler (madde 34), kayıt (madde 35) ve sonuçların yayımlanması (madde 36).", en = "Use of placebo (paragraph 33), post-trial provisions (paragraph 34), registration (paragraph 35) and publication of results (paragraph 36)." }
+
+[[sources.link]]
+url = "https://doi.org/10.1016/S0140-6736%2821%2900590-0"
+title = { tr = "Blood Pressure Lowering Treatment Trialists' Collaboration. Lancet 2021", en = "Blood Pressure Lowering Treatment Trialists' Collaboration. Lancet 2021" }
+text = { tr = "Hedef farkın gerekçesi: 48 randomize araştırmanın bireysel verisinde sistolik kan basıncındaki 5 mmHg'lik düşüş, majör kalp damar olaylarında yaklaşık yüzde 10 azalmayla ilişkiliydi.", en = "The rationale for the target difference: in individual data from 48 randomised trials, a 5 mmHg reduction in systolic blood pressure was associated with about a 10% reduction in major cardiovascular events." }

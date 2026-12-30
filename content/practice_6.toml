@@ -1,0 +1,294 @@
+# Uygulama dosyası, 6. aşama: analiz ve rapor. Araştırma KURGUSALDIR.
+# Bu dosyada sonuç sayısı elle yazılmaz: {est}, {lo}, {hi}, {p} ve benzerleri site üretilirken
+# kilitli veri dosyasından hesaplanır (src/practicecalc.py). Tarama sayıları ([flow]) veri dosyasında
+# yoktur; burada tanımlanır ve toplamı randomize edilen gönüllü sayısını vermek zorundadır.
+
+n = 6
+id = "analiz-ve-rapor"
+id_en = "analysis-and-report"
+domains = [1, 8]
+level = 2
+short = { tr = "Analiz ve rapor", en = "Analysis and report" }
+title = { tr = "Analiz ve rapor", en = "Analysis and report" }
+lead = { tr = "Veri tabanı kilitlendi, körlük açıldı. İstatistikçi planlanan analizi yapar; ekip sonucun ne söylediğini ve ne söylemediğini tartışır.", en = "The database is locked and the blind is broken. The statistician runs the planned analysis, and the team discusses what the result says and what it does not." }
+story = { tr = [
+  "Kilit formu imzalandı ve anahtar açıldı: A kolu plasebo, B kolu Ürün K. Dördüncü aşamada yaptığınız tahmin doğru muydu?",
+  "İstatistikçi yeni bir analiz aramaz. İstatistiksel analiz planında yazılı olanı, yazıldığı gibi çalıştırır. Plandan ayrılan her adım raporda gerekçesiyle belirtilir.",
+  "Bu sayfadaki her sayı, site üretilirken kilitli veri dosyasından hesaplanır. Dosyayı indirip aynı analizi kendiniz yapabilir, sonucunuzu buradaki sonuçla karşılaştırabilirsiniz.",
+], en = [
+  "The lock form is signed and the key is revealed: arm A is placebo, arm B is Product K. Was the guess you made in stage four right?",
+  "The statistician does not go looking for a new analysis. They run what the statistical analysis plan says, as it says. Any step that departs from the plan is reported with its reason.",
+  "Every number on this page is computed from the locked data file when the site is built. You can download the file, run the same analysis yourself and compare your result with the one here.",
+] }
+output = { tr = ["Gönüllü akış şeması", "Başlangıç özellikleri ve sonuç çizelgeleri", "250 sözcüğü geçmeyen yapılandırılmış özet", "CONSORT 2025 denetim listesi: hangi madde raporun neresinde"], en = ["Participant flow diagram", "Tables of baseline characteristics and results", "A structured abstract of no more than 250 words", "CONSORT 2025 checklist: which item is where in the report"] }
+questions = { tr = [
+  "Sonuç hedeflenen 5 mmHg'ye ulaştı mı? İstatistiksel anlamlılık ile klinik önem arasındaki farkı bu sonuç üzerinden anlatın.",
+  "Birincil analiz hangi soruyu yanıtlıyor? Protokolde yazılı estimand'la aynı soru mu?",
+  "Plasebo kolundan kurtarma ölçütüyle ayrılan {rescue_p} gönüllü 8. haftada ölçülmüş olsaydı fark büyür müydü, küçülür müydü?",
+  "Eksik değerin yerine başlangıç değerini koymak hangi varsayımı yapar? Bu araştırmada akla yatkın mı?",
+  "Düzeltilmiş ve düzeltilmemiş farklar birbirine yakın. Hangi durumda ayrışırlardı?",
+  "Bu sonuçla Faz III'e geçer miydiniz? Faz III'ü tasarlarken bu araştırmadan hangi üç sayıyı alırdınız?",
+  "Fark anlamlı çıkmasaydı sonuç yine yayımlanmalı mıydı? Helsinki Bildirgesi'nin 36. maddesi ne diyor?",
+], en = [
+  "Did the result reach the target of 5 mmHg? Use it to explain the difference between statistical significance and clinical importance.",
+  "Which question does the primary analysis answer? Is it the question of the estimand written in the protocol?",
+  "If the {rescue_p} participants who left the placebo arm under the rescue criterion had been measured at week 8, would the difference have been larger or smaller?",
+  "What does replacing a missing value with the baseline value assume? Is that plausible in this study?",
+  "The adjusted and unadjusted differences are close. When would they diverge?",
+  "Would you move to Phase III on this result? Which three numbers from this study would you take into the design of Phase III?",
+  "Had the difference not been significant, should the result still have been published? What does paragraph 36 of the Declaration of Helsinki say?",
+] }
+related = { tr = [
+  "[Raporlama kılavuzu bulucu](page:reporting)",
+  "[Araştırmacı rehberi: Analiz](page:guide#analiz)",
+  "[Araştırmacı rehberi: Rapor ve yayın](page:guide#yayin)",
+  "[Yöntem notu: Estimand](page:note-estimand)",
+  "Sözlük: [tedavi amacına göre analiz](term:tedavi-amacina-gore-analiz), [kayıp veri](term:kayip-veri), [güven aralığı](term:guven-araligi), [klinik olarak önemli en küçük fark](term:klinik-olarak-onemli-en-kucuk-fark), [CONSORT](term:consort)",
+], en = [
+  "[Reporting guideline finder](page:reporting)",
+  "[Researcher's guide: Analysis](page:guide#analysis)",
+  "[Researcher's guide: Reporting and publication](page:guide#publication)",
+  "[Method note: Estimands](page:note-estimand)",
+  "Glossary: [intention-to-treat analysis](term:tedavi-amacina-gore-analiz), [missing data](term:kayip-veri), [confidence interval](term:guven-araligi), [minimal clinically important difference](term:klinik-olarak-onemli-en-kucuk-fark), [CONSORT](term:consort)",
+] }
+
+[[task]]
+role = "sponsor"
+text = { tr = "Kayıt sistemi ve Kurum için bir sayfalık sonuç özetini yazar.", en = "Writes the one-page summary of results for the registry and the Agency." }
+
+[[task]]
+role = "investigator"
+text = { tr = "Klinik yorumu yazar: bu fark bir hasta için ne anlama gelir, güvenlilik bulguları nasıl okunmalı.", en = "Writes the clinical interpretation: what this difference means for a patient and how the safety findings should be read." }
+
+[[task]]
+role = "coordinator"
+text = { tr = "Gönüllülere gidecek teşekkür ve sonuç mektubunu yalın bir dille, yarım sayfada yazar.", en = "Writes the half-page letter of thanks and results for participants, in plain language." }
+
+[[task]]
+role = "monitor"
+text = { tr = "Kapanış ziyaretinin denetim listesini hazırlar: ürünün iadesi, merkez dosyası, arşiv.", en = "Prepares the checklist for the close-out visit: return of product, site file, archive." }
+
+[[task]]
+role = "ethics"
+text = { tr = "Gönüllü mektubunu ve sonuç özetini okur: anlaşılır mı, sonucu olduğundan büyük gösteriyor mu.", en = "Reads the participant letter and the results summary: are they clear, and do they overstate the result?" }
+
+[[task]]
+role = "data"
+text = { tr = "Akış şemasındaki her sayıyı kilitli dosyadan yeniden üretir.", en = "Reproduces every number in the flow diagram from the locked file." }
+
+[[task]]
+role = "statistician"
+text = { tr = "Birincil analizi kilitli dosyayla yineler ve sonucunu bu sayfadaki sonuçla karşılaştırır.", en = "Repeats the primary analysis on the locked file and compares the result with the one on this page." }
+
+# Tarama dönemi sayıları (veri dosyasında yoktur). screened - (not_eligible + declined + other) = randomize edilen.
+[flow]
+screened = 212
+not_eligible = 49
+declined = 15
+other = 4
+
+# ------------------------------------------------------------------ belgeler
+
+[[doc]]
+id = "key"
+kind = "kv"
+title = { tr = "Körlüğün açılması", en = "Breaking the blind" }
+intro = { tr = "Randomizasyon anahtarı, veri tabanı kilitlendikten ve analiz planı imzalandıktan sonra istatistikçiye verildi.", en = "The randomisation key was released to the statistician after the database was locked and the analysis plan signed." }
+rows = [
+  { k = { tr = "A kolu", en = "Arm A" }, v = { tr = "Plasebo", en = "Placebo" } },
+  { k = { tr = "B kolu", en = "Arm B" }, v = { tr = "Ürün K", en = "Product K" } },
+]
+
+[[doc]]
+id = "flow"
+kind = "figure"
+figure = "flow"
+title = { tr = "Gönüllü akışı", en = "Participant flow" }
+intro = { tr = "CONSORT, her randomize araştırma raporunda bir akış şeması ister: kaç kişi değerlendirildi, kaçı randomize edildi, kaçı ayrıldı ve kaçı analize girdi.", en = "CONSORT asks every report of a randomised trial for a flow diagram: how many people were assessed, how many randomised, how many left and how many were analysed." }
+label = { tr = "Şekil 3", en = "Figure 3" }
+caption = { tr = "KURGU-1 araştırmasında gönüllü akışı. Tarama sayıları kurgunun parçasıdır; diğer sayılar kilitli veri dosyasından hesaplanmıştır.", en = "Participant flow in the KURGU-1 trial. The screening numbers are part of the fiction; the others are computed from the locked data file." }
+aria = { tr = "Akış şeması: {screened} kişi değerlendirildi, {excluded} kişi dışlandı, {n} gönüllü randomize edildi. Ürün K kolunda {n_a} gönüllüden {done_a}, plasebo kolunda {n_p} gönüllüden {done_p} tanesi birincil analize girdi.", en = "Flow diagram: {screened} people were assessed, {excluded} were excluded and {n} participants were randomised. {done_a} of {n_a} participants in the Product K arm and {done_p} of {n_p} in the placebo arm entered the primary analysis." }
+assessed = { tr = "Uygunluk açısından değerlendirilen", en = "Assessed for eligibility" }
+excluded = { tr = "Dışlanan", en = "Excluded" }
+not_eligible = { tr = "Ölçütleri karşılamayan", en = "Not meeting the criteria" }
+declined = { tr = "Katılmak istemeyen", en = "Declined to take part" }
+other = { tr = "Diğer nedenler", en = "Other reasons" }
+randomised = { tr = "Randomize edilen", en = "Randomised" }
+allocated = { tr = "{arm} koluna ayrılan", en = "Allocated to {arm}" }
+left = { tr = "Araştırmadan ayrılan", en = "Left the study" }
+rescue = { tr = "Kurtarma ölçütü", en = "Rescue criterion" }
+ae = { tr = "Advers olay", en = "Adverse event" }
+consent = { tr = "Olurun geri çekilmesi", en = "Withdrew consent" }
+lost = { tr = "Takipten çıkma", en = "Lost to follow-up" }
+analysed = { tr = "Birincil analize giren", en = "Included in the primary analysis" }
+
+[[doc]]
+id = "baseline"
+kind = "data"
+table = "baseline"
+title = { tr = "Başlangıç özellikleri", en = "Baseline characteristics" }
+heads = { tr = ["Özellik", "Plasebo", "Ürün K"], en = ["Characteristic", "Placebo", "Product K"] }
+note = { tr = "Başlangıç özellikleri için p değeri verilmez. Gruplar randomizasyonla oluşmuştur; aralarındaki farklar tanım gereği şansa bağlıdır.", en = "No p values are given for baseline characteristics. The groups were formed by randomisation, so any differences between them are due to chance by definition." }
+
+[doc.rows]
+n = { tr = "Randomize edilen", en = "Randomised" }
+age = { tr = "Yaş (yıl), ortalama (SS)", en = "Age (years), mean (SD)" }
+female = { tr = "Kadın, sayı (%)", en = "Women, number (%)" }
+sbp = { tr = "Sistolik kan basıncı (mmHg), ortalama (SS)", en = "Systolic blood pressure (mmHg), mean (SD)" }
+dbp = { tr = "Diyastolik kan basıncı (mmHg), ortalama (SS)", en = "Diastolic blood pressure (mmHg), mean (SD)" }
+centre = { tr = "Merkez {c}, sayı", en = "Centre {c}, number" }
+
+[[doc]]
+id = "primary"
+kind = "data"
+table = "primary"
+title = { tr = "Birincil sonuç", en = "The primary result" }
+intro = { tr = "Birincil analiz, 8. hafta ölçümü olan {n_primary} gönüllüyle yapıldı: kol, başlangıç sistolik kan basıncı ve merkezi içeren kovaryans analizi.", en = "The primary analysis included the {n_primary} participants with a week 8 measurement: an analysis of covariance with arm, baseline systolic blood pressure and centre." }
+heads = { tr = ["Kol", "Analize giren", "Başlangıç (mmHg)", "8. hafta (mmHg)", "Değişim (mmHg)"], en = ["Arm", "Analysed", "Baseline (mmHg)", "Week 8 (mmHg)", "Change (mmHg)"] }
+result = { tr = "**Düzeltilmiş fark (Ürün K eksi plasebo): {est} mmHg** (%95 güven aralığı {lo} ile {hi}; p = {p}).", en = "**Adjusted difference (Product K minus placebo): {est} mmHg** (95% confidence interval {lo} to {hi}; p = {p})." }
+note = { tr = "Başlangıç, 8. hafta ve değişim sütunları ortalama (SS) verir ve analize giren gönüllülere aittir.", en = "The baseline, week 8 and change columns give mean (SD) for the participants analysed." }
+
+[[doc]]
+id = "change"
+kind = "figure"
+figure = "change"
+title = { tr = "Değişimin dağılımı", en = "Distribution of the change" }
+label = { tr = "Şekil 4", en = "Figure 4" }
+caption = { tr = "Sistolik kan basıncının başlangıçtan 8. haftaya değişimi. Her nokta bir gönüllüdür; kalın çizgi kolun ortalamasını, çubuk ortalamanın %95 güven aralığını gösterir.", en = "Change in systolic blood pressure from baseline to week 8. Each dot is one participant; the thick line marks the arm mean and the bar its 95% confidence interval." }
+aria = { tr = "Nokta grafiği: 8. haftadaki ortalama değişim plasebo kolunda {chg_p} mmHg ({done_p} gönüllü), Ürün K kolunda {chg_a} mmHg ({done_a} gönüllü).", en = "Dot plot: mean change at week 8 is {chg_p} mmHg in the placebo arm ({done_p} participants) and {chg_a} mmHg in the Product K arm ({done_a} participants)." }
+axis = { tr = "Sistolik kan basıncındaki değişim (mmHg)", en = "Change in systolic blood pressure (mmHg)" }
+mean = { tr = "ortalama", en = "mean" }
+
+[[doc]]
+id = "sensitivity"
+kind = "figure"
+figure = "forest"
+title = { tr = "Duyarlılık analizleri", en = "Sensitivity analyses" }
+intro = { tr = "Tek bir analiz bir varsayımlar kümesidir. Duyarlılık analizleri, varsayım değiştiğinde sonucun ne kadar oynadığını gösterir.", en = "A single analysis is a set of assumptions. Sensitivity analyses show how far the result moves when an assumption changes." }
+label = { tr = "Şekil 5", en = "Figure 5" }
+caption = { tr = "Ürün K ile plasebo arasındaki sistolik kan basıncı farkı, dört analizde. Kare kestirimi, çizgi %95 güven aralığını gösterir. Kesikli çizgi hedeflenen 5 mmHg'lik farktır.", en = "Difference in systolic blood pressure between Product K and placebo in four analyses. The square is the estimate and the line its 95% confidence interval. The dashed line marks the target difference of 5 mmHg." }
+aria = { tr = "Orman grafiği: birincil analiz {est} mmHg; eksik değer yerine başlangıç değeri {bocf_est} mmHg; protokole uygun küme {pp_est} mmHg; düzeltilmemiş karşılaştırma {raw_est} mmHg.", en = "Forest plot: primary analysis {est} mmHg; baseline value carried forward {bocf_est} mmHg; per-protocol set {pp_est} mmHg; unadjusted comparison {raw_est} mmHg." }
+heads = { tr = ["Analiz", "Gönüllü", "Fark, mmHg (%95 GA)", "p"], en = ["Analysis", "Participants", "Difference, mmHg (95% CI)", "p"] }
+axis = { tr = "Fark (mmHg)", en = "Difference (mmHg)" }
+favours = { tr = "Ürün K lehine", en = "Favours Product K" }
+target = { tr = "Hedef", en = "Target" }
+zero = { tr = "Fark yok", en = "No difference" }
+
+[doc.rows]
+primary = { tr = "Birincil analiz: gözlenen veri, kovaryans analizi", en = "Primary analysis: observed data, analysis of covariance" }
+bocf = { tr = "Eksik 8. hafta değeri yerine başlangıç değeri", en = "Baseline value in place of a missing week 8 value" }
+pp = { tr = "Protokole uygun küme", en = "Per-protocol set" }
+raw = { tr = "Düzeltilmemiş karşılaştırma (t testi)", en = "Unadjusted comparison (t test)" }
+
+[[doc]]
+id = "secondary"
+kind = "data"
+table = "secondary"
+title = { tr = "İkincil sonlanım noktaları", en = "Secondary endpoints" }
+intro = { tr = "İkincil sonlanım noktaları için çoklu karşılaştırma düzeltmesi yapılmamıştır; sonuçlar destekleyici olarak okunur.", en = "No adjustment for multiple comparisons was made for the secondary endpoints; the results are read as supportive." }
+heads = { tr = ["Sonlanım noktası", "Plasebo", "Ürün K", "Fark (%95 GA)"], en = ["Endpoint", "Placebo", "Product K", "Difference (95% CI)"] }
+
+[doc.rows]
+dbp = { tr = "Diyastolik kan basıncının 8. haftaya değişimi (mmHg), ortalama", en = "Change in diastolic blood pressure to week 8 (mmHg), mean" }
+week4 = { tr = "Sistolik kan basıncının 4. haftaya değişimi (mmHg), ortalama", en = "Change in systolic blood pressure to week 4 (mmHg), mean" }
+responder = { tr = "8. haftada sistolik kan basıncı 140 mmHg'nin altında, sayı (%)", en = "Systolic blood pressure below 140 mmHg at week 8, number (%)" }
+points = { tr = "yüzde puanı", en = "percentage points" }
+
+[[doc]]
+id = "safety"
+kind = "data"
+table = "safety"
+title = { tr = "Güvenlilik", en = "Safety" }
+heads = { tr = ["Gösterge", "Plasebo", "Ürün K"], en = ["Measure", "Placebo", "Product K"] }
+
+[doc.rows]
+n = { tr = "Güvenlilik kümesi", en = "Safety set" }
+ae_any = { tr = "En az bir advers olay bildiren", en = "Reporting at least one adverse event" }
+ae_events = { tr = "Advers olay sayısı", en = "Number of adverse events" }
+dizzy = { tr = "Baş dönmesi bildiren", en = "Reporting dizziness" }
+sae = { tr = "Ciddi advers olay bildiren", en = "Reporting a serious adverse event" }
+ae_left = { tr = "Advers olay nedeniyle ayrılan", en = "Left because of an adverse event" }
+rescue = { tr = "Kurtarma ölçütüyle ayrılan", en = "Left under the rescue criterion" }
+
+[[doc]]
+id = "replicate"
+kind = "code"
+title = { tr = "Analizi kendiniz yapın", en = "Run the analysis yourself" }
+intro = { tr = "Kilitli dosyayı indirin. Aşağıdaki R kodu birincil analizi yineler; `armB` satırındaki katsayı düzeltilmiş farktır.", en = "Download the locked file. The R code below repeats the primary analysis; the coefficient in the `armB` row is the adjusted difference." }
+download = true
+code = '''
+d <- read.csv("kurgu-1-kilitli.csv")
+d$change <- d$sbp_8 - d$sbp_0
+fit <- lm(change ~ arm + sbp_0 + factor(centre), data = d)
+summary(fit)
+confint(fit)
+'''
+note = { tr = "jamovi kullanıyorsanız önce sbp_8 ile sbp_0 arasındaki farkı yeni bir değişken olarak hesaplayın. Doğrusal regresyonda bağımlı değişken bu fark, ortak değişken sbp_0, etkenler arm ve centre olur. Bağımlı değişken olarak değişimi ya da 8. hafta değerini almak, başlangıç değeri modelde olduğu sürece aynı farkı verir.", en = "In jamovi, first compute the difference between sbp_8 and sbp_0 as a new variable. In linear regression the dependent variable is that difference, the covariate is sbp_0 and the factors are arm and centre. Taking the change or the week 8 value as the dependent variable gives the same difference, as long as the baseline value is in the model." }
+
+[[doc]]
+id = "interpretation"
+kind = "list"
+title = { tr = "Sonuç ne söylüyor, ne söylemiyor", en = "What the result says, and what it does not" }
+items = { tr = [
+  "**Etki var.** Ürün K kolunda sistolik kan basıncı 8 haftada plaseboya göre {est_abs} mmHg daha fazla düştü. Güven aralığı sıfırı içermiyor.",
+  "**Hedefe ulaştığı söylenemez.** Kestirim, hedeflenen 5 mmHg'nin altında. Güven aralığı 5 mmHg'yi de, {hi_abs} mmHg kadar küçük bir etkiyi de içeriyor. Anlamlı çıkmak, hedefe ulaşmak demek değildir.",
+  "**Analiz, protokoldeki soruyu yanıtlamıyor.** Protokol tedavi politikası stratejisini seçmişti: ürünü bırakanlar da 8. haftada ölçülecekti. Ölçülmediler. Birincil analiz, 8. haftaya kadar gelen gönüllülerdeki etkiyi kestiriyor.",
+  "**Eksik veri rastgele değil.** Plasebo kolundan kurtarma ölçütüyle ayrılan {rescue_p} gönüllü, kan basıncı en çok yükselenlerdi. Analizde olmamaları plasebo kolunu olduğundan iyi gösterir ve farkı küçültür. Bu gönüllülerin de ölçüldüğü 4. haftada fark {w4_est} mmHg idi.",
+  "**Başlangıç değerini taşımak ihtiyatlı bir seçim değil, bir varsayımdır.** Ayrılan herkesin 8. haftada başlangıç değerinde olacağını söyler. Kurtarma ölçütüyle ayrılanların kan basıncı başlangıçtan yüksekti.",
+  "**Varsayımlar ne kadar tuttu.** Standart sapma 10 mmHg varsayılmıştı; modelin artık standart sapması {sigma} mmHg çıktı. Kayıp yüzde 10 varsayılmıştı; {n} gönüllüden {left} tanesi ayrıldı (%{left_pct}).",
+  "**Güvenlilik bilgisi sınırlı.** Baş dönmesi Ürün K kolunda {dizzy_a}, plasebo kolunda {dizzy_p} gönüllüde bildirildi; bir gönüllü bayıldı. {n} gönüllülü, sekiz haftalık bir araştırma seyrek olayları göremez.",
+  "**Körlük zedelenmiş olabilir.** Baş dönmesi yaşayan gönüllü ve hekimi kolu tahmin etmiş olabilir. Ölçümü otomatik cihazın yapması bu etkiyi azaltır, ama ortadan kaldırmaz.",
+], en = [
+  "**There is an effect.** Over 8 weeks systolic blood pressure fell by {est_abs} mmHg more in the Product K arm than with placebo. The confidence interval excludes zero.",
+  "**It cannot be said to have reached the target.** The estimate is below the target of 5 mmHg. The confidence interval includes 5 mmHg, and also an effect as small as {hi_abs} mmHg. Being significant is not the same as reaching the target.",
+  "**The analysis does not answer the protocol's question.** The protocol chose the treatment policy strategy: those who stopped the product were also to be measured at week 8. They were not. The primary analysis estimates the effect in participants who made it to week 8.",
+  "**The missing data are not random.** The {rescue_p} participants who left the placebo arm under the rescue criterion were those whose blood pressure rose most. Their absence makes the placebo arm look better than it was and shrinks the difference. At week 4, when these participants were still being measured, the difference was {w4_est} mmHg.",
+  "**Carrying the baseline value forward is not a cautious choice but an assumption.** It says that everyone who left would have been at their baseline value at week 8. Those who left under the rescue criterion had blood pressure above baseline.",
+  "**How well the assumptions held.** A standard deviation of 10 mmHg was assumed; the residual standard deviation of the model came out at {sigma} mmHg. A loss of 10% was assumed; {left} of {n} participants left ({left_pct}%).",
+  "**Safety information is limited.** Dizziness was reported by {dizzy_a} participants in the Product K arm and {dizzy_p} in the placebo arm; one participant fainted. An eight-week study of {n} participants cannot see rare events.",
+  "**The blind may have been compromised.** A participant with dizziness, and their doctor, may have guessed the arm. Measurement by an automatic device reduces that influence but does not remove it.",
+] }
+
+[[doc]]
+id = "abstract"
+kind = "text"
+title = { tr = "Alıştırma: yapılandırılmış özet", en = "Exercise: a structured abstract" }
+intro = { tr = "Raporun özetini 250 sözcüğü geçmeden yazın: amaç, yöntem, bulgular, sonuç. Sonra aşağıdaki örnekle karşılaştırın. Örnek tek doğru yanıt değildir.", en = "Write the abstract of the report in no more than 250 words: objective, methods, results, conclusion. Then compare it with the example below. The example is not the only right answer." }
+fold_title = { tr = "Örnek özeti göster", en = "Show the example abstract" }
+
+[doc.fold]
+tr = [
+  "**Amaç.** Tedavi almayan ve sistolik kan basıncı 140-159 mmHg olan erişkinlerde Ürün K'nin kan basıncına etkisini plaseboyla karşılaştırmak.",
+  "**Yöntem.** Üç merkezli, randomize, çift kör, plasebo kontrollü, paralel gruplu kurgusal bir Faz II araştırma. Gönüllüler merkeze göre tabakalı bloklarla 1:1 oranında Ürün K ya da plaseboya ayrıldı ve 8 hafta izlendi. Birincil sonlanım noktası, ofis sistolik kan basıncının başlangıçtan 8. haftaya değişimiydi. Kollar; kol, başlangıç değeri ve merkezi içeren kovaryans analiziyle karşılaştırıldı.",
+  "**Bulgular.** {n} gönüllü randomize edildi (her kolda {n_a}). 8. hafta ölçümü olan {n_primary} gönüllü ({done_a} Ürün K, {done_p} plasebo) birincil analize girdi. Ortalama değişim Ürün K kolunda {chg_a}, plasebo kolunda {chg_p} mmHg idi; düzeltilmiş fark {est} mmHg (%95 güven aralığı {lo} ile {hi}; p = {p}). Baş dönmesi Ürün K kolunda {dizzy_a}, plasebo kolunda {dizzy_p} gönüllüde bildirildi. Her kolda bir ciddi advers olay görüldü.",
+  "**Sonuç.** Ürün K, 8 haftada sistolik kan basıncını plaseboya göre daha fazla düşürdü. Kestirim, 8. haftada ölçülen gönüllülere dayanır; plasebo kolundan kurtarma ölçütüyle ayrılan {rescue_p} gönüllü analizde yer almadı.",
+  "**Kayıt.** Kurgusal araştırma; kayıtlı değildir.",
+]
+en = [
+  "**Objective.** To compare the effect of Product K on blood pressure with that of placebo in untreated adults with a systolic blood pressure of 140-159 mmHg.",
+  "**Methods.** A fictional randomised, double-blind, placebo-controlled, parallel-group Phase II trial at three centres. Participants were allocated 1:1 to Product K or placebo in blocks stratified by centre and followed for 8 weeks. The primary endpoint was the change in office systolic blood pressure from baseline to week 8. The arms were compared by analysis of covariance with arm, baseline value and centre.",
+  "**Results.** {n} participants were randomised ({n_a} per arm). The {n_primary} participants with a week 8 measurement ({done_a} Product K, {done_p} placebo) entered the primary analysis. Mean change was {chg_a} mmHg with Product K and {chg_p} mmHg with placebo; the adjusted difference was {est} mmHg (95% confidence interval {lo} to {hi}; p = {p}). Dizziness was reported by {dizzy_a} participants on Product K and {dizzy_p} on placebo. One serious adverse event occurred in each arm.",
+  "**Conclusion.** Product K lowered systolic blood pressure over 8 weeks more than placebo did. The estimate rests on participants measured at week 8; the {rescue_p} participants who left the placebo arm under the rescue criterion were not in the analysis.",
+  "**Registration.** A fictional study; not registered.",
+]
+
+[[doc]]
+id = "closeout"
+kind = "list"
+title = { tr = "Kapanış", en = "Close-out" }
+intro = { tr = "Araştırma, son ziyaretle değil, sonuçları bildirildiğinde ve kayıtları arşivlendiğinde tamamlanır.", en = "A trial is complete not at the last visit but when its results are reported and its records archived." }
+items = { tr = [
+  "Araştırmanın tamamlandığı 15 gün içinde bildirilir.",
+  "Sonuçların özeti, son merkez kapandıktan sonra bir yıl içinde sunulur.",
+  "Rapor [CONSORT 2025](term:consort) denetim listesine göre yazılır. Hangi kılavuzun uyduğunu [raporlama kılavuzu bulucu](page:reporting) gösterir.",
+  "Sonuç olumsuz da olsa yayımlanır ve kayıt sistemindeki kayıt güncellenir.",
+  "Gönüllülere sonuç, anlayacakları bir dille bildirilir.",
+  "Araştırma kayıtları en az 14 yıl saklanır.",
+], en = [
+  "Completion of the trial is notified within 15 days.",
+  "The summary of results is submitted within one year after the last centre closes.",
+  "The report is written against the [CONSORT 2025](term:consort) checklist. The [reporting guideline finder](page:reporting) shows which guideline applies.",
+  "The result is published even if it is negative, and the registry entry is updated.",
+  "Participants are told the result in language they can understand.",
+  "Trial records are kept for at least 14 years.",
+] }

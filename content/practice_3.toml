@@ -1,0 +1,257 @@
+# Uygulama dosyası, 3. aşama: etik kurul ve izinler. Araştırma KURGUSALDIR.
+# Mevzuata ilişkin cümleler content/ethics.toml içindeki doğrulanmış özetlerle aynı olmalıdır.
+
+n = 3
+id = "etik-kurul-ve-izinler"
+id_en = "ethics-committee-and-approvals"
+domains = [2, 3]
+level = 2
+short = { tr = "Etik kurul ve izinler", en = "Ethics committee and approvals" }
+title = { tr = "Etik kurul ve izinler", en = "Ethics committee and approvals" }
+lead = { tr = "Destekleyici başvuru dosyasını hazırlar. Etik kurul dosyayı görüşür, yedi soru sorar ve yanıtlar geldikten sonra kararını verir.", en = "The sponsor compiles the application dossier. The ethics committee discusses it, asks seven questions and gives its decision once the answers are in." }
+story = { tr = [
+  "Protokol hazır. Araştırma bir ilaç klinik araştırması olduğu için iki kapıdan geçmesi gerekir: klinik araştırmalar etik kurulunun onayı ve Türkiye İlaç ve Tıbbi Cihaz Kurumu'nun (TİTCK) izni. Destekleyici iki başvuruyu eş zamanlı yapar.",
+  "Bu oturumda sınıf ikiye ayrılır. Bir yarısı destekleyici ekibidir ve dosyayı savunur. Diğer yarısı etik kuruldur; dosyayı gönüllünün gözünden okur, sorularını yazar ve kararını gerekçelendirir.",
+  "Kurulun soruları önceden bilinebilir. İyi hazırlanmış bir dosya, bu soruları kurul sormadan yanıtlar.",
+], en = [
+  "The protocol is ready. Because this is a clinical trial of a medicine it has to pass through two doors: approval by a clinical research ethics committee and authorisation by TİTCK, the Turkish Medicines and Medical Devices Agency. The sponsor files both applications at the same time.",
+  "In this session the class splits in two. One half is the sponsor's team and defends the dossier. The other half is the ethics committee: it reads the dossier through the participant's eyes, writes its questions and gives reasons for its decision.",
+  "The committee's questions can be known in advance. A well-prepared dossier answers them before the committee asks.",
+] }
+output = { tr = ["Başvuru dosyasının içindekiler sayfası ve belge sürümleri", "Düzeltilmiş olur formu, sürüm 1.1", "Etik kurulun gerekçeli karar yazısı"], en = ["Contents page of the application dossier, with document versions", "Revised consent form, version 1.1", "The ethics committee's reasoned decision letter"] }
+questions = { tr = [
+  "Kurul üyesi olsaydınız plasebo kolunu onaylar mıydınız? Hangi koşulu eklerdiniz?",
+  "Gönüllünün formu anladığını nasıl bilirsiniz? İmza anlamanın kanıtı mıdır?",
+  "Yol masrafının karşılanması ile katılmaya özendiren ödeme arasındaki sınır nerededir?",
+  "Bu araştırmada savunmasız sayılabilecek gönüllüler var mı? Örneğin sorumlu araştırmacının kendi hastaları.",
+  "Araştırma bittiğinde Ürün K alan ve yarar gören bir gönüllüye karşı sorumluluk nedir? Helsinki Bildirgesi'nin 34. maddesi ne ister?",
+  "Bir merkez, onay yazısı gelmeden gönüllü taramaya başlarsa ne olur?",
+], en = [
+  "As a committee member, would you approve the placebo arm? Which condition would you add?",
+  "How do you know that a participant has understood the form? Is a signature evidence of understanding?",
+  "Where is the line between reimbursing travel costs and a payment that induces people to take part?",
+  "Could any participants in this study be considered vulnerable? The principal investigator's own patients, for example.",
+  "When the study ends, what is owed to a participant who received Product K and benefited? What does paragraph 34 of the Declaration of Helsinki ask for?",
+  "What happens if a centre starts screening participants before the approval letter arrives?",
+] }
+related = { tr = [
+  "[Etik kurul: süreç adım adım](page:ethics)",
+  "[Başvuru yolu bulucu](page:route)",
+  "[Başvuru denetim listesi](page:checklist)",
+  "[Araştırmacı rehberi: Etik kurul](page:guide#etik-kurul)",
+  "[Araştırmacı rehberi: Kayıt](page:guide#kayit)",
+  "Sözlük: [bilgilendirilmiş gönüllü oluru](term:bilgilendirilmis-gonullu-oluru), [savunmasız gruplar](term:savunmasiz-gruplar), [Helsinki Bildirgesi](term:helsinki-bildirgesi), [araştırma broşürü](term:arastirma-brosuru)",
+], en = [
+  "[Ethics committee: the process step by step](page:ethics)",
+  "[Application route finder](page:route)",
+  "[Application checklist](page:checklist)",
+  "[Researcher's guide: Ethics committee](page:guide#ethics-committee)",
+  "[Researcher's guide: Registration](page:guide#registration)",
+  "Glossary: [informed consent](term:bilgilendirilmis-gonullu-oluru), [vulnerable groups](term:savunmasiz-gruplar), [Declaration of Helsinki](term:helsinki-bildirgesi), [investigator's brochure](term:arastirma-brosuru)",
+] }
+
+[[task]]
+role = "sponsor"
+text = { tr = "Başvuru dosyasının içindekiler sayfasını ve ön yazısını hazırlar; kurulun her sorusuna ayrı ayrı yanıt yazar.", en = "Prepares the contents page and cover letter of the dossier, and answers each of the committee's questions separately." }
+
+[[task]]
+role = "investigator"
+text = { tr = "Araştırmayı kurula beş dakikada anlatır: soru, gönüllüler, riskler ve riskleri azaltan önlemler.", en = "Presents the study to the committee in five minutes: the question, the participants, the risks and the measures that reduce them." }
+
+[[task]]
+role = "coordinator"
+text = { tr = "Merkezde olur sürecinin akışını yazar: görüşmeyi kim yapar, nerede, ne kadar sürer, gönüllüye düşünmesi için ne kadar zaman verilir.", en = "Writes out the consent process at the centre: who holds the discussion, where, how long it takes and how much time the participant gets to think." }
+
+[[task]]
+role = "monitor"
+text = { tr = "Dosyadaki belgelerin sürüm ve tarihlerini karşılaştırır; protokol ile olur formu arasındaki tutarsızlıkları listeler.", en = "Compares versions and dates across the dossier and lists the inconsistencies between the protocol and the consent form." }
+
+[[task]]
+role = "ethics"
+text = { tr = "Olur formu taslağındaki sorunları bulur, kurulun sorularını yazar ve karar yazısını gerekçesiyle kaleme alır.", en = "Finds the problems in the draft consent form, writes the committee's questions and drafts the decision letter with its reasons." }
+
+[[task]]
+role = "data"
+text = { tr = "Olur formunun kişisel veriler bölümünü yazar: hangi veri toplanır, kim erişir, ne kadar saklanır, gönüllü ayrılırsa verisine ne olur.", en = "Writes the personal data section of the consent form: which data are collected, who has access, how long they are kept and what happens to them if a participant leaves." }
+
+[[task]]
+role = "statistician"
+text = { tr = "Kurulun örneklem büyüklüğü sorusunu, istatistik bilmeyen bir üyenin anlayacağı dille yanıtlar.", en = "Answers the committee's question about sample size in language a member with no statistical training can follow." }
+
+# ------------------------------------------------------------------ belgeler
+
+[[doc]]
+id = "route"
+kind = "kv"
+title = { tr = "Başvuru yolu", en = "Application route" }
+intro = { tr = "Hangi kurula başvurulacağını araştırmanın türü belirler. Aynı sonuca sitedeki [başvuru yolu bulucu](page:route) ile kendiniz de ulaşabilirsiniz.", en = "The type of study decides which committee to apply to. You can reach the same result yourself with the site's [application route finder](page:route)." }
+rows = [
+  { k = { tr = "Araştırmanın türü", en = "Type of study" }, v = { tr = "İlaç klinik araştırması, Faz II", en = "Clinical trial of a medicine, Phase II" } },
+  { k = { tr = "Etik değerlendirme", en = "Ethics review" }, v = { tr = "Klinik araştırmalar etik kurulu", en = "Clinical research ethics committee" } },
+  { k = { tr = "İzin", en = "Authorisation" }, v = { tr = "Türkiye İlaç ve Tıbbi Cihaz Kurumu (TİTCK)", en = "TİTCK, the Turkish Medicines and Medical Devices Agency" } },
+  { k = { tr = "Başvuruyu yapan", en = "Applicant" }, v = { tr = "Destekleyici", en = "The sponsor" } },
+  { k = { tr = "Sıra", en = "Order" }, v = { tr = "Etik kurula ve Kuruma başvuru eş zamanlı yapılabilir. Araştırma, etik kurul onayı ve Kurum izni alındıktan sonra başlatılabilir.", en = "The applications to the ethics committee and to the Agency can be made at the same time. The trial may start once both the ethics approval and the Agency's authorisation have been obtained." } },
+  { k = { tr = "Dayanak", en = "Basis" }, v = { tr = "Beşeri Tıbbi Ürünlerin Klinik Araştırmaları Hakkında Yönetmelik (Resmî Gazete: 27.05.2023, 32203)", en = "Regulation on Clinical Trials of Medicinal Products for Human Use (Official Gazette of Türkiye, 27 May 2023, no. 32203)" } },
+]
+
+[[doc]]
+id = "dossier"
+kind = "table"
+title = { tr = "Başvuru dosyası", en = "The application dossier" }
+intro = { tr = "Her belgenin bir sürüm numarası ve tarihi vardır. Kurul kararı belgeleri bu sürümleriyle anar.", en = "Every document has a version number and a date. The committee's decision cites the documents by those versions." }
+heads = { tr = ["Belge", "KURGU-1 dosyasında", "Hazırlayan"], en = ["Document", "In the KURGU-1 dossier", "Prepared by"] }
+note = { tr = "Liste, [Etik kurul](page:ethics#h-dossier) sayfasındaki başlıca belgeleri izler. Gerçek bir başvuruda TİTCK'nın güncel kılavuzu ve kurulun kendi formları esas alınır.", en = "The list follows the main documents on the [Ethics committee](page:ethics#h-dossier) page. A real application follows TİTCK's current guidance and the committee's own forms." }
+
+[[doc.row]]
+tr = ["Başvuru formu", "Kurulun güncel formu; destekleyici imzalı", "Destekleyici"]
+en = ["Application form", "The committee's current form, signed by the sponsor", "Sponsor"]
+
+[[doc.row]]
+tr = ["Araştırma protokolü ve imza sayfası", "Sürüm 1.0", "Destekleyici, istatistikçi"]
+en = ["Trial protocol and signature page", "Version 1.0", "Sponsor, statistician"]
+
+[[doc.row]]
+tr = ["Bilgilendirilmiş gönüllü olur formu", "Sürüm 1.0 (aşağıda bir bölümü)", "Destekleyici, sorumlu araştırmacı"]
+en = ["Informed consent form", "Version 1.0 (an excerpt is below)", "Sponsor, principal investigator"]
+
+[[doc.row]]
+tr = ["Araştırma broşürü ve araştırma ürününe ilişkin belgeler", "Sürüm 2.0; beklenen advers reaksiyonlar arasında baş dönmesi var", "Destekleyici"]
+en = ["Investigator's brochure and product documents", "Version 2.0; dizziness is listed among the expected adverse reactions", "Sponsor"]
+
+[[doc.row]]
+tr = ["Olgu rapor formu", "Sürüm 1.0", "Veri sorumlusu"]
+en = ["Case report form", "Version 1.0", "Data manager"]
+
+[[doc.row]]
+tr = ["Yarar ve risk değerlendirmesi", "Plasebo gerekçesi ve kurtarma ölçütüyle birlikte", "Destekleyici, sorumlu araştırmacı"]
+en = ["Benefit-risk assessment", "Including the placebo rationale and the rescue criterion", "Sponsor, principal investigator"]
+
+[[doc.row]]
+tr = ["Sigorta belgesi", "Üç merkezi ve araştırmanın süresini kapsar", "Destekleyici"]
+en = ["Insurance certificate", "Covers all three centres and the duration of the trial", "Sponsor"]
+
+[[doc.row]]
+tr = ["Araştırma bütçesi", "Gönüllü masrafları ayrı bir kalem olarak", "Destekleyici"]
+en = ["Trial budget", "Participant expenses as a separate line", "Sponsor"]
+
+[[doc.row]]
+tr = ["Araştırmacıların özgeçmişleri", "Üç merkezin sorumlu araştırmacıları", "Sorumlu araştırmacılar"]
+en = ["Investigators' curricula vitae", "The principal investigators of the three centres", "Principal investigators"]
+
+[[doc]]
+id = "consent-draft"
+kind = "excerpt"
+title = { tr = "Olur formunun ilk taslağı", en = "First draft of the consent form" }
+intro = { tr = "Aşağıdaki bölüm formun 1.0 sürümünden alınmıştır. Kurula gitmeden önce okuyun ve sorunları işaretleyin. En az sekiz sorun vardır.", en = "The passage below comes from version 1.0 of the form. Read it before it goes to the committee and mark the problems. There are at least eight." }
+label = { tr = "Bilgilendirilmiş gönüllü olur formu, sürüm 1.0, taslak", en = "Informed consent form, version 1.0, draft" }
+lines = { tr = [
+  "Bu çalışmada yeni bir tansiyon ilacı olan Ürün K kullanılacaktır. İlaç tansiyonunuzu düşürecek ve sağlığınıza yararlı olacaktır.",
+  "Çalışmaya katılırsanız randomize olarak iki koldan birine atanacak ve çift kör olarak izleneceksiniz.",
+  "Çalışma süresince hekiminiz sizi yakından izleyecektir.",
+  "Ürünün bilinen önemli bir yan etkisi yoktur.",
+  "Çalışmadan ayrılmak isterseniz gerekçenizi yazılı olarak bildirmeniz gerekir.",
+  "Katılımınız için size 5.000 TL ödeme yapılacaktır.",
+], en = [
+  "In this study a new blood pressure drug, Product K, will be used. The drug will lower your blood pressure and benefit your health.",
+  "If you take part you will be randomised to one of two arms and followed double-blind.",
+  "Your doctor will monitor you closely throughout the study.",
+  "The product has no known significant side effects.",
+  "If you wish to leave the study you must state your reasons in writing.",
+  "You will be paid 5,000 Turkish lira for taking part.",
+] }
+fold = { tr = [
+  "**Yarar vaat ediyor.** Ürünün işe yarayıp yaramadığı bilinmiyor; araştırma bunun için yapılıyor. Form bunun bir araştırma olduğunu açıkça söylemiyor.",
+  "**Terimler açıklanmamış.** Randomize, kol ve çift kör sözcükleri gönüllüye bir şey anlatmaz.",
+  "**Plasebo yok.** Gönüllünün iki olasılıktan biriyle etkin madde içermeyen tablet alacağı ve sekiz hafta tedavisiz kalabileceği yazılmamış.",
+  "**Riskler küçültülmüş.** Araştırma broşüründe baş dönmesi beklenen bir advers reaksiyon olarak yer alıyor. Tansiyonun yükselmesi durumunda ne yapılacağı da anlatılmamış.",
+  "**Ayrılma hakkı koşula bağlanmış.** Gönüllü istediği an, gerekçe göstermeden ve hiçbir hakkını yitirmeden çekilebilir.",
+  "**Ödeme özendirici.** Gönüllüye masrafları ve gelir kaybı dışında, katılmaya özendirecek bir ödeme yapılmaz.",
+  "**Diğer seçenekler yok.** Araştırmaya katılmak yerine seçilebilecek tedaviler anlatılmamış. Oysa hipertansiyonun ruhsatlı tedavileri vardır.",
+  "**Eksik bölümler.** Zarar görürse tedavisinin nasıl karşılanacağı, kişisel verilerinin nasıl korunacağı ve soruları için kime ulaşacağı yazılmamış.",
+], en = [
+  "**It promises benefit.** Whether the product works is not known; that is why the study is being done. The form never says plainly that this is research.",
+  "**Terms are not explained.** Randomised, arm and double-blind mean nothing to a participant.",
+  "**Placebo is missing.** Nothing says that the participant has a one in two chance of receiving a tablet with no active substance and may go eight weeks without treatment.",
+  "**Risks are played down.** The investigator's brochure lists dizziness as an expected adverse reaction. Nor does the form explain what happens if blood pressure rises.",
+  "**The right to withdraw is made conditional.** A participant may withdraw at any time, without giving a reason and without losing any rights.",
+  "**The payment is an inducement.** Apart from expenses and loss of income, participants are not paid anything that would induce them to take part.",
+  "**Alternatives are missing.** The treatments that could be chosen instead of taking part are not described, although licensed treatments for hypertension exist.",
+  "**Sections are missing.** How treatment would be covered if the participant were harmed, how personal data are protected, and whom to contact with questions.",
+] }
+
+[[doc]]
+id = "committee"
+kind = "qa"
+title = { tr = "Kurulun soruları ve destekleyicinin yanıtları", en = "The committee's questions and the sponsor's answers" }
+intro = { tr = "Kurul dosyayı toplantısında görüştü ve yedi soru sordu. Düzeltme istenirse her maddeye ayrı ayrı yanıt verilir ve değişiklikler belgede işaretlenir.", en = "The committee discussed the dossier at its meeting and asked seven questions. When revisions are requested, each point is answered separately and the changes are marked in the document." }
+q_label = { tr = "Kurul", en = "Committee" }
+a_label = { tr = "Destekleyici", en = "Sponsor" }
+note = { tr = "Karar: kurul, protokolün ve olur formunun 1.1 sürümleriyle başvuruyu onayladı. Kurum izni de tamamlandıktan sonra merkezler açıldı.", en = "Decision: the committee approved the application with version 1.1 of the protocol and of the consent form. The centres opened once the Agency's authorisation was also in place." }
+
+[[doc.item]]
+q = { tr = "Kan basıncı yüksek gönüllülerin sekiz hafta tedavisiz kalması nasıl gerekçelendiriliyor?", en = "How is leaving participants with raised blood pressure untreated for eight weeks justified?" }
+a = { tr = "Araştırmaya yalnızca sistolik kan basıncı 140-159 mmHg olan ve kalp damar hastalığı, diyabet ya da böbrek hastalığı bulunmayan erişkinler alınır. Süre sekiz haftadır. Tüm gönüllülere yaşam biçimi önerileri verilir; 2. haftada telefonla aranır, 4. haftada ölçülürler. Kan basıncı 180/110 mmHg'ye ulaşan gönüllüde ürün kesilir ve tedaviye başlanır.", en = "Only adults with a systolic blood pressure of 140-159 mmHg and no cardiovascular disease, diabetes or kidney disease are enrolled. The duration is eight weeks. All participants receive lifestyle advice, are telephoned at week 2 and measured at week 4. If blood pressure reaches 180/110 mmHg the product is stopped and treatment is started." }
+
+[[doc.item]]
+q = { tr = "Olur formu yarar vaat ediyor, terimleri açıklamıyor ve plasebo olasılığını yazmıyor.", en = "The consent form promises benefit, leaves terms unexplained and does not mention the chance of receiving placebo." }
+a = { tr = "Form yeniden yazıldı (sürüm 1.1). Plasebo olasılığı, tedavisiz kalma süresi, riskler ve kurtarma ölçütü ayrı başlıklar altında anlatıldı. Metin, konuyu bilmeyen üç kişiye okutuldu ve anlamadıkları yerler düzeltildi.", en = "The form has been rewritten (version 1.1). The chance of placebo, the time without treatment, the risks and the rescue criterion are each explained under their own heading. Three people unfamiliar with the subject read the text, and the passages they did not understand were revised." }
+
+[[doc.item]]
+q = { tr = "Gönüllüye yapılacak 5.000 TL ödeme özendirici niteliktedir.", en = "The payment of 5,000 lira to participants amounts to an inducement." }
+a = { tr = "Ödeme kaldırıldı. Yalnızca belgelenen yol masrafı ve gelir kaybı karşılanacak. Bütçe buna göre düzeltildi.", en = "The payment has been removed. Only documented travel costs and loss of income will be reimbursed. The budget has been amended accordingly." }
+
+[[doc.item]]
+q = { tr = "Araştırma bittiğinde gönüllülere ne olacak?", en = "What happens to participants when the study ends?" }
+a = { tr = "Son ziyarette her gönüllüye ölçüm sonuçları verilecek ve gönüllü kendi hekimine yönlendirilecek. Ürün K ruhsatlı olmadığı için araştırmadan sonra sağlanamaz; bu durum olur formuna yazıldı.", en = "At the last visit each participant will receive their measurements and be referred to their own doctor. As Product K is not licensed it cannot be supplied after the study; the consent form now says so." }
+
+[[doc.item]]
+q = { tr = "Doğurganlık çağındaki kadınlar için hangi önlemler alınıyor?", en = "What precautions are taken for women of childbearing potential?" }
+a = { tr = "Etkili doğum kontrolü kullanmayanlar araştırmaya alınmaz. Taramada ve 8. haftada gebelik testi yapılır. Gebelik olursa ürün kesilir ve gebelik sonuna kadar izlenir.", en = "Those not using effective contraception are not enrolled. A pregnancy test is done at screening and at week 8. If pregnancy occurs the product is stopped and the pregnancy is followed to its outcome." }
+
+[[doc.item]]
+q = { tr = "Sigorta belgesi üç merkezi ve araştırmanın tüm süresini kapsıyor mu?", en = "Does the insurance certificate cover all three centres and the whole duration of the trial?" }
+a = { tr = "Belge üç merkezi kapsıyor. Bitiş tarihi, alımın uzaması olasılığına karşı altı ay ileri alındı.", en = "The certificate covers all three centres. Its end date has been moved six months later in case recruitment takes longer than planned." }
+
+[[doc.item]]
+q = { tr = "Örneklem hesabındaki standart sapmanın dayanağı nedir? Varsayım tutmazsa araştırma sorusunu yanıtlayabilecek mi?", en = "What is the basis for the standard deviation in the sample size calculation? If the assumption fails, can the study still answer its question?" }
+a = { tr = "Varsayımın dayanağı protokole eklendi (sürüm 1.1). Standart sapma daha büyük çıkarsa gücün ne olacağını gösteren duyarlılık çizelgesi de protokole konuldu.", en = "The basis for the assumption has been added to the protocol (version 1.1), together with a sensitivity table showing what happens to power if the standard deviation turns out larger." }
+
+[[doc]]
+id = "times"
+kind = "table"
+title = { tr = "Süreler", en = "Time limits" }
+intro = { tr = "İlaç klinik araştırmalarında süreleri yönetmelik belirler. Soldaki sütun kuralı, sağdaki sütun KURGU-1'de olanı gösterir.", en = "For clinical trials of medicines the time limits are set by the regulation. The middle column gives the rule, the right-hand column what happened in KURGU-1." }
+heads = { tr = ["Adım", "Kural", "KURGU-1'de"], en = ["Step", "Rule", "In KURGU-1"] }
+
+[[doc.row]]
+tr = ["Etik kurul kararı", "Eksiksiz başvuru hakkında 12 iş günü içinde", "Kurul dosyayı ilk toplantısında görüştü ve yedi soru sordu."]
+en = ["Ethics committee decision", "Within 12 working days of a complete application", "The committee discussed the dossier at its first meeting and asked seven questions."]
+
+[[doc.row]]
+tr = ["İstenen ek bilgi ve belgeler", "30 iş günü içinde sunulur", "Destekleyici yanıtlarını ve düzeltilmiş belgeleri 6 iş günü sonra sundu."]
+en = ["Additional information requested", "To be submitted within 30 working days", "The sponsor submitted its answers and the revised documents 6 working days later."]
+
+[[doc.row]]
+tr = ["Kurum izni", "Başvuru 22 iş günü içinde sonuçlandırılır", "İzin, etik kurul onayından sonra tamamlandı."]
+en = ["Agency authorisation", "The application is concluded within 22 working days", "Authorisation was completed after the ethics approval."]
+
+[[doc.row]]
+tr = ["Araştırmanın başladığının bildirilmesi", "15 gün içinde", "İlk gönüllünün alınmasından 3 gün sonra bildirildi."]
+en = ["Notification that the trial has started", "Within 15 days", "Notified 3 days after the first participant was enrolled."]
+
+[[doc]]
+id = "registration"
+kind = "list"
+title = { tr = "Kayıt", en = "Registration" }
+intro = { tr = "Araştırma, ilk gönüllü alınmadan önce herkese açık bir [kayıt sistemine](term:arastirma-kaydi) kaydedilir. Helsinki Bildirgesi'nin 35. maddesi bunu ister. Kayıt, planlananla raporlananın karşılaştırılabilmesini sağlar.", en = "Before the first participant is enrolled the trial is entered in a public [registry](term:arastirma-kaydi), as paragraph 35 of the Declaration of Helsinki requires. Registration makes it possible to compare what was planned with what is reported." }
+items = { tr = [
+  "Kayıtta birincil sonlanım noktası üç ögesiyle yazılır: değişken, ölçüm yöntemi ve zaman noktası. KURGU-1 için bu alanı doldurun.",
+  "Kayıt numarası protokole, olur formuna ve ilerideki makaleye yazılır.",
+  "Protokol değiştikçe kayıt güncellenir. Eski sürümler tarihleriyle birlikte görünür kalır.",
+  "KURGU-1 kurgusal olduğu için hiçbir sisteme kaydedilmemiştir. Alıştırmayı kâğıt üzerinde yapın; gerçek bir kayıt sistemine kurgusal bir araştırma girmeyin.",
+], en = [
+  "The registry entry gives the primary endpoint with three elements: the variable, the method of measurement and the time point. Fill in this field for KURGU-1.",
+  "The registration number goes into the protocol, the consent form and the eventual paper.",
+  "The entry is updated whenever the protocol changes. Earlier versions stay visible with their dates.",
+  "Because KURGU-1 is fictional it is not registered anywhere. Do the exercise on paper; do not enter a fictional study in a real registry.",
+] }

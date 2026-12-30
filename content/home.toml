@@ -116,6 +116,13 @@ cta = { tr = "Programı tanıyın", en = "Meet the programme" }
 art_kind = "levels"
 art = { tr = ["Doktora", "Yüksek lisans"], en = ["Doctorate", "Master's"] }
 
+# Ana sayfadaki "Uygulayarak öğrenin" bölümü. İki panelin metni content/practice.toml ve content/notes.toml
+# içindeki [home] tablolarından, sayılar içerikten gelir.
+[learn]
+tag = { tr = "Taslak", en = "Draft" }
+heading = { tr = "Uygulayarak öğrenin", en = "Learn by doing" }
+intro = { tr = "Rehber ne yapılacağını anlatır; bu iki bölüm nasıl yapıldığını gösterir. İkisi de taslaktır ve öğretim üyesi görüşünden henüz geçmemiştir.", en = "The guide says what to do; these two sections show how it is done. Both are drafts and have not yet been reviewed by faculty." }
+
 # Ana sayfadaki "Yeterlilik haritası" bölümü. Alan adları content/competency.toml içinden gelir.
 [competency]
 tag = { tr = "Deneme sürümü", en = "Trial version" }
@@ -227,20 +234,31 @@ phase = 1
 page = "competency"
 
 [[roadmap.row]]
+label = { tr = "Uygulama dosyası: kurgusal bir araştırma, altı aşama (taslak)", en = "Practice dossier: a fictional study in six stages (draft)" }
+phase = 1
+page = "practice"
+
+[[roadmap.row]]
+label = { tr = "Yöntem notları: üç örnek not (taslak)", en = "Method notes: three example notes (draft)" }
+phase = 1
+page = "notes"
+
+[[roadmap.row]]
+label = { tr = "İçeriğe yeterlilik etiketleri (alan ve düzey)", en = "Competency tags on the content (domain and level)" }
+phase = 1
+page = "competency"
+
+[[roadmap.row]]
 label = { tr = "Öneri formu", en = "Suggestion form" }
 phase = 2
 
 [[roadmap.row]]
-label = { tr = "Yöntem notları", en = "Method notes" }
+label = { tr = "Öğrencilerin yazdığı, öğretim üyesinin onayladığı yöntem notları", en = "Method notes written by students and approved by faculty" }
 phase = 2
 
 [[roadmap.row]]
-label = { tr = "İçeriğe yeterlilik etiketleri (alan ve düzey)", en = "Competency tags on the content (domain and level)" }
+label = { tr = "Merkez yönetimi ve liderlik alanlarında içerik", en = "Content for site management and leadership" }
 phase = 2
-
-[[roadmap.row]]
-label = { tr = "Uygulama dosyası: kurgusal bir araştırmanın yürütülmesi", en = "Practice dossier: running a fictional study" }
-phase = 3
 
 [[roadmap.row]]
 label = { tr = "Seminer duyuruları ve fırsat takvimi", en = "Seminar announcements and a calendar of opportunities" }

@@ -1,0 +1,183 @@
+# Uygulama dosyası, 1. aşama: soru ve tasarım. Araştırma KURGUSALDIR.
+# Belge türleri (kind): kv, table, list, text, schedule, qa, figure, data. Açıklaması README'dedir.
+
+n = 1
+id = "soru-ve-tasarim"
+id_en = "question-and-design"
+domains = [1, 2]
+level = 2
+short = { tr = "Soru ve tasarım", en = "Question and design" }
+title = { tr = "Soru ve tasarım", en = "Question and design" }
+lead = { tr = "Ekip, araştırmanın neyi öğrenmek istediğini bir cümleye indirir, birincil estimand'ı yazar ve tasarımı seçer.", en = "The team reduces what the study wants to learn to a single sentence, writes the primary estimand and chooses the design." }
+story = { tr = [
+  "Destekleyici, Ürün K'yi geliştiren kurgusal bir şirkettir. Sağlıklı gönüllülerdeki ilk araştırmalar tamamlanmıştır. Şirket, hastalarda yapılacak ilk etkililik araştırmasını planlamak için bir ekip kurar.",
+  "Ekip ilk toplantıda tek bir soruya yanıt arar: bu araştırma tam olarak neyi öğrenmek istiyor? Yanıt bir cümleye sığmalı ve kimde, neyi, neyle karşılaştırarak, hangi sonuçla, ne kadar sürede sorularını kapsamalıdır.",
+  "Bu oturumun sonunda elinizde bir sayfalık bir özet olur. Sonraki beş aşama bu sayfanın üzerine kurulur. Burada verilen her karar, ilerideki bir güçlüğün ya da kolaylığın nedenidir.",
+], en = [
+  "The sponsor is a fictional company developing Product K. The first studies in healthy volunteers are complete. The company sets up a team to plan the first efficacy trial in patients.",
+  "At its first meeting the team looks for the answer to one question: what exactly does this study want to learn? The answer has to fit into one sentence and cover in whom, what, compared with what, with which outcome and over what time.",
+  "By the end of this session you have a one-page synopsis. The next five stages are built on that page. Every decision made here is the cause of some later difficulty or convenience.",
+] }
+output = { tr = ["Bir sayfalık özet, sürüm 0.1: araştırma sorusu, birincil estimand, tasarım şeması ve kalite için kritik noktalar"], en = ["A one-page synopsis, version 0.1: the research question, the primary estimand, the design diagram and the factors critical to quality"] }
+questions = { tr = [
+  "Sistolik kan basıncı 140-159 mmHg olan bir hastaya sekiz hafta plasebo vermek hangi koşullarda kabul edilebilir? Helsinki Bildirgesi'nin 33. maddesi ne diyor?",
+  "Çapraz tasarım neden seçilmedi? Hangi durumda daha uygun olurdu?",
+  "Tedavi politikası stratejisi, ürünü bırakan gönüllüler için hangi verinin toplanmasını gerektirir?",
+  "Birincil sonlanım noktası 24 saatlik ambulatuvar ölçüm olsaydı merkezler, bütçe ve örneklem açısından ne değişirdi?",
+  "Kan basıncı bir vekil sonlanım noktasıdır. 5 mmHg'lik bir düşüş hasta için ne anlama gelir ve bu bağı hangi kanıt kurar?",
+  "Uygunluk ölçütlerini daraltmak araştırmayı kolaylaştırır. Sonuçların kime uygulanabileceği açısından bedeli nedir?",
+], en = [
+  "Under what conditions is it acceptable to give placebo for eight weeks to a patient with a systolic blood pressure of 140-159 mmHg? What does paragraph 33 of the Declaration of Helsinki say?",
+  "Why was a crossover design not chosen? When would it be the better choice?",
+  "Which data does the treatment policy strategy require for participants who stop the product?",
+  "If the primary endpoint were 24-hour ambulatory measurement, what would change for the centres, the budget and the sample size?",
+  "Blood pressure is a surrogate endpoint. What does a 5 mmHg fall mean for a patient, and which evidence makes that link?",
+  "Narrow eligibility criteria make a trial easier to run. What is the price in terms of who the results apply to?",
+] }
+related = { tr = [
+  "[Araştırmacı rehberi: Soru](page:guide#soru)",
+  "[Araştırmacı rehberi: Tasarım](page:guide#tasarim)",
+  "[Bir sayfalık araştırma planı](page:plan)",
+  "[Yöntem notu: Estimand](page:note-estimand)",
+  "Sözlük: [estimand](term:estimand), [plasebo](term:plasebo), [çapraz tasarım](term:capraz-tasarim), [vekil sonlanım noktası](term:vekil-sonlanim-noktasi)",
+], en = [
+  "[Researcher's guide: Question](page:guide#question)",
+  "[Researcher's guide: Design](page:guide#design)",
+  "[One-page research plan](page:plan)",
+  "[Method note: Estimands](page:note-estimand)",
+  "Glossary: [estimand](term:estimand), [placebo](term:plasebo), [crossover design](term:capraz-tasarim), [surrogate endpoint](term:vekil-sonlanim-noktasi)",
+] }
+
+[[task]]
+role = "sponsor"
+text = { tr = "Araştırmanın gerekçesini bir paragrafta yazar: hangi boşluğu dolduracak ve sonuç hangi kararı etkileyecek.", en = "Writes the rationale in one paragraph: which gap the study fills and which decision its result will inform." }
+
+[[task]]
+role = "investigator"
+text = { tr = "Uygunluk ölçütlerini klinik açıdan gözden geçirir: kimler dışarıda kalmalı, plasebo kimler için kabul edilemez.", en = "Reviews the eligibility criteria clinically: who should be left out, and for whom placebo would be unacceptable." }
+
+[[task]]
+role = "coordinator"
+text = { tr = "Merkezine ayda kaç uygun hastanın geldiğini tahmin eder ve yarım sayfalık bir fizibilite notu yazar.", en = "Estimates how many eligible patients the centre sees in a month and writes a half-page feasibility note." }
+
+[[task]]
+role = "monitor"
+text = { tr = "Kalite için kritik noktaları listeler ve her biri için neyin ters gidebileceğini yazar.", en = "Lists the factors critical to quality and writes down what could go wrong with each." }
+
+[[task]]
+role = "ethics"
+text = { tr = "Plasebo kullanımına ilişkin iki kaygıyı ve bunları giderecek koşulları yazar.", en = "Writes down two concerns about the use of placebo and the conditions that would address them." }
+
+[[task]]
+role = "data"
+text = { tr = "Birincil sonlanım noktası için hangi verinin, hangi ziyarette ve nasıl toplanacağını listeler.", en = "Lists which data the primary endpoint needs, at which visit and collected how." }
+
+[[task]]
+role = "statistician"
+text = { tr = "Birincil estimand'ı beş ögesiyle yazar ve araya giren olayları ekibe sorar.", en = "Writes the primary estimand with its five attributes and asks the team about intercurrent events." }
+
+# ------------------------------------------------------------------ belgeler
+
+[[doc]]
+id = "pico"
+kind = "kv"
+title = { tr = "Araştırma sorusu", en = "The research question" }
+intro = { tr = "Soru beş ögeye ayrılır. Her öge protokolde bir bölümün başlığı olur.", en = "The question is split into five elements. Each becomes the heading of a protocol section." }
+rows = [
+  { k = { tr = "Kimde", en = "In whom" }, v = { tr = "Kan basıncı ilacı kullanmayan, ofis sistolik kan basıncı 140-159 mmHg olan 18-65 yaş arası erişkinlerde", en = "Adults aged 18-65 who take no blood pressure medicine and have an office systolic blood pressure of 140-159 mmHg" } },
+  { k = { tr = "Ne", en = "What" }, v = { tr = "Günde bir tablet Ürün K", en = "Product K, one tablet a day" } },
+  { k = { tr = "Neyle karşılaştırılarak", en = "Compared with what" }, v = { tr = "Görünüşü aynı plasebo tablet", en = "A matching placebo tablet" } },
+  { k = { tr = "Hangi sonuç", en = "Which outcome" }, v = { tr = "Oturur durumda ölçülen ofis sistolik kan basıncındaki değişim", en = "Change in seated office systolic blood pressure" } },
+  { k = { tr = "Ne zaman", en = "When" }, v = { tr = "Başlangıçtan 8. haftaya", en = "From baseline to week 8" } },
+  { k = { tr = "Bir cümlede", en = "In one sentence" }, v = { tr = "Kan basıncı ilacı kullanmayan ve sistolik kan basıncı 140-159 mmHg olan erişkinlerde Ürün K, plaseboya göre sistolik kan basıncını 8 haftada daha fazla düşürür mü?", en = "In adults with a systolic blood pressure of 140-159 mmHg who take no blood pressure medicine, does Product K lower systolic blood pressure over 8 weeks more than placebo does?" } },
+]
+
+[[doc]]
+id = "estimand"
+kind = "kv"
+title = { tr = "Birincil estimand", en = "The primary estimand" }
+intro = { tr = "[Estimand](term:estimand), araştırmanın kestirmek istediği tedavi etkisinin tam tanımıdır. ICH E9(R1) beş ögeyle yazılmasını ister. Protokolün ilk taslağındaki tanım aşağıdadır.", en = "An [estimand](term:estimand) is the precise definition of the treatment effect a trial sets out to estimate. ICH E9(R1) asks for it to be written with five attributes. The definition in the first draft of the protocol is below." }
+rows = [
+  { k = { tr = "Popülasyon", en = "Population" }, v = { tr = "Uygunluk ölçütlerini karşılayan erişkinler", en = "Adults who meet the eligibility criteria" } },
+  { k = { tr = "Tedavi", en = "Treatment" }, v = { tr = "Günde bir tablet Ürün K; karşılaştırma plasebo. Her iki kolda da yaşam biçimi önerileri verilir.", en = "Product K, one tablet a day, compared with placebo. Lifestyle advice is given in both arms." } },
+  { k = { tr = "Değişken", en = "Variable" }, v = { tr = "Ofis sistolik kan basıncının başlangıçtan 8. haftaya değişimi (mmHg)", en = "Change in office systolic blood pressure from baseline to week 8 (mmHg)" } },
+  { k = { tr = "Araya giren olaylar", en = "Intercurrent events" }, v = { tr = "Araştırma ürününün bırakılması ve kurtarma tedavisine başlanması. Her ikisi için tedavi politikası stratejisi: olay ne olursa olsun 8. hafta ölçümü kullanılır.", en = "Stopping the study product, and starting rescue treatment. Treatment policy strategy for both: the week 8 measurement is used whatever happens." } },
+  { k = { tr = "Popülasyon düzeyinde özet", en = "Population-level summary" }, v = { tr = "Kollar arasındaki ortalama değişim farkı (Ürün K eksi plasebo)", en = "Difference between arms in mean change (Product K minus placebo)" } },
+]
+fold = { tr = [
+  "Bu tanımda bir tutarsızlık saklıdır. Tedavi politikası stratejisi, ürünü bırakan ya da kurtarma tedavisine geçen gönüllülerin de 8. haftada ölçülmesini gerektirir.",
+  "İkinci aşamadaki değerlendirme çizelgesinde ise ürünü bırakan gönüllü araştırmadan çıkar ve 8. hafta ölçümü yapılmaz. Estimand ile veri toplama planı birbirini tutmaz.",
+  "Sonucunu altıncı aşamada göreceksiniz. Ayrıntısı [Estimand yöntem notunda](page:note-estimand) anlatılır.",
+], en = [
+  "This definition hides an inconsistency. The treatment policy strategy requires participants who stop the product or start rescue treatment to be measured at week 8 as well.",
+  "In the schedule of assessments in stage two, however, a participant who stops the product leaves the study and no week 8 measurement is made. The estimand and the data collection plan do not match.",
+  "You will see the consequence in stage six. The [method note on estimands](page:note-estimand) explains the detail.",
+] }
+
+[[doc]]
+id = "design-choices"
+kind = "table"
+title = { tr = "Tasarım kararları", en = "Design decisions" }
+intro = { tr = "Her kararın bir seçilmeyen yolu vardır. Protokol, seçileni olduğu kadar seçilmeyeni de gerekçelendirir.", en = "Every decision has a road not taken. A protocol justifies what was rejected as well as what was chosen." }
+heads = { tr = ["Karar", "Seçilen", "Gerekçe", "Seçilmeyen ve nedeni"], en = ["Decision", "Chosen", "Rationale", "Rejected, and why"] }
+
+[[doc.row]]
+tr = ["Kontrol", "Plasebo", "Etkinin büyüklüğünü ölçmenin en doğrudan yolu. Süre kısa, yüksek riskli hastalar dışarıda ve kurtarma ölçütü var.", "Etkin karşılaştırma: Faz II'de önce etkinin varlığı gösterilir; [aşağı olmama](term:asagi-olmama-calismasi) tasarımı çok daha büyük örneklem ister."]
+en = ["Control", "Placebo", "The most direct way to measure the size of the effect. The duration is short, high-risk patients are excluded and there is a rescue criterion.", "Active comparator: Phase II first has to show that there is an effect, and a [non-inferiority](term:asagi-olmama-calismasi) design needs a far larger sample."]
+
+[[doc.row]]
+tr = ["Gruplar", "Paralel iki kol", "Yürütmesi ve çözümlemesi yalın; taşıma etkisi sorunu yok.", "[Çapraz tasarım](term:capraz-tasarim): daha az gönüllü ister, ama arınma dönemi tedavisiz geçen süreyi uzatır."]
+en = ["Groups", "Two parallel arms", "Simple to run and to analyse; no carry-over problem.", "[Crossover design](term:capraz-tasarim): needs fewer participants, but the washout period lengthens the time without treatment."]
+
+[[doc.row]]
+tr = ["Körleme", "Çift kör", "Kan basıncı ölçümü, ölçenin ve ölçülenin beklentisinden etkilenir.", "Açık etiketli tasarım: ölçüm ve bildirim [yanlılığı](term:yanlilik)."]
+en = ["Blinding", "Double-blind", "Blood pressure readings are influenced by the expectations of both the person measuring and the person measured.", "Open-label design: measurement and reporting [bias](term:yanlilik)."]
+
+[[doc.row]]
+tr = ["Süre", "8 hafta", "Kan basıncı ilaçlarının etkisi çoğunlukla birkaç hafta içinde yerleşir. Plaseboda geçen süre sınırlı kalır.", "12 hafta ya da daha uzun süre: plaseboda geçen süreyi uzatır."]
+en = ["Duration", "8 weeks", "The effect of blood pressure medicines usually settles within a few weeks. Time on placebo stays limited.", "12 weeks or longer: extends the time on placebo."]
+
+[[doc.row]]
+tr = ["Ölçüm", "Ofis ölçümü", "Her merkezde yapılabilir ve standartlaştırılabilir.", "24 saatlik ambulatuvar ölçüm: beyaz önlük etkisinden daha az etkilenir, ama pahalıdır ve gönüllüye yük getirir. İkincil sonlanım olabilirdi."]
+en = ["Measurement", "Office measurement", "Feasible and standardisable at every centre.", "24-hour ambulatory measurement: less affected by the white-coat effect, but costly and a burden on participants. It could have been a secondary endpoint."]
+
+[[doc.row]]
+tr = ["Merkez", "Üç merkez", "Alım hızlanır; sonuç tek bir merkezin alışkanlıklarına bağlı kalmaz.", "Tek merkez: yönetimi kolay, alımı yavaş."]
+en = ["Centres", "Three centres", "Recruitment is faster and the result does not depend on the habits of a single centre.", "Single centre: easy to manage, slow to recruit."]
+
+[[doc]]
+id = "design"
+kind = "figure"
+figure = "design"
+title = { tr = "Tasarım şeması", en = "Design diagram" }
+
+[[doc]]
+id = "critical"
+kind = "table"
+title = { tr = "Kalite için kritik noktalar", en = "Factors critical to quality" }
+intro = { tr = "ICH E6(R3), kaliteyi baştan tasarlamayı ister: gönüllünün güvenliğini ve sonucun güvenilirliğini en çok etkileyecek noktalar araştırma başlamadan belirlenir. İzleme planı dördüncü aşamada bu noktalara göre kurulur.", en = "ICH E6(R3) asks for quality to be designed in from the start: the points that matter most for participant safety and for the reliability of the result are identified before the trial begins. The monitoring plan in stage four is built around them." }
+heads = { tr = ["Kritik nokta", "Ters gidebilecek olan", "Önlem"], en = ["Critical factor", "What could go wrong", "Safeguard"] }
+
+[[doc.row]]
+tr = ["Bilgilendirilmiş olur", "Eski sürümün imzalanması, tarihin eksik kalması", "Merkezde yalnızca yürürlükteki sürüm bulunur; izleyici her oluru denetler."]
+en = ["Informed consent", "An outdated version signed, a date left blank", "Only the current version is kept at the centre; the monitor checks every consent form."]
+
+[[doc.row]]
+tr = ["Uygunluk", "Ölçütleri karşılamayan gönüllünün randomize edilmesi", "Randomizasyon sistemi başlangıç kan basıncını sorar; izleyici her gönüllünün uygunluğunu kaynak belgeden doğrular."]
+en = ["Eligibility", "Randomising a participant who does not meet the criteria", "The randomisation system asks for the baseline blood pressure; the monitor verifies each participant's eligibility against source documents."]
+
+[[doc.row]]
+tr = ["Birincil sonlanım ölçümü", "Ölçüm yönteminin merkezden merkeze değişmesi, ziyaretin pencere dışında yapılması", "Yazılı ölçüm yönergesi, aynı model cihaz, eğitim ve ziyaret penceresi"]
+en = ["Primary endpoint measurement", "The measurement method varying between centres, a visit outside its window", "A written measurement procedure, the same model of device, training and a visit window"]
+
+[[doc.row]]
+tr = ["Körlük", "Kolun yan etkilerden ya da ölçümlerden tahmin edilmesi", "Görünüşü aynı tabletler; randomizasyon listesine yalnızca sistem erişir."]
+en = ["Blinding", "The arm being guessed from side effects or readings", "Tablets identical in appearance; only the system has access to the randomisation list."]
+
+[[doc.row]]
+tr = ["Güvenlilik bildirimi", "Ciddi advers olayın geç bildirilmesi", "Bildirim süresi protokolde yazılıdır; merkez ekibi eğitilir."]
+en = ["Safety reporting", "A serious adverse event reported late", "The reporting time is written in the protocol and the site team is trained."]
+
+[[doc.row]]
+tr = ["Araştırma ürünü", "Saklama koşullarının bozulması, sayımın tutmaması", "Sıcaklık kaydı ve her ziyarette tablet sayımı"]
+en = ["Study product", "Storage conditions breached, counts that do not add up", "A temperature log and a tablet count at every visit"]

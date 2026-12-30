@@ -3,7 +3,8 @@
 //   node tools/test_calc.mjs
 //
 // src/assets/js/calc.js içindeki hesapları, SciPy ile üretilmiş başvuru değerleriyle
-// (tools/calc_reference.json) ve yayımlanmış bilinen sonuçlarla karşılaştırır.
+// (tools/calc_reference.json) ve yayımlanmış bilinen sonuçlarla karşılaştırır. Uygulama dosyasındaki
+// örneklem çizelgesinin (content/practice_2.toml) hesaplayıcıyla tuttuğunu da denetler.
 // Yayın iş akışı bu sınama geçmeden siteyi yayımlamaz.
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -131,6 +132,21 @@ group("geçersiz girdiler hata verir", [
   () => C.oneProportion({ p: 0.5, d: 0.05, conf: 0.95, population: 1 }),
   () => C.inflate(10, 1),
 ], (fn) => { try { fn(); return "hata vermedi"; } catch (e) { return true; } });
+
+// 5. Uygulama dosyası (KURGU-1): 2. aşamadaki örneklem çizelgesi ve güç cümlesi hesaplayıcıyla aynı sonucu vermeli.
+// Satırlar içerik dosyasından okunur; böylece metin değişip hesap unutulursa sınama durur.
+const stage2 = readFileSync(join(here, "..", "content", "practice_2.toml"), "utf8");
+const sizeRows = [...stage2.matchAll(/^en = \["(\d+)", "([\d.]+)", "(\d+)", "(\d+)", "(\d+)"\]$/gm)].map((m) => m.slice(1).map(Number));
+group("KURGU-1 örneklem çizelgesi (5 mmHg fark, %80 güç, %10 kayıp)", sizeRows, ([sd, d, n, withLoss, total]) => {
+  const r = C.twoMeans({ delta: 5, sd, alpha: 0.05, power: 0.8 });
+  const loss = C.inflate(r.n1, 0.1);
+  return r.n1 === n && loss === withLoss && 2 * loss === total && Math.abs(5 / sd - d) <= 0.005 + 1e-9
+    ? true : `hesaplayıcı: ${r.n1}, ${loss}, ${2 * loss}`;
+});
+group("KURGU-1 örneklem çizelgesinde dört satır okundu", [[sizeRows.length]], ([n]) => same(n, 4));
+const claim = stage2.match(/power with 64 participants per arm is (\d+)%/);
+group("KURGU-1: standart sapma 12 ise 64 gönüllüyle güç", [[claim ? Number(claim[1]) : NaN]],
+  ([v]) => same(v, Math.round(100 * C.powerTwoMeans(5 / 12, 64, 64, 0.05, true))));
 
 console.log(lines.join("\n"));
 console.log(failed ? `\n${failed} sınama başarısız` : "\nHesap çekirdeği: bütün sınamalar geçti");
