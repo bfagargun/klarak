@@ -8,6 +8,8 @@ Yalnızca standart kitaplığı kullanır. Sonuç üç gruptur:
   - uyarı   : site yanıt verdi ama otomatik isteği geri çevirdi ya da zaman aşımına uğradı
               (403, 429, 5xx gibi). Tarayıcıda çoğu zaman açılır; elle bakmak yeterlidir.
   - bozuk   : sayfa bulunamadı (404, 410) ya da alan adı yok. Bu durumda betik hata koduyla biter.
+              Elle karar vermeyi kolaylaştırmak için rapora sunucunun yönlendirdiği son adres,
+              sunucu adı ve hata sayfasının başlığı da yazılır.
 """
 from __future__ import annotations
 
@@ -45,6 +47,32 @@ def fetch(url: str, method: str) -> int:
         return resp.status
 
 
+def clean(text: str, limit: int) -> str:
+    """Dış kaynaktan gelen metni rapora yazılabilir hale getirir: tek satır, denetim karakteri yok, kısa."""
+    text = re.sub(r"[\x00-\x1f\x7f-\x9f`|<>\[\]]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+
+
+def describe(err: urllib.error.HTTPError, url: str) -> str:
+    """Bulunamayan sayfa için kısa not: durum kodu, son adres, sunucu ve hata sayfasının başlığı."""
+    parts = [str(err.code)]
+    final = getattr(err, "url", None) or err.filename or ""
+    if final and final != url:
+        parts.append(f"son adres: {clean(final, 160)}")
+    server = err.headers.get("Server") if err.headers else None
+    if server:
+        parts.append(f"sunucu: {clean(server, 40)}")
+    try:
+        body = err.read(16384).decode("utf-8", "replace")
+    except Exception:  # not yalnızca bilgi içindir; gövde okunamazsa denetim yine sürer
+        body = ""
+    title = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
+    if title and clean(unescape(title.group(1)), 80):
+        parts.append(f"sayfa başlığı: {clean(unescape(title.group(1)), 80)}")
+    return "; ".join(parts)
+
+
 def check(url: str) -> tuple[str, str, str]:
     """(adres, durum, açıklama) döndürür; durum: ok | warn | bad"""
     last = ""
@@ -57,7 +85,7 @@ def check(url: str) -> tuple[str, str, str]:
         except urllib.error.HTTPError as err:
             last = str(err.code)
             if err.code in (404, 410) and method == "GET":
-                return url, "bad", last
+                return url, "bad", describe(err, url)
         except urllib.error.URLError as err:
             reason = err.reason
             if isinstance(reason, socket.gaierror):

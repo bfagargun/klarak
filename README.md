@@ -290,7 +290,7 @@ Sayfalar arası bağlantılar görelidir; adres değişince başka bir dosyaya d
 
 Yayın iş akışı siteyi üretmeden önce iki sınamayı çalıştırır: hesap çekirdeği (`node tools/test_calc.mjs`; uygulama dosyasındaki örneklem çizelgesini de hesaplayıcıyla karşılaştırır) ve uygulama dosyasının verisi ile analizleri (`python3 tools/test_practice.py`). Sınama ya da üretim başarısız olursa yeni sürüm yayına girmez, sitede önceki sürüm kalır.
 
-Dış bağlantılar her pazartesi GitHub Actions ile denetlenir (`links.yml`). Kırık bir bağlantı bulunursa iş akışı kırmızıya döner ve özetinde hangi adresin çalışmadığı yazar. Elle çalıştırmak için:
+Dış bağlantılar her pazartesi GitHub Actions ile denetlenir (`links.yml`). Kırık bir bağlantı bulunursa iş akışı kırmızıya döner; özetinde hangi adresin çalışmadığı, sunucunun yönlendirdiği son adres ve hata sayfasının başlığı yazar. Otomatik isteği geri çeviren siteler (403 gibi) uyarı olarak listelenir ve elle bakılır. Elle çalıştırmak için:
 
 ```
 python3 build.py && python3 tools/check_links.py
