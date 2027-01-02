@@ -1,5 +1,5 @@
 # Yöntem notu: Pragmatik çalışmalar. Taslak; öğretim üyesi onayından geçmedi.
-# PRECIS-2 puanları (1 çok açıklayıcı, 5 çok pragmatik) Klarak'ın değerlendirmesidir; şekil ve çizelge
+# PRECIS-2 puanları (1 çok açıklayıcı, 5 çok pragmatik) sitenin kendi değerlendirmesidir; şekil ve çizelge
 # aşağıdaki [[example.block.domain]] kayıtlarından çizilir.
 
 id = "pragmatic"
@@ -111,7 +111,7 @@ text = { tr = [
 [[example.block]]
 kind = "precis"
 label = { tr = "Şekil 1", en = "Figure 1" }
-caption = { tr = "KURGU-1'in ve aynı ürün için düşünülen pragmatik bir çalışmanın PRECIS-2 çarkı. Merkeze yakın nokta açıklayıcı, çevreye yakın nokta pragmatik tasarımı gösterir. Puanlar Klarak'ın değerlendirmesidir; kurgusal araştırma.", en = "The PRECIS-2 wheel for KURGU-1 and for a pragmatic trial imagined for the same product. A point near the centre shows an explanatory design, a point near the rim a pragmatic one. The scores are Klarak's assessment; fictional trial." }
+caption = { tr = "KURGU-1'in ve aynı ürün için düşünülen pragmatik bir çalışmanın PRECIS-2 çarkı. Merkeze yakın nokta açıklayıcı, çevreye yakın nokta pragmatik tasarımı gösterir. Puanlar sitenin kendi değerlendirmesidir; kurgusal araştırma.", en = "The PRECIS-2 wheel for KURGU-1 and for a pragmatic trial imagined for the same product. A point near the centre shows an explanatory design, a point near the rim a pragmatic one. The scores are the site's own assessment; fictional trial." }
 aria = { tr = "Dokuz kollu çark grafiği. KURGU-1 bütün alanlarda 1 ile 3 arasında, pragmatik biçim 4 ile 5 arasında puan alır. Puanlar aşağıdaki çizelgededir.", en = "Wheel chart with nine spokes. KURGU-1 scores between 1 and 3 on every domain, the pragmatic version between 4 and 5. The scores are in the table below." }
 title = { tr = "İki tasarım, dokuz alan", en = "Two designs, nine domains" }
 heads = { tr = ["Alan", "KURGU-1", "Puan", "Pragmatik biçimi", "Puan"], en = ["Domain", "KURGU-1", "Score", "The pragmatic version", "Score"] }

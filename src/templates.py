@@ -72,7 +72,7 @@ def fmt_date(iso: str, lang: str) -> str:
 
 
 def base_path(url: str) -> str:
-    """https://alan.adi/klarak -> /klarak/ ; https://klarak.org -> /"""
+    """https://alan.adi/yol -> /yol/ ; https://alan.adi -> /"""
     path = re.sub(r"^https?://[^/]+", "", url.rstrip("/"))
     return (path + "/") if path else "/"
 
@@ -309,6 +309,14 @@ def logo(cls: str = "logo") -> str:
             f'<path class="logo-stem" d="{LOGO_STEM}"/></svg>')
 
 
+def lockup(ctx: Ctx) -> str:
+    """Logo: işaret, tek parça yazılan ad ve altında adın açılımı (üst bilgi ve alt bilgi aynı kalıbı kullanır)."""
+    site = ctx.site
+    # İki satırın arasındaki boşluk ekran okuyucular içindir: ad ile açılım tek sözcük gibi okunmasın.
+    return (f'{logo()}<span class="brand-text"><span class="brand-name">{esc(site["name"])}</span> '
+            f'<span class="brand-sub">{nice(ctx.t(site["expansion"]))}</span></span>')
+
+
 # ------------------------------------------------------------------ çatı
 
 def head(ctx: Ctx, title: str, desc: str, extra: str = "") -> str:
@@ -385,11 +393,14 @@ def header(ctx: Ctx) -> str:
                          f'<abbr title="{names[code]}">{code.upper()}</abbr></a>')
     return f"""<header class="site-header">
 <div class="wrap header-row">
-<a class="brand" href="{ctx.href('home')}" aria-label="{esc(ctx.site['name'])}, {esc(t(ui['nav']['home']))}">{logo()}<span class="brand-name">{esc(ctx.site['name'])}</span></a>
+<a class="brand" href="{ctx.href('home')}" aria-label="{esc(ctx.site['name'])} {esc(t(ctx.site['expansion']))}, {esc(t(ui['nav']['home']))}">{lockup(ctx)}</a>
 <nav class="site-nav" id="site-nav" aria-label="{esc(t(ui['a11y']['nav']))}">
 <ul class="nav-list">
 {chr(10).join(items)}
 </ul>
+<div class="nav-extra">
+<button class="theme-toggle theme-row" type="button" data-label-dark="{esc(t(ui['a11y']['theme_dark']))}" data-label-light="{esc(t(ui['a11y']['theme_light']))}">{icon('moon')}{icon('sun')}<span class="theme-row-label">{esc(t(ui['a11y']['theme_dark']))}</span></button>
+</div>
 </nav>
 <div class="header-tools">
 <a class="tool-btn search-link" href="{ctx.href('search')}" aria-label="{esc(t(ui['nav']['search']))}"{' aria-current="page"' if ctx.key == 'search' else ''}>{icon('search')}</a>
@@ -427,8 +438,7 @@ def footer(ctx: Ctx) -> str:
     return f"""<footer class="site-footer">
 <div class="wrap footer-grid">
 <div class="footer-brand">
-<p class="footer-logo">{logo()}<span class="brand-name">{esc(site['name'])}</span></p>
-<p class="footer-exp">{nice(t(site['expansion']))}</p>
+<p class="footer-logo">{lockup(ctx)}</p>
 <p class="footer-note">{inline(ctx, t(f['note']))}</p>
 </div>
 <nav class="footer-nav" aria-label="{esc(t(f['nav_label']))}">
@@ -644,7 +654,7 @@ def page_home(ctx: Ctx) -> dict:
     body = f"""<section class="hero">
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<p class="eyebrow">{nice(t(site['expansion']))}</p>
+<p class="eyebrow eyebrow-brand"><span>{nice(t(site['expansion']))}</span></p>
 <h1>{nice(t(hero['title_a']))} <em>{nice(t(hero['title_em']))}</em></h1>
 <p class="lead">{inline(ctx, t(hero['lead']))}</p>
 <p class="actions"><a class="btn btn-primary" href="{ctx.href(hero['cta_primary_page'])}">{nice(t(hero['cta_primary']))} {icon('arrow')}</a>
@@ -1531,9 +1541,14 @@ def page_program(ctx: Ctx) -> dict:
 
 def og_text(site: dict, content: dict) -> dict:
     """Paylaşım görsellerine (og-tr.png, og-en.png) yazılan metinler."""
-    hero = content["home"]["hero"]
+    hero, ui = content["home"]["hero"], content["ui"]
+    sections = (ui["nav_group"]["guides"], ui["nav_group"]["toolbox"], ui["nav"]["resources"], ui["nav"]["glossary"])
+    # Adres görsele yalnızca site kendi alan adının kökünde yayımlanıyorsa yazılır; bir alt yoldaki geçici adres yazılmaz.
+    host = re.sub(r"^https?://", "", site["url"]).rstrip("/")
+    host = "" if "/" in host else host
     return {lang: {"name": site["name"], "expansion": site["expansion"][lang],
-                   "title": hero["title_a"][lang], "em": hero["title_em"][lang]} for lang in ("tr", "en")}
+                   "title": hero["title_a"][lang], "em": hero["title_em"][lang],
+                   "sections": [label[lang] for label in sections], "host": host} for lang in ("tr", "en")}
 
 
 PAGE_FUNCS = {
@@ -1567,8 +1582,7 @@ def render_404(ctx: Ctx) -> str:
     if "noindex" not in doc:
         doc = doc.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
     return (doc + '<body class="page-404">\n'
-            + f'<header class="site-header"><div class="wrap header-row"><a class="brand" href="{ctx.root}">{logo()}'
-            + f'<span class="brand-name">{esc(ctx.site["name"])}</span></a></div></header>\n'
+            + f'<header class="site-header"><div class="wrap header-row"><a class="brand" href="{ctx.root}">{lockup(ctx)}</a></div></header>\n'
             + '<main id="main"><section class="page-head notfound"><div class="wrap"><p class="eyebrow">404</p>'
             + "".join(blocks) + "</div></section></main>\n"
             + f'<script src="{ctx.asset("js/site.js")}" defer></script>\n</body>\n</html>\n')

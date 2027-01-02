@@ -4,14 +4,16 @@
     pip install pillow
     python3 tools/make_images.py
 
-Ne zaman çalıştırılır: sitenin adı, açılımı ya da ana sayfa başlığı değiştiğinde.
+Ne zaman çalıştırılır: sitenin adı, açılımı, adresi, ana sayfa başlığı ya da menüdeki bölüm adları değiştiğinde
+(build.py bunu kendisi fark eder ve görseller eskiyse durur).
 Çıktılar src/assets/img/ klasörüne yazılır ve depoya eklenir:
 
     favicon.svg, icon-32.png, icon-192.png, icon-512.png, apple-touch-icon.png
     og-tr.png, og-en.png   (bağlantı paylaşıldığında görünen 1200x630 görseller)
 
-Logo sitenin adından bağımsızdır (src/templates.py içindeki LOGO_* yolları). Paylaşım
-görsellerindeki yazılar site.toml ve content/home.toml dosyalarından okunur.
+Logo işareti sitenin adından bağımsızdır (src/templates.py içindeki LOGO_* yolları). Paylaşım
+görsellerindeki yazılar site.toml, content/home.toml ve content/ui.toml dosyalarından okunur
+(templates.og_text): ad, açılım, ana sayfa başlığı, dört bölüm adı ve, site kendi alan adındaysa, adres.
 """
 from __future__ import annotations
 
@@ -172,7 +174,7 @@ FOREST = [(0.30, 0.48, 0.70, 22), (0.38, 0.56, 0.76, 30), (0.26, 0.44, 0.66, 18)
           (0.42, 0.61, 0.80, 26), (0.32, 0.50, 0.70, 24), (0.36, 0.58, 0.86, 18)]
 
 
-def og_image(text: dict, url: str) -> Image.Image:
+def og_image(text: dict) -> Image.Image:
     s = 2  # iki kat büyük çizilir, sonra küçültülür (kenar yumuşatma)
     w, h = 1200 * s, 630 * s
     img = Image.new("RGB", (w, h), PAPER)
@@ -187,17 +189,20 @@ def og_image(text: dict, url: str) -> Image.Image:
                 d.ellipse([gx - r, gy - r, gx + r, gy + r], fill=LINE_STRONG)
 
     left = 72 * s
-    # logo ve ad
-    draw_mark(d, left, 64 * s, 60 * s)
-    brand = Face("newsreader-display-{part}-normal.woff2", 46 * s, 600)
-    brand.draw(d, left + 78 * s, 109 * s, text["name"], INK)
+    # logo: işaret, tek parça yazılan ad ve altında açılımı (sitedeki üst bilgiyle aynı kalıp)
+    draw_mark(d, left, 56 * s, 72 * s)
+    brand = Face("newsreader-display-{part}-normal.woff2", 50 * s, 600)
+    sub = Face("ibm-plex-sans-{part}-normal.woff2", 23 * s, 500)
+    brand.draw(d, left + 92 * s, 97 * s, text["name"], INK)
+    sub.draw(d, left + 93 * s, 127 * s, text["expansion"], INK_2, tracking=0.25 * s)
 
     # başlık
     col = 640 * s
     size = 70
-    while size > 50:
+    while size > 50:   # başlık en çok iki satır, vurgulu bölüm tek satır olana kadar küçülür
         head = Face("newsreader-display-{part}-normal.woff2", size * s, 500)
-        if len(wrap(head, text["title"], col)) <= 2:
+        em = Face("newsreader-display-{part}-italic.woff2", size * s, 500)
+        if len(wrap(head, text["title"], col)) <= 2 and len(wrap(em, text["em"], col)) <= 1:
             break
         size -= 2
     head = Face("newsreader-display-{part}-normal.woff2", size * s, 500)
@@ -210,14 +215,16 @@ def og_image(text: dict, url: str) -> Image.Image:
         face.draw(d, left, y, line, fill)
         y += lead
 
-    # açılım ve adres
+    # sitenin bölümleri; site kendi alan adındaysa altında adresi
     mono = Face("ibm-plex-mono-{part}-500.woff2", 19 * s)
-    base = 548 * s
+    base = (548 if text["host"] else 566) * s
     d.rounded_rectangle([left, base - 13 * s, left + 22 * s, base - 4 * s], radius=2 * s, fill=TEAL)
     d.rectangle([left + 22 * s, base - 13 * s, left + 33 * s, base - 4 * s], fill=VERMILION)
     d.rounded_rectangle([left + 22 * s, base - 13 * s, left + 44 * s, base - 4 * s], radius=2 * s, fill=VERMILION)
-    mono.draw(d, left + 60 * s, base, T.tr_upper(text["expansion"]) if text["lang"] == "tr" else text["expansion"].upper(), MUTED, tracking=2.2 * s)
-    mono.draw(d, left, base + 36 * s, url, INK_2)
+    upper = T.tr_upper if text["lang"] == "tr" else str.upper
+    mono.draw(d, left + 60 * s, base, " \u00b7 ".join(upper(label) for label in text["sections"]), MUTED, tracking=2.2 * s)
+    if text["host"]:
+        mono.draw(d, left, base + 36 * s, text["host"], INK_2)
 
     # sağda küçük orman grafiği
     cx0, cy0, cw, ch = 792 * s, 96 * s, 336 * s, 438 * s
@@ -252,9 +259,8 @@ def main() -> int:
     icon(512).save(IMG / "icon-512.png")
     icon(180, rounded=False).save(IMG / "apple-touch-icon.png")
 
-    url = re.sub(r"^https?://", "", site["url"])
     for lang, text in T.og_text(site, content).items():
-        og_image({**text, "lang": lang}, url).save(IMG / f"og-{lang}.png")
+        og_image({**text, "lang": lang}).save(IMG / f"og-{lang}.png")
 
     (ROOT / "tools" / "images.stamp").write_text(B.image_stamp(site, content) + "\n", encoding="utf-8", newline="\n")
     print(f"Tamam: logo, simgeler ve paylaşım görselleri -> {IMG.relative_to(ROOT)}/")

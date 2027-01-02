@@ -1,6 +1,6 @@
 /* Örneklem büyüklüğü hesaplayıcısının sayısal çekirdeği.
  *
- * Tarayıcıda window.KlarakCalc olarak, Node içinde module.exports olarak kullanılır.
+ * Tarayıcıda window.SiteCalc olarak, Node içinde module.exports olarak kullanılır.
  * Arayüzden bağımsızdır; tools/test_calc.mjs bu dosyayı SciPy ile üretilmiş
  * başvuru değerleriyle (tools/calc_reference.json) karşılaştırır.
  *
@@ -16,7 +16,7 @@
   "use strict";
   var api = factory();
   if (typeof module === "object" && module.exports) { module.exports = api; }
-  else { root.KlarakCalc = api; }
+  else { root.SiteCalc = api; }
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 

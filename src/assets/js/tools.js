@@ -10,14 +10,34 @@
   var lang = doc.documentElement.lang === "en" ? "en" : "tr";
 
   // ---------------------------------------------------------------- ortak yardımcılar
+  // Bellek anahtarları sitenin adından bağımsızdır ("site-..."). İlk sürüm başka bir önek kullanıyordu;
+  // o sürümde kaydedilmiş plan, denetim listesi ve öz değerlendirme ilk okumada yeni anahtara taşınır.
+  var OLD_PREFIX = "klarak-";
+  function oldKey(key) { return key.indexOf("site-") === 0 ? OLD_PREFIX + key.slice(5) : null; }
   var store = {
     read: function (key) {
-      try { var raw = window.localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+      try {
+        var raw = window.localStorage.getItem(key);
+        var old = raw === null ? oldKey(key) : null;
+        if (old) {
+          raw = window.localStorage.getItem(old);
+          if (raw !== null) {
+            window.localStorage.setItem(key, raw);
+            window.localStorage.removeItem(old);
+          }
+        }
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
     },
     write: function (key, value) {
       try { window.localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
     },
-    clear: function (key) { try { window.localStorage.removeItem(key); } catch (e) { /* bellek kapalı olabilir */ } }
+    clear: function (key) {
+      try {
+        window.localStorage.removeItem(key);
+        if (oldKey(key)) { window.localStorage.removeItem(oldKey(key)); }
+      } catch (e) { /* bellek kapalı olabilir */ }
+    }
   };
 
   function readJson(node) {
@@ -128,7 +148,7 @@
 
   // ---------------------------------------------------------------- örneklem büyüklüğü
   var calcRoot = doc.querySelector("[data-calc]");
-  var Calc = window.KlarakCalc;
+  var Calc = window.SiteCalc;
   if (calcRoot && Calc) {
     (function () {
       var text = readJson(calcRoot.querySelector("[data-calc-text]")) || {};

@@ -13,7 +13,8 @@
   };
 
   // ---------------------------------------------------------------- tema
-  var themeBtn = doc.querySelector(".theme-toggle");
+  // İki düğme vardır: üst bilgideki simge ve dar ekranda menünün içindeki yazılı satır. İkisi aynı işi yapar.
+  var themeBtns = Array.prototype.slice.call(doc.querySelectorAll(".theme-toggle"));
 
   // Site açık temayla açılır; koyu tema yalnızca bu düğmeyle seçilir.
   function currentTheme() {
@@ -21,10 +22,12 @@
   }
 
   function syncTheme(forced) {
-    if (themeBtn) {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      themeBtn.setAttribute("aria-label", themeBtn.getAttribute("data-label-" + next));
-    }
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    themeBtns.forEach(function (btn) {
+      var label = btn.getAttribute("data-label-" + next);
+      var text = btn.querySelector(".theme-row-label");
+      if (text) { text.textContent = label; } else { btn.setAttribute("aria-label", label); }
+    });
     if (forced) {
       doc.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
         meta.setAttribute("content", forced === "dark" ? "#0A131B" : "#F3F6F7");
@@ -32,14 +35,14 @@
     }
   }
 
-  if (themeBtn) {
-    themeBtn.addEventListener("click", function () {
+  themeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       store.set("site-theme", next);
       syncTheme(next);
     });
-  }
+  });
   syncTheme(root.getAttribute("data-theme"));
 
   // ---------------------------------------------------------------- menü

@@ -426,7 +426,7 @@ def page_plan(ctx: Ctx) -> dict:
         sections.append(f'<section class="plan-section">\n<h2>{nice(t(sec["title"]))}</h2>\n{chr(10).join(fields)}\n</section>')
     body = page_head(ctx, c["head"], back_link(ctx)) + f"""<section class="section section-tight">
 <div class="wrap">
-<form class="plan" data-plan data-key="klarak-plan-{ctx.lang}" data-saved="{esc(t(lab['saved']))}" data-confirm="{esc(t(lab['confirm']))}" data-filename="{esc(t(lab['filename']))}" data-date="{esc(t(lab['date']))}" data-title="{esc(t(c['meta']['title']))}">
+<form class="plan" data-plan data-key="site-plan-{ctx.lang}" data-saved="{esc(t(lab['saved']))}" data-confirm="{esc(t(lab['confirm']))}" data-filename="{esc(t(lab['filename']))}" data-date="{esc(t(lab['date']))}" data-title="{esc(t(c['meta']['title']))}">
 <div class="tool-bar no-print">
 <p class="tool-bar-note">{nice(t(lab['privacy']))}</p>
 <div class="tool-bar-actions">
@@ -469,7 +469,7 @@ def page_checklist(ctx: Ctx) -> dict:
 <div class="callout">
 <p>{inline(ctx, t(lab['note']))}</p>
 </div>
-<div class="checks" data-checks data-key="klarak-checklist" data-progress="{esc(t(lab['progress']))}">
+<div class="checks" data-checks data-key="site-checklist" data-progress="{esc(t(lab['progress']))}">
 <div class="tool-bar no-print">
 <p class="tool-bar-note">{nice(t(lab['privacy']))}</p>
 <div class="tool-bar-actions">
@@ -671,7 +671,7 @@ def page_competency(ctx: Ctx) -> dict:
 <h2 id="h-domains">{nice(t(lab['domains_title']))}</h2>
 <p>{inline(ctx, t(lab['domains_intro']))}</p>
 </div>
-<form class="comp" data-comp data-key="klarak-competency">
+<form class="comp" data-comp data-key="site-competency">
 {json_block(texts, 'data-comp-text')}
 <div class="tool-bar no-print">
 <p class="tool-bar-note">{nice(t(lab['privacy']))}</p>

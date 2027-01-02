@@ -3,10 +3,11 @@
 # Değiştirdikten sonra: python3 tools/make_images.py && python3 build.py
 
 # Sitenin adı. Metinlerde {name} yazan her yere bu değer gelir.
-name = "Klarak"
+name = "Karakademi"
 
 # Sitenin yayın adresi (sonda / olmadan).
-# Kendi alan adı bağlandığında yalnızca bu satır değişir, ör. url = "https://klarak.org"
+# Site kendi alan adına taşınırken yalnızca bu satır değişir (ör. url = "https://ornek.org");
+# adımlar ve sırası README içinde, "Kendi alan adına taşımak" başlığında.
 url = "https://besimagargun.com/klarak"
 
 # false iken arama motorları siteyi dizine eklemez (önizleme dönemi).
@@ -22,7 +23,7 @@ show_repo = false
 reviewed = "2026-12-25"
 
 # Sitenin son güncellendiği tarih (YYYY-AA-GG). Alt bilgide ve site haritasında yazar.
-updated = "2026-12-31"
+updated = "2027-01-02"
 
 # Adın açılımı. Metinlerde {expansion} yazan yere gelir.
 [expansion]
@@ -43,7 +44,7 @@ form_url = ""
 # Adın hangi parçalardan oluştuğu (Hakkında sayfasındaki kutu).
 # Ad değişirse bu parçaları da değiştirin. Hepsi silinirse kutu görünmez.
 [[name_part]]
-syll = "Kl"
+syll = "K"
 tr = "Klinik"
 en = "Clinical"
 
@@ -53,6 +54,6 @@ tr = "Araştırma"
 en = "Research"
 
 [[name_part]]
-syll = "ak"
+syll = "akademi"
 tr = "Akademisi"
 en = "Academy"

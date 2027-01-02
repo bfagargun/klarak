@@ -1,4 +1,4 @@
-# Klarak
+# Karakademi
 
 Klinik araştırma öğrenenler ve yapanlar için Türkçe ve İngilizce bir başvuru sitesi: araştırmacı rehberi, etik kurul rehberi, uygulama dosyası (kurgusal bir araştırmanın altı aşaması), yöntem notları, sık sorulan sorular, araştırmacı araçları (örneklem büyüklüğü, başvuru yolu, raporlama kılavuzu, istatistiksel test, araştırma planı, denetim listesi), yeterlilik haritası, seçilmiş kaynaklar, iki dilli terimler sözlüğü, doktora ve yüksek lisans yolu, programın tanıtımı ve site içi arama.
 
@@ -236,7 +236,9 @@ Yeni bir araç, araçlar sayfasında `content/tools.toml` içindeki `[[hub.tool]
 
 ### Adı, adresi ya da iletişim kanalını değiştirmek
 
-Hepsi `site.toml` dosyasındadır. Metinlerde ad yazılmaz, `{name}` yer tutucusu kullanılır; ad değişince bütün sayfalar, logo yanındaki yazı ve paylaşım görselleri birlikte değişir.
+Hepsi `site.toml` dosyasındadır. Metinlerde ad yazılmaz, `{name}` yer tutucusu kullanılır; ad değişince bütün sayfalar, logo ve paylaşım görselleri birlikte değişir. Ad değişirse Hakkında sayfasındaki kutu için aynı dosyadaki `[[name_part]]` bloklarını da güncelleyin. Kodda ve tarayıcı belleğindeki anahtarlarda sitenin adı geçmez; deponun adı ve `url` satırındaki adres addan bağımsızdır, ayrıca değiştirilir.
+
+Logo üç parçadır: işaret, tek parça yazılan ad ve altında adın açılımı (`[expansion]`). Ad bölünmez, içinde büyük harf ya da ikinci bir renk kullanılmaz; açılım satırı adın nasıl okunacağını gösterir. Üst bilgi, alt bilgi ve paylaşım görselleri aynı kalıbı kullanır (`templates.lockup`, `tools/make_images.py`). Ad ya da açılım uzarsa üst bilginin telefonda tek sıraya sığdığını denetleyin; ölçüler `src/assets/css/site.css` içinde "Logo kalıbı" ve "Telefon" notlarının altındadır.
 
 ```
 python3 tools/make_images.py
@@ -261,15 +263,32 @@ Site yayındadır: depo herkese açıktır ve Settings > Pages > Source alanınd
 
 Site arama motorlarına kapalıdır: her sayfada `noindex` etiketi vardır, arama motorları sayfaları sonuçlarında göstermez. Adresi bilen herkes siteyi açabilir, depo da herkese açıktır. Duyurmaya hazır olduğunuzda `site.toml` içinde `indexable = true` yapın. Depo bağlantısının alt bilgide görünmesi için `show_repo = true` yeterlidir.
 
-Site her cihazda açık temayla açılır. Koyu tema yalnızca üst köşedeki düğmeyle açılır ve o tarayıcıda hatırlanır.
+Site her cihazda açık temayla açılır. Koyu tema yalnızca tema düğmesiyle açılır (geniş ekranda üst köşede, telefonda menünün içinde) ve o tarayıcıda hatırlanır.
 
 ### Kendi alan adına taşımak
 
-1. Alan adını alın ve DNS kayıtlarını GitHub Pages'e yönlendirin.
-2. Settings > Pages > Custom domain alanına adresi yazın.
-3. `site.toml` içinde `url` satırını değiştirin (ör. `url = "https://klarak.org"`), sonra `python3 tools/make_images.py && python3 build.py`.
+Site bugün hesabın alan adının altındaki bir yolda yayımlanıyor (`besimagargun.com/klarak`). Kendi alan adına (aşağıda `ornek.org`) şu sırayla taşınır. Sıra önemlidir: `url` satırı alan adı bağlanmadan değişirse paylaşım önizlemeleri ve "sayfa bulunamadı" sayfası henüz açılmayan bir adresi gösterir.
 
-Sayfalar arası bağlantılar görelidir; adres değişince başka bir dosyaya dokunmak gerekmez.
+1. **Alan adını doğrulayın** (önerilir; başka bir GitHub kullanıcısının bu alan adını kendi deposuna bağlamasını engeller). GitHub'da profil resmi > Settings > Pages > Add a domain. GitHub'ın gösterdiği TXT kaydını (`_github-pages-challenge-KULLANICI.ornek.org`) alan adı sağlayıcısının panelinde ekleyin, sonra Verify düğmesine basın. Bu kayıt sonradan silinmez.
+2. **DNS kayıtlarını ekleyin** (alan adı sağlayıcısının panelinde):
+   - Kök alan adı (`ornek.org`; çoğu panelde `@`) için dört A kaydı: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
+   - İsterseniz IPv6 için dört AAAA kaydı: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+   - `www` için bir CNAME kaydı: `KULLANICI.github.io` (deponun adı yazılmaz). Böylece `www.ornek.org` kendiliğinden `ornek.org` adresine yönlenir.
+   - Sağlayıcının kendiliğinden eklediği park sayfası kayıtlarını silin. Değişikliğin yayılması 24 saate kadar sürebilir.
+3. **Alan adını depoya bağlayın.** Bu depoda Settings > Pages > Custom domain alanına `ornek.org` yazın, Save düğmesine basın. GitHub DNS kayıtlarını denetler ve sertifikayı kendisi alır. Site GitHub Actions ile yayımlandığı için depoya `CNAME` dosyası eklemek gerekmez.
+4. **Adresi değiştirin.** `site.toml` içinde `url = "https://ornek.org"` yazın, sonra aşağıdaki iki komutu çalıştırıp değişikliği `main` dalına gönderin. Paylaşım görsellerine adres yalnızca site kendi alan adındayken yazılır; görseller bu yüzden yeniden üretilir.
+
+   ```
+   python3 tools/make_images.py
+   python3 build.py
+   ```
+
+5. **HTTPS'i zorunlu kılın.** Sertifika hazır olunca Settings > Pages altındaki Enforce HTTPS kutusunu işaretleyin (kutunun açılması 24 saate kadar sürebilir).
+6. **Eski adresi denetleyin.** Alan adı bağlanınca GitHub eski adresi (`besimagargun.com/klarak/...`) yeni alan adına yönlendirir; deponun adını değiştirmek gerekmez. Bu davranış GitHub'ın belgesinde açıkça yazmaz, o yüzden eski bir bağlantıyı açıp yeni adrese gittiğini görün. Gitmiyorsa hesabın kendi sitesine (`besimagargun.com` deposu) eski yol için küçük bir yönlendirme sayfası eklenir.
+
+Sayfalar arası bağlantılar görelidir; adres değişince içerikte başka bir dosyaya dokunmak gerekmez. Site haritası, paylaşım etiketleri, "sayfa bulunamadı" sayfası ve baskıdaki alt bilgi adresi `url` satırından alır.
+
+Kaynak (Ocak 2027'de okundu): GitHub Docs, "Managing a custom domain for your GitHub Pages site" ve "Verifying your custom domain for GitHub Pages".
 
 ## Yazım kuralları
 
